@@ -1,0 +1,390 @@
+3. Operators in Python
+Operators are special symbols or keywords used to perform operations on variables and values.
+
+For example:
+a = 10b = 5print(a + b)  # 15print(a > b)  # True
+Here, + and > are operators.
+
+Python provides several types of operators. Let's learn each one with practical examples.
+1. Arithmetic Operators
+Arithmetic operators are used to perform mathematical calculations.
+Operator	Name	Example	Result
++	Addition	10 + 5	15
+-	Subtraction	10 - 5	5
+*	Multiplication	10 * 5	50
+/	Division	10 / 5	2.0
+//	Floor division	10 // 3	3
+%	Modulus	10 % 3	1
+**	Exponentiation	2 ** 3	8
+Important concepts:
+
+Normal division (/)
+
+Returns a floating-point result, even when the division is exact.
+print(10 / 2)print(7 / 2)
+Output:
+5.0
+3.5
+Floor division (//)
+
+Returns the quotient rounded down to the nearest integer (or the nearest lower whole value).
+print(10 // 3)   # 3print(-10 // 3)  # -4
+Modulus (%)
+
+Returns the remainder after division.
+print(10 % 3)  # 1print(15 % 5)  # 0
+Common use: checking whether a number is even or odd.
+number = 7if number % 2 == 0:    print("Even")else:    print("Odd")
+Exponentiation (**)
+
+Raises a number to a power.
+print(2 ** 3)  # 8print(5 ** 2)  # 25
+2. Assignment Operators
+Assignment operators are used to assign values to variables or update their existing values.
+Operator	Example	Equivalent to
+=	x = 10	Assign 10
++=	x += 5	x = x + 5
+-=	x -= 5	x = x - 5
+*=	x *= 5	x = x * 5
+/=	x /= 5	x = x / 5
+//=	x //= 5	x = x // 5
+%=	x %= 5	x = x % 5
+**=	x **= 2	x = x ** 2
+&=	x &= 5	x = x & 5
+\|=	x \|= 5	x = x \| 5
+^=	x ^= 5	x = x ^ 5
+>>=	x >>= 1	x = x >> 1
+<<=	x <<= 1	x = x << 1
+Example:
+x = 10x += 5print(x)  # 15x *= 2print(x)  # 30x -= 10print(x)  # 20
+Important: Python also supports the assignment expression operator :=, known as the walrus operator. It assigns a value as part of an expression.
+if (n := len("Python")) > 5:    print(n)
+Output:
+6
+3. Comparison Operators
+Comparison operators compare two values and return a Boolean result (True or False).
+Operator	Meaning	Example	Result
+==	Equal to	10 == 10	True
+!=	Not equal to	10 != 5	True
+>	Greater than	10 > 5	True
+<	Less than	10 < 5	False
+>=	Greater than or equal to	10 >= 10	True
+<=	Less than or equal to	5 <= 10	True
+Example:
+age = 20print(age == 20)  # Trueprint(age != 18)  # Trueprint(age > 18)   # Trueprint(age < 18)   # Falseprint(age >= 20)  # Trueprint(age <= 20)  # True
+Important distinction:
+- = means assignment.
+- == means comparison.
+Python also supports chained comparisons:
+age = 22print(18 <= age <= 30)
+Output:
+True
+This is equivalent to:
+print(age >= 18 and age <= 30)
+4. Logical Operators
+Logical operators are used to combine or reverse Boolean conditions.
+
+Python has three logical operators:
+Operator	Meaning	Description
+and	Logical AND	True if both conditions are true
+or	Logical OR	True if at least one condition is true
+not	Logical NOT	Reverses the truth value
+AND operator
+age = 22has_id = Trueprint(age >= 18 and has_id)
+Output:
+True
+Both conditions must be true.
+
+OR operator
+is_student = Falsehas_discount_card = Trueprint(is_student or has_discount_card)
+Output:
+True
+At least one condition must be true.
+
+NOT operator
+is_logged_in = Falseprint(not is_logged_in)
+Output:
+True
+It reverses the Boolean value.
+5. Bitwise Operators
+Bitwise operators perform operations on individual bits of integers.
+
+Before understanding them, you should know that computers represent integers in binary (0s and 1s).
+
+For example:
+5 = 0101
+3 = 0011
+Python provides the following bitwise operators:
+Operator	Name	Description
+&	AND	1 if both bits are 1
+\|	OR	1 if at least one bit is 1
+^	XOR	1 if bits are different
+~	NOT	Inverts the bits
+<<	Left shift	Shifts bits to the left
+>>	Right shift	Shifts bits to the right
+Bitwise AND (&)
+a = 5  # 0101b = 3  # 0011print(a & b)
+Output:
+1
+Explanation:
+  0101
+& 0011
+------
+  0001
+Bitwise OR (|)
+print(5 | 3)
+Output:
+7
+Bitwise XOR (^)
+
+Returns 1 when the corresponding bits are different.
+print(5 ^ 3)
+Output:
+6
+Bitwise NOT (~)
+print(~5)
+Output:
+-6
+In Python, ~x is equivalent to -(x + 1).
+
+Left shift (<<)
+
+Moves bits to the left.
+print(5 << 1)
+Output:
+10
+Right shift (>>)
+
+Moves bits to the right.
+print(5 >> 1)
+Output:
+2
+Bitwise operators are useful in low-level programming, permissions, networking, encryption-related implementations, and performance-sensitive operations.
+6. Membership Operators
+Membership operators check whether a value exists inside a sequence or collection.
+
+Python has two membership operators:
+- in
+- not in
+Example using a list:
+fruits = ["apple", "banana", "orange"]print("apple" in fruits)print("mango" in fruits)print("mango" not in fruits)
+Output:
+True
+False
+True
+Example using a string:
+message = "Hello Python"print("Python" in message)  # Trueprint("Java" not in message)  # True
+Important: For dictionaries, membership checks keys by default, not values.
+student = {    "name": "Ram",    "age": 20}print("name" in student)  # Trueprint("Ram" in student)   # False
+To check dictionary values:
+print("Ram" in student.values())  # True
+7. Identity Operators
+Identity operators check whether two variables refer to the exact same object in memory.
+
+Python has two identity operators:
+- is
+- is not
+Example:
+a = [1, 2, 3]b = ac = [1, 2, 3]print(a is b)print(a is c)print(a == c)
+Output:
+True
+False
+True
+Explanation:
+- a is b → Both refer to the same object.
+- a is c → They refer to different objects.
+- a == c → Their contents are equal.
+Difference between == and is:
+==	is
+Checks value equality	Checks object identity
+Compares contents/values	Checks whether references point to the same object
+Used for normal comparisons	Used for identity checks
+A very common use of is is checking against None.
+result = Noneif result is None:    print("No result available")
+Prefer is None over == None.
+8. Operator Precedence
+Operator precedence determines which operation is performed first when an expression contains multiple operators.
+
+Consider:
+result = 10 + 5 * 2print(result)
+Output:
+20
+Why?
+
+Multiplication has higher precedence than addition.
+
+Python performs:
+10 + (5 * 2)
+10 + 10
+20
+Important Python operator precedence (high to low):
+Priority	Operators
+1	() – Parentheses
+2	** – Exponentiation
+3	+x, -x, ~x – Unary operators
+4	*, /, //, %, @
+5	+, -
+6	<<, >>
+7	&
+8	^
+9	\|
+10	Comparisons, in, not in, is, is not
+11	not
+12	and
+13	or
+14	Conditional expression
+15	lambda
+16	:= – Assignment expression
+Example:
+result = 10 + 5 * 2 > 15 and Trueprint(result)
+Output:
+True
+Best practice: Use parentheses when expressions become complicated. They make code easier to read and reduce mistakes.
+9. Associativity
+Associativity determines the order in which operators of the same precedence are evaluated.
+
+Most Python operators are evaluated from left to right.
+
+Example:
+result = 20 - 5 - 3print(result)
+Output:
+12
+Explanation:
+(20 - 5) - 3
+15 - 3
+12
+However, exponentiation (**) is evaluated from right to left.
+result = 2 ** 3 ** 2print(result)
+Output:
+512
+Explanation:
+2 ** (3 ** 2)
+2 ** 9
+512
+Remember:
+- Most operators: Left to right.
+- Exponentiation: Right to left.
+- Comparisons can be chained, rather than simply grouped like ordinary arithmetic operators.
+10. Short-Circuit Evaluation
+Short-circuit evaluation means Python stops evaluating a logical expression as soon as its final result is already determined.
+
+It mainly occurs with and and or.
+
+Short-circuit with AND
+
+For and, if the first condition is false, Python does not evaluate the second condition.
+def check():    print("Function executed")    return Trueresult = False and check()print(result)
+Output:
+False
+Notice that "Function executed" is not printed because Python already knows the final result will be False.
+
+Short-circuit with OR
+
+For or, if the first condition is true, Python does not evaluate the second condition.
+def check():    print("Function executed")    return Trueresult = True or check()print(result)
+Output:
+True
+Again, the function is not executed.
+
+Practical example:
+username = ""if username and len(username) > 3:    print("Valid username")else:    print("Invalid username")
+Output:
+Invalid username
+Python doesn't evaluate len(username) > 3 because the first condition is already falsy.
+
+Short-circuit evaluation is particularly useful for:
+- Avoiding unnecessary calculations.
+- Preventing errors.
+- Improving efficiency.
+- Writing conditional expressions safely.
+Practice Exercises
+Now let's test your understanding. Try solving these without looking at the answers.
+Your practice set
+0/10 completed
+1. What will be the output?
+Easy
+a = 15
+b = 4
+print(a // b)
+print(a % b)
+Show answer[ ] Solved
+2. Find the output.
+Easy
+x = 10
+x += 5
+x *= 2
+print(x)
+Show answer[ ] Solved
+3. What will be printed?
+Easy
+print(10 > 5 and 5 < 3)
+print(not False)
+Show answer[ ] Solved
+4. Find the output.
+Medium
+print(2 ** 3 ** 2)
+print(20 - 5 - 3)
+Show answer[ ] Solved
+5. What will be the output?
+Medium
+numbers = [10, 20, 30]
+print(20 in numbers)
+print(40 not in numbers)
+Show answer[ ] Solved
+6. What is the output?
+Medium
+a = [1, 2]
+b = [1, 2]
+c = a
+print(a == b)
+print(a is b)
+print(a is c)
+Show answer[ ] Solved
+7. Predict the output.
+Hard
+x = 5
+print(x > 3 and x < 10 or x == 20)
+Show answer[ ] Solved
+8. What gets printed?
+Hard
+def test():
+    print("Executed")
+    return True
+
+print(False and test())
+print(True or test())
+Show answer[ ] Solved
+9. Find the output.
+Hard
+a = 5
+b = 3
+print(a & b)
+print(a | b)
+print(a ^ b)
+Show answer[ ] Solved
+10. Write a program that checks whether a number is between 10 and 50 (inclusive) using comparison and logical operators.
+Hard
+
+Show answer[ ] Solved
+When can you consider Operators mastered?
+Before moving to the next topic, make sure you can:
+- [ ] Explain all seven major operator categories.
+- [ ] Differentiate /, //, and %.
+- [ ] Understand the difference between =, ==, and is.
+- [ ] Use logical operators in real-world conditions.
+- [ ] Understand basic binary and bitwise operations.
+- [ ] Use membership operators with lists, strings, and dictionaries.
+- [ ] Predict expressions using precedence and associativity.
+- [ ] Explain short-circuit evaluation.
+- [ ] Solve the 10 practice exercises without assistance.
+My recommendation: Spend 2–3 days practising operators, especially bitwise operations, identity, precedence, and short-circuit evaluation. These concepts will become important when learning conditional statements, loops, functions, and DSA.
+
+Next topic in your Python roadmap:
+4. Input and Output in Python
+- print() function
+- input() function
+- Output formatting
+- f-strings
+- sep and end parameters
+- Escape characters
+- Formatting numbers and strings

@@ -1,0 +1,440 @@
+4. Input and Output in Python
+Input and output are fundamental concepts in Python. They allow a program to receive information from users, process it, and display results.
+
+For example, consider a program that asks for your name and age and then displays a personalized message.
+name = input("Enter your name: ")age = int(input("Enter your age: "))print(f"Hello {name}! You are {age} years old.")
+Output:
+Enter your name: Nawaraj
+Enter your age: 22
+Hello Nawaraj! You are 22 years old.
+Let's understand every concept step by step.
+4.1 print() – Displaying Output
+The print() function displays information on the screen.
+
+Basic syntax:
+print(value)
+Example 1: Displaying text
+print("Hello, World!")print("Learning Python")
+Output:
+Hello, World!
+Learning Python
+Example 2: Displaying variables
+name = "Nawaraj"age = 22print(name)print(age)
+Output:
+Nawaraj
+22
+Example 3: Displaying multiple values
+
+You can pass multiple values separated by commas.
+name = "Nawaraj"age = 22country = "Nepal"print(name, age, country)
+Output:
+Nawaraj 22 Nepal
+Notice that Python automatically inserts a space between values.
+Important print() parameters
+The print() function has some useful parameters.
+
+1. sep – Separator
+
+It specifies what should appear between multiple values.
+print("Python", "JavaScript", "Java", sep=" | ")
+Output:
+Python | JavaScript | Java
+Another example:
+print(2026, 12, 8, sep="-")
+Output:
+2026-12-8
+2. end – Ending character
+
+By default, print() moves to a new line after displaying its output.
+print("Hello")print("World")
+Output:
+Hello
+World
+Using end:
+print("Hello", end=" ")print("World")
+Output:
+Hello World
+Another example:
+print("Loading", end="...")print("Completed!")
+Output:
+Loading...Completed!
+Remember:
+Parameter	Purpose	Default
+sep	Separates multiple values	" "
+end	Specifies what appears at the end	"\n"
+4.2 input() – Taking User Input
+The input() function allows users to enter information while a program is running.
+
+Syntax:
+variable = input("Message")
+Example:
+name = input("Enter your name: ")print("Welcome", name)
+Output:
+Enter your name: Nawaraj
+Welcome Nawaraj
+Important: input() always returns a string
+This is one of the most important things to understand.
+
+Even when a user enters a number, Python initially treats it as a string.
+
+Example:
+age = input("Enter your age: ")print(type(age))
+Input:
+22
+Output:
+<class 'str'>
+Therefore, performing mathematical calculations directly on input values can cause unexpected results.
+
+Incorrect example:
+num1 = input("Enter first number: ")num2 = input("Enter second number: ")print(num1 + num2)
+Input:
+10
+20
+Output:
+1020
+Why? Because Python joins two strings instead of adding two numbers.
+
+Correct example:
+num1 = int(input("Enter first number: "))num2 = int(input("Enter second number: "))print(num1 + num2)
+Output:
+30
+Type conversion with input()
+Function	Purpose
+int(input())	Takes integer input
+float(input())	Takes decimal input
+str(input())	Takes string input
+input()	Takes string input by default
+Example:
+age = int(input("Enter your age: "))height = float(input("Enter your height: "))name = input("Enter your name: ")print(type(age))print(type(height))print(type(name))
+Output:
+<class 'int'>
+<class 'float'>
+<class 'str'>
+4.3 Output Formatting
+Output formatting means presenting information in a clean, readable, and organized way.
+
+For example, instead of displaying:
+Nawaraj 22 85.5678
+We might want:
+Name: Nawaraj
+Age: 22
+Marks: 85.57
+Python provides several ways to format output.
+1. Using commas
+name = "Nawaraj"age = 22print("Name:", name)print("Age:", age)
+Output:
+Name: Nawaraj
+Age: 22
+2. Using concatenation
+You can join strings using the + operator.
+name = "Nawaraj"print("Hello " + name)
+Output:
+Hello Nawaraj
+However, you cannot directly concatenate a string and an integer.
+age = 22# This causes a TypeErrorprint("Age: " + age)
+You can convert the integer to a string:
+age = 22print("Age: " + str(age))
+Output:
+Age: 22
+3. Using formatted strings
+Python provides better methods, particularly f-strings, which we will cover shortly.
+4.4 Escape Characters
+Escape characters are special characters used inside strings to represent things such as new lines, tabs, and quotation marks.
+
+They generally begin with a backslash (\).
+
+Here are the important escape characters:
+Escape character	Meaning	Example
+\n	New line	"Hello\nWorld"
+\t	Horizontal tab	"Name\tAge"
+\\	Backslash	"C:\\Users\\HP"
+\'	Single quotation mark	'It\'s Python'
+\"	Double quotation mark	"He said \"Hello\""
+\r	Carriage return	"Hello\rWorld"
+\b	Backspace	"Helloo\b"
+Example 1: New line (\n)
+print("Hello\nWorld")
+Output:
+Hello
+World
+Example 2: Tab (\t)
+print("Name\tAge\tCountry")print("Nawaraj\t22\tNepal")
+Output:
+Name    Age     Country
+Nawaraj 22      Nepal
+Example 3: Backslash (\\)
+print("C:\\Users\\HP\\Desktop")
+Output:
+C:\Users\HP\Desktop
+Example 4: Quotation marks
+print("He said \"Python is easy.\"")
+Output:
+He said "Python is easy."
+Important: Escape characters are useful when displaying structured output, formatting text, or working with file paths.
+4.5 String Formatting
+String formatting allows you to insert variables and values into strings in a controlled way.
+
+Python provides three commonly encountered approaches:
+1. % formatting (older style).
+2. str.format() method.
+3. f-strings (modern and recommended).
+Let's understand each one.
+1. Old-style % formatting
+name = "Nawaraj"age = 22print("My name is %s and I am %d years old." % (name, age))
+Output:
+My name is Nawaraj and I am 22 years old.
+Common formatting symbols:
+Symbol	Meaning
+%s	String
+%d	Integer
+%f	Floating-point number
+%.2f	Float with 2 decimal places
+Example:
+price = 250.5678print("Price: %.2f" % price)
+Output:
+Price: 250.57
+This is an older method. You should understand it, but you generally do not need to use it in new Python programs.
+4.6 f-Strings
+Highly recommended
+f-strings (formatted string literals) provide a simple and readable way to insert variables and expressions inside strings.
+
+They were introduced in Python 3.6.
+
+Syntax:
+f"Text {variable}"
+Simply place f before the quotation marks and put variables or expressions inside curly braces {}.
+Example 1: Inserting variables
+name = "Nawaraj"age = 22print(f"My name is {name} and I am {age} years old.")
+Output:
+My name is Nawaraj and I am 22 years old.
+Example 2: Performing calculations
+You can also write expressions directly inside curly braces.
+a = 10b = 20print(f"Sum = {a + b}")print(f"Product = {a * b}")
+Output:
+Sum = 30
+Product = 200
+Example 3: Formatting decimal numbers
+Suppose you have a price:
+price = 245.6789print(f"Price: {price:.2f}")
+Output:
+Price: 245.68
+Here:
+- : starts the formatting specification.
+- .2 means two digits after the decimal point.
+- f means floating-point formatting.
+Example 4: Controlling decimal precision
+number = 12.345678print(f"{number:.2f}")print(f"{number:.3f}")print(f"{number:.4f}")
+Output:
+12.35
+12.346
+12.3457
+Example 5: Formatting percentages
+percentage = 0.8567print(f"Result: {percentage:.2%}")
+Output:
+Result: 85.67%
+Example 6: Width and alignment
+name = "Python"print(f"|{name:<15}|")print(f"|{name:>15}|")print(f"|{name:^15}|")
+Output:
+|Python         |
+|         Python|
+|    Python     |
+Symbol	Meaning
+<	Left alignment
+>	Right alignment
+^	Center alignment
+Example 7: Thousands separator
+salary = 2500000print(f"Salary: {salary:,}")
+Output:
+Salary: 2,500,000
+Why should you master f-strings?
+
+They are useful in real-world development for displaying user information, generating reports, presenting calculations, and debugging programs.
+4.7 format() Method
+The format() method is another way to insert variables into strings.
+
+Syntax:
+"Text {}".format(value)
+The {} is a placeholder that gets replaced by the value passed to format().
+Example 1: Basic formatting
+name = "Nawaraj"age = 22print("My name is {} and I am {} years old.".format(name, age))
+Output:
+My name is Nawaraj and I am 22 years old.
+Example 2: Using positional indexes
+You can specify which value should go into each placeholder.
+print("My name is {0} and I am {1} years old.".format("Nawaraj", 22))
+Output:
+My name is Nawaraj and I am 22 years old.
+You can also change their order:
+print("{1} is {0} years old.".format(22, "Nawaraj"))
+Output:
+Nawaraj is 22 years old.
+Example 3: Using named placeholders
+print("Name: {name}, Age: {age}".format(name="Nawaraj", age=22))
+Output:
+Name: Nawaraj, Age: 22
+Example 4: Decimal formatting
+price = 123.45678print("Price: {:.2f}".format(price))
+Output:
+Price: 123.46
+f-strings vs format() method
+Feature	f-strings	format()
+Readability	Excellent	Good
+Syntax	f"{name}"	"{}".format(name)
+Expressions	Directly supported	Not directly evaluated inside placeholders
+Modern usage	Recommended	Still useful
+Performance	Generally faster	Generally slower
+My recommendation: Focus more on f-strings. Understand format() as an alternative because you may encounter it in existing code.
+4.8 Multiple Input Handling
+Sometimes a program needs multiple values from the user in a single line.
+
+Python provides different ways to handle this.
+Method 1: Using split()
+The split() method divides a string into multiple parts.
+name, age = input("Enter name and age: ").split()print(f"Name: {name}")print(f"Age: {age}")
+Input:
+Nawaraj 22
+Output:
+Name: Nawaraj
+Age: 22
+Here, .split() separates the input wherever it finds whitespace.
+Method 2: Using map() with split()
+Remember that input() returns strings. To handle multiple numerical inputs, use map().
+a, b = map(int, input("Enter two numbers: ").split())print(f"Sum: {a + b}")
+Input:
+10 20
+Output:
+Sum: 30
+Let's break down this statement:
+a, b = map(int, input().split())
+Part	Purpose
+input()	Takes user input
+.split()	Separates the values
+map(int, ...)	Converts each value to an integer
+a, b =	Assigns the values to variables
+Method 3: Multiple inputs separated by commas
+a, b, c = map(int, input("Enter three numbers: ").split(","))print(a, b, c)
+Input:
+10,20,30
+Output:
+10 20 30
+Method 4: Taking multiple numbers into a list
+Suppose you do not know how many numbers the user will enter.
+numbers = list(map(int, input("Enter numbers: ").split()))print(numbers)
+Input:
+10 20 30 40 50
+Output:
+[10, 20, 30, 40, 50]
+You can now perform operations:
+numbers = list(map(int, input("Enter numbers: ").split()))print(f"Sum: {sum(numbers)}")print(f"Maximum: {max(numbers)}")print(f"Minimum: {min(numbers)}")
+Input:
+10 20 30 40 50
+Output:
+Sum: 150
+Maximum: 50
+Minimum: 10
+4.9 Basic Input Validation
+Input validation means checking whether the information entered by the user is acceptable before processing it.
+
+For example:
+- Age should be a valid number.
+- Marks should be within the allowed range.
+- Names should not be empty.
+- A number should not be negative when only positive numbers are accepted.
+Input validation makes programs more reliable and prevents many common errors.
+Example 1: Checking empty input
+name = input("Enter your name: ")if name.strip() == "":    print("Name cannot be empty.")else:    print(f"Welcome, {name}!")
+Output:
+Enter your name:
+Name cannot be empty.
+Here, .strip() removes whitespace from the beginning and end of a string.
+
+Therefore, even if someone enters only spaces, the program considers the input empty.
+Example 2: Checking positive numbers
+number = int(input("Enter a positive number: "))if number > 0:    print("Valid positive number.")else:    print("Number must be positive.")
+Input:
+-5
+Output:
+Number must be positive.
+However, this program can still crash if the user enters text instead of a number.
+
+For that, we need exception handling.
+Example 3: Using try and except
+try:    age = int(input("Enter your age: "))    print(f"Your age is {age}")except ValueError:    print("Please enter a valid number.")
+Input:
+Hello
+Output:
+Please enter a valid number.
+How does it work?
+- try: Python executes the code inside this block.
+- except: Runs when a matching error occurs.
+- ValueError: Occurs when a value cannot be converted to the requested type.
+For example, int("hello") raises a ValueError.
+Example 4: Combining validation conditions
+try:    age = int(input("Enter your age: "))    if age < 0:        print("Age cannot be negative.")    elif age > 120:        print("Please enter a realistic age.")    else:        print(f"Your age is {age}.")except ValueError:    print("Please enter a valid integer.")
+This program checks both the input's data type and its acceptable range.
+Example 5: Repeated input until valid
+A better program should allow users to try again instead of terminating after incorrect input.
+while True:    try:        age = int(input("Enter your age: "))        if age > 0:            print(f"Your age is {age}.")            break        else:            print("Age must be positive.")    except ValueError:        print("Invalid input. Please enter a number.")
+Example execution:
+Enter your age: hello
+Invalid input. Please enter a number.
+
+Enter your age: -5
+Age must be positive.
+
+Enter your age: 22
+Your age is 22.
+Important concepts used here:
+Concept	Purpose
+while True	Repeats the program
+try	Attempts to execute code
+except	Handles conversion errors
+if/else	Checks the input value
+break	Exits the loop when input is valid
+5. Practical Programs
+Now let's combine what you have learned into some small programs.
+Program 1: Simple Calculator
+num1 = float(input("Enter first number: "))num2 = float(input("Enter second number: "))print(f"Addition: {num1 + num2}")print(f"Subtraction: {num1 - num2}")print(f"Multiplication: {num1 * num2}")if num2 != 0:    print(f"Division: {num1 / num2:.2f}")else:    print("Division by zero is not allowed.")
+Program 2: Student Information System
+name = input("Enter student name: ")roll = input("Enter roll number: ")marks1, marks2, marks3 = map(float, input("Enter three subject marks: ").split())total = marks1 + marks2 + marks3percentage = total / 3print("\n-------- STUDENT REPORT --------")print(f"Name: {name}")print(f"Roll Number: {roll}")print(f"Total Marks: {total:.2f}")print(f"Percentage: {percentage:.2f}%")print("--------------------------------")
+Program 3: Basic Billing System
+product = input("Enter product name: ")price = float(input("Enter product price: "))quantity = int(input("Enter quantity: "))total = price * quantityprint("\n-------- BILL --------")print(f"Product: {product}")print(f"Price: Rs. {price:.2f}")print(f"Quantity: {quantity}")print(f"Total: Rs. {total:.2f}")print("----------------------")
+This is a simple example of how input and output are used in real-world applications such as billing systems.
+6. Exercises – Test Your Understanding
+Try these exercises yourself before checking the answers. Write each program in VS Code and execute it.
+Easy level
+1. Write a program that takes your name and displays a welcome message.
+2. Take two integers as input and display their sum, difference, and product.
+3. Take your name, age, and address and display them in an organized format.
+4. Write a program that takes a temperature in Celsius and converts it into Fahrenheit.
+Formula:
+\[
+F = \frac{9}{5}C + 32
+\]
+Medium level
+5. Take three numbers from the user in a single line and calculate their average.
+6. Create a student marksheet that accepts marks in five subjects and displays the total and percentage to two decimal places.
+7. Create a program that accepts a product name, price, and quantity and generates a formatted bill.
+8. Take an integer input and check whether it is positive, negative, or zero.
+9. Ask the user to enter their age. Handle invalid input using try-except.
+Hard level
+10. Create a calculator that accepts two numbers and an operator (+, -, *, /) from the user. Handle invalid operators and division by zero.
+11. Create a program that repeatedly asks the user for a number until a valid positive integer is entered.
+12. Create a simple registration program that accepts a username, age, and email. Validate empty usernames, age ranges, and basic email format.
+7. Exercise Answer Key
+Attempt the questions first. Use these solutions to check your understanding.
+Solutions (12 programs)
+
+0/12 opened
+1. Welcome message
+2. Basic calculations
+3. Personal information
+4. Celsius to Fahrenheit
+5. Average of three numbers
+6. Student marksheet
+7. Billing system
+8. Positive, negative or zero
+9. Age validation
+10. Calculator
+11. Positive integer validation
+12. Basic registration validation

@@ -1,0 +1,203 @@
+Chapter 1: Introduction to Python
+1. What is Python?
+Python is a high-level, general-purpose, interpreted programming language known for its simple syntax, readability, and versatility.
+
+It was created by Guido van Rossum and first released in 1991.
+
+Let's understand the important terms in this definition.
+Term	Meaning
+High-level language	A language designed to be easier for humans to read and write.
+General-purpose	Can be used to develop different types of applications.
+Interpreted language	Commonly executed through an implementation that handles code execution at runtime.
+Dynamically typed	You generally don't need to declare a variable's data type explicitly.
+Object-oriented	Supports programming using objects and classes.
+
+Why is Python popular?
+Consider this simple example.
+
+Python:
+print("Hello, World!")
+
+
+
+Output:
+Hello, World!
+
+
+Now compare it with Java:
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+
+
+Python requires less code to accomplish the same simple task.
+
+This simplicity makes Python particularly suitable for beginners, but it is also powerful enough for professional software development.
+What can we build using Python?
+
+
+
+
+
+
+
+
+
+
+1. Web Development
+
+Build websites and web applications using Django, Flask, and FastAPI.
+
+
+
+
+
+
+
+
+
+
+
+
+2. Artificial Intelligence and Machine Learning
+
+Develop intelligent systems using PyTorch, TensorFlow, and Scikit-learn.
+
+
+
+
+
+
+
+
+
+
+
+
+3. Data Science
+
+Analyze and visualize data using Pandas, NumPy, and Matplotlib.
+
+
+
+
+
+
+
+
+
+
+
+
+4. Desktop Applications
+
+Build desktop applications using Tkinter, PyQt, and other GUI frameworks.
+
+
+
+
+
+
+
+
+
+
+
+
+5. Automation and Scripting
+
+Automate repetitive tasks, manage files, process data, and work with APIs.
+
+
+
+Important characteristics of Python
+- Easy-to-read and beginner-friendly syntax.
+- Open-source and freely available.
+- Cross-platform compatibility.
+- Dynamically typed.
+- Supports object-oriented, procedural, and functional programming.
+- Has a large standard library and third-party package ecosystem.
+- Has a large developer community.
+Practical example: Python is dynamically typed
+x = 10print(x)print(type(x))x = "Python"print(x)print(type(x))
+
+
+
+Output:
+10
+<class 'int'>
+Python
+<class 'str'>
+
+
+Notice that we initially assigned an integer to x and later assigned a string to the same variable.
+
+Python allows this because it is dynamically typed.
+
+Important revision notes
+Write these points in your notebook:
+1. Python is a high-level, general-purpose programming language.
+2. Python was created by Guido van Rossum.
+3. Python was first released in 1991.
+4. Python is dynamically typed.
+5. Python supports object-oriented, procedural, and functional programming.
+6. Python is used in web development, AI, machine learning, data science, automation, and more.
+Practice exercises
+Try solving these without looking at the explanation above.
+Knowledge check
+4 questions
+
+1. Who created Python?
+
+James Gosling
+
+Guido van Rossum
+
+Dennis Ritchie
+
+Brendan Eich
+
+
+
+
+2. When was Python first released?
+
+1989
+
+1991
+
+1995
+
+2000
+
+
+
+
+3. What does general-purpose mean?
+
+Used only for websites
+
+Used only for AI
+
+Used for many types of applications
+
+Used only for calculations
+
+
+
+
+4. What does dynamically typed mean in Python?
+
+Variables must always be integers
+
+Types are associated with objects at runtime
+
+Python has no data types
+
+Variables cannot change values
+
+
+
+Check my answers

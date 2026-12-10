@@ -1,0 +1,531 @@
+2. Variables and Data Types in Python
+This is one of the most important topics in Python. Almost every Python program uses variables and data types. Before moving toward functions, OOP, data structures, and real-world projects, you should understand these concepts properly.
+
+Let's learn each topic step by step, with examples, expected outputs, practical explanations, and exercises.
+1. Variables and Naming Conventions
+What is a variable?
+A variable is a name used to refer to an object stored in memory.
+
+Think of a variable as a label attached to a value.
+
+For example:
+name = "Nawaraj"age = 22price = 99.99
+Here:
+- name refers to the string "Nawaraj".
+- age refers to the integer 22.
+- price refers to the float 99.99.
+Important: Unlike some programming languages, Python does not require you to declare a variable's data type before using it.
+name = "Nawaraj"
+That's enough to create a variable.
+Rules for naming variables
+Python has some rules for naming variables:
+1. A variable name must start with a letter or underscore (_).
+2. It cannot start with a number.
+3. It can contain letters, numbers, and underscores.
+4. Variable names are case-sensitive.
+5. Python keywords cannot be used as variable names.
+Examples:
+# Valid variable namesname = "Nawaraj"age = 22student_name = "Ram"_my_variable = 100user123 = "John"# Invalid variable names# 123user = "John"# student-name = "Ram"# class = "Python"
+Naming conventions
+Python follows naming conventions to make code readable.
+Convention	Example	Usage
+snake_case	student_name	Variables and functions
+PascalCase	StudentDetails	Classes
+UPPER_CASE	MAX_LIMIT	Constants
+camelCase	studentName	Generally avoided in Python
+Best practice: Use snake_case for variables and functions.
+first_name = "Nawaraj"last_name = "Gautam"student_age = 22
+2. Variable Assignment
+Assignment means assigning a value to a variable using the = operator.
+name = "Nawaraj"age = 22print(name)print(age)
+Output:
+Nawaraj
+22
+Reassigning variables
+You can change the value of a variable whenever you want.
+age = 20print(age)age = 22print(age)
+Output:
+20
+22
+The variable age now refers to the new value, 22.
+Assigning the result of an expression
+a = 10b = 20total = a + bprint(total)
+Output:
+30
+3. Multiple Assignment
+Python allows you to assign values to multiple variables in different ways.
+A. Assigning multiple variables simultaneously
+name, age, city = "Nawaraj", 22, "Kathmandu"print(name)print(age)print(city)
+Output:
+Nawaraj
+22
+Kathmandu
+B. Assigning the same value to multiple variables
+a = b = c = 100print(a)print(b)print(c)
+Output:
+100
+100
+100
+C. Swapping two variables
+Python makes swapping values very easy.
+a = 10b = 20a, b = b, aprint(a)print(b)
+Output:
+20
+10
+You don't need a temporary variable!
+4. Constants and Conventions
+A constant is a value that should not change throughout a program.
+
+Python does not have a built-in mechanism that strictly prevents reassignment of ordinary variables.
+
+Instead, Python programmers use uppercase names to indicate constants.
+PI = 3.14159MAX_USERS = 100DATABASE_NAME = "student_db"
+You can technically change these values:
+PI = 3.14
+Python will allow it.
+
+However, according to Python conventions, you should avoid changing constants.
+
+Remember: Uppercase naming is a convention, not a restriction enforced by Python.
+5. Dynamic Typing
+Python is a dynamically typed language.
+
+This means you don't need to explicitly declare the data type of a variable. Python determines the type at runtime.
+
+Example:
+value = 100print(type(value))value = "Hello"print(type(value))value = 10.5print(type(value))
+Output:
+<class 'int'>
+<class 'str'>
+<class 'float'>
+Notice that the same variable name value refers to objects of different types at different times.
+
+Compare this with a statically typed language like Java, where variables have declared types.
+
+Important concept:
+
+Python is dynamically typed, but it is also strongly typed.
+
+For example:
+age = 22name = "Nawaraj"# This produces a TypeError# print(age + name)
+Python does not automatically convert the integer into a string during this addition.
+6. Type Checking Using type()
+The built-in type() function tells you the type of an object.
+
+Syntax:
+type(variable)
+Examples:
+name = "Nawaraj"age = 22height = 5.8is_student = Trueprint(type(name))print(type(age))print(type(height))print(type(is_student))
+Output:
+<class 'str'>
+<class 'int'>
+<class 'float'>
+<class 'bool'>
+Using isinstance()
+Python also provides isinstance() to check whether an object belongs to a particular type.
+age = 22print(isinstance(age, int))print(isinstance(age, str))
+Output:
+True
+False
+Difference:
+- type() tells you the exact type.
+- isinstance() checks whether an object is an instance of a type or its subclasses.
+You should understand both.
+7. Type Conversion and Casting
+Type conversion means converting a value from one data type to another.
+
+Python supports two general forms.
+A. Implicit type conversion
+Python automatically converts certain values when an operation requires it.
+a = 10b = 5.5result = a + bprint(result)print(type(result))
+Output:
+15.5
+<class 'float'>
+Python automatically converts the integer 10 into a floating-point value for the calculation.
+B. Explicit type conversion
+You manually convert a value using built-in functions.
+Function	Conversion
+int()	Converts to integer where possible
+float()	Converts to float where possible
+str()	Converts to string
+bool()	Converts to Boolean
+complex()	Converts to complex number
+list()	Converts an iterable to a list
+tuple()	Converts an iterable to a tuple
+set()	Converts an iterable to a set
+Examples:
+# String to integerage = int("22")print(age, type(age))# Integer to floatprice = float(100)print(price, type(price))# Integer to stringnumber = str(500)print(number, type(number))# Integer to Booleanresult = bool(1)print(result, type(result))
+Output:
+22 <class 'int'>
+100.0 <class 'float'>
+500 <class 'str'>
+True <class 'bool'>
+Important: Conversion errors
+Not every value can be converted successfully.
+# This will produce ValueError# age = int("hello")
+Because "hello" cannot be interpreted as an integer.
+
+You should understand these errors because they frequently appear when working with user input, files, APIs, and databases.
+8. Numeric Data Types
+Python has three primary built-in numeric types:
+1. Integer (int)
+2. Floating-point (float)
+3. Complex (complex)
+A. Integer (int)
+An integer represents whole numbers without decimal points.
+age = 22temperature = -5population = 1000000print(age)print(temperature)print(population)
+Python integers can represent arbitrarily large values, limited by available memory.
+number = 999999999999999999999999999999999999print(number)print(type(number))
+B. Float (float)
+A float represents numbers with decimal points.
+price = 99.99height = 5.8temperature = -2.5print(price)print(height)print(temperature)
+Important: Floating-point numbers can have precision limitations.
+print(0.1 + 0.2)
+Output:
+0.30000000000000004
+This happens because many decimal fractions cannot be represented exactly in binary floating-point.
+
+For financial calculations requiring exact decimal arithmetic, Python provides the decimal module.
+C. Complex (complex)
+Complex numbers contain a real part and an imaginary part.
+
+They are written using j instead of the mathematical notation i.
+number = 3 + 5jprint(number)print(type(number))print(number.real)print(number.imag)
+Output:
+(3+5j)
+<class 'complex'>
+3.0
+5.0
+Complex numbers are useful in scientific computing, engineering, and mathematical applications.
+9. String Data Type (str)
+A string represents a sequence of characters.
+
+You can create strings using:
+- Single quotes ' '
+- Double quotes " "
+- Triple quotes ''' ''' or """ """
+Examples:
+name = "Nawaraj"country = 'Nepal'description = """Python is a powerful programming language.It is easy to learn and use."""print(name)print(country)print(description)
+String properties
+Strings are:
+- Ordered: Characters have positions.
+- Immutable: Their contents cannot be changed in place.
+- Iterable: You can loop through their characters.
+- Unicode-based: They support characters from many languages.
+Example:
+language = "Python"print(language[0])print(language[1])print(language[-1])
+Output:
+P
+y
+n
+String concatenation
+Combining strings using +:
+first_name = "Nawaraj"last_name = "Gautam"full_name = first_name + " " + last_nameprint(full_name)
+Output:
+Nawaraj Gautam
+String repetition
+print("Python " * 3)
+Output:
+Python Python Python
+f-strings
+f-strings are a convenient way to insert variables into strings.
+name = "Nawaraj"age = 22print(f"My name is {name} and I am {age} years old.")
+Output:
+My name is Nawaraj and I am 22 years old.
+10. Boolean Data Type (bool)
+Boolean represents one of two values:
+- True
+- False
+Note that the first letters must be uppercase.
+
+Example:
+is_student = Trueis_employed = Falseprint(is_student)print(is_employed)print(type(is_student))
+Output:
+True
+False
+<class 'bool'>
+Boolean expressions
+Boolean values are frequently generated through comparisons.
+a = 10b = 20print(a > b)print(a < b)print(a == b)print(a != b)
+Output:
+False
+True
+False
+True
+Boolean values are especially important when working with conditional statements and loops.
+Boolean conversion
+print(bool(1))print(bool(0))print(bool(""))print(bool("Python"))
+Output:
+True
+False
+False
+True
+This introduces the concept of truthy and falsy values, which you will explore further in conditional statements.
+11. NoneType
+None represents the absence of a value.
+
+It is commonly used when:
+- A variable has no assigned meaningful value yet.
+- A function does not explicitly return anything.
+- You want to represent missing or unavailable data.
+Example:
+result = Noneprint(result)print(type(result))
+Output:
+None
+<class 'NoneType'>
+Checking None
+Use the is operator to check whether a value is None.
+result = Noneprint(result is None)
+Output:
+True
+Important: None is not the same as 0, False, or an empty string.
+print(None == 0)print(None == False)print(None == "")
+Output:
+False
+False
+False
+12. Mutable vs Immutable Objects
+This is one of the most important Python concepts. You should understand it deeply because it becomes essential when learning lists, dictionaries, functions, and object-oriented programming.
+What is mutability?
+Mutability describes whether an object's value can be changed after it has been created.
+
+Python objects are generally classified into two categories.
+A. Mutable objects
+Mutable objects can be modified after creation without creating a new object.
+
+Common examples:
+- list
+- dict
+- set
+- Most user-defined class instances
+Example:
+numbers = [10, 20, 30]numbers[0] = 100print(numbers)
+Output:
+[100, 20, 30]
+The original list has been modified.
+B. Immutable objects
+Immutable objects cannot be modified after creation.
+
+Common examples:
+- int
+- float
+- bool
+- str
+- tuple
+- complex
+- frozenset
+- bytes
+Example:
+name = "Python"# This will produce TypeError# name[0] = "J"
+You cannot change an individual character of an existing string.
+
+However, you can assign a completely new string:
+name = "Python"name = "Java"print(name)
+Output:
+Java
+This does not modify the original string object. The variable now refers to another object.
+Mutable vs immutable comparison
+Mutable	Immutable
+Can be modified	Cannot be modified
+Existing object can change	New object is needed for a changed value
+List	Integer
+Dictionary	String
+Set	Tuple
+Bytearray	Float
+13. Identity vs Equality
+Python provides two different concepts for comparing objects.
+A. Equality (==)
+Equality checks whether two objects have equal values.
+a = [10, 20, 30]b = [10, 20, 30]print(a == b)
+Output:
+True
+Both lists contain the same values.
+B. Identity (is)
+Identity checks whether two variables refer to the exact same object.
+a = [10, 20, 30]b = [10, 20, 30]print(a is b)
+Output:
+False
+Although the values are equal, these are two different list objects.
+Understanding the difference
+a = [10, 20, 30]b = aprint(a == b)print(a is b)
+Output:
+True
+True
+Why?
+
+Because b = a makes both variables refer to the same list object.
+Visual understanding
+Example 1: Separate objects
+Different identity
+a
+
+[10, 20, 30]
+b
+
+[10, 20, 30]
+Same values, separate objects. a == b is True, a is b is False.
+Example 2: Shared object
+Same identity
+a
+
+Reference
+b
+
+Reference
+One list object
+
+[10, 20, 30]
+Both variables refer to the same object. a == b is True, a is b is True.
+Remember:
+- == compares values.
+- is compares object identity.
+- Use is None when checking for None.
+14. Object References
+This is where all the previous concepts come together.
+
+In Python, variables are names that refer to objects. They are not containers that directly store values in the way beginners often imagine.
+
+Consider this:
+a = 100b = aprint(a)print(b)
+Both variables initially refer to the same integer object.
+
+Now consider a mutable object:
+a = [10, 20, 30]b = ab.append(40)print(a)print(b)
+Output:
+[10, 20, 30, 40]
+[10, 20, 30, 40]
+Why did changing b also affect a?
+
+Because both variables refer to the same list object.
+Object reference vs reassignment
+Look at this example:
+a = [10, 20, 30]b = ab = [100, 200, 300]print(a)print(b)
+Output:
+[10, 20, 30]
+[100, 200, 300]
+When you assigned a new list to b, it stopped referring to the original list.
+
+It did not change a.
+Checking object identity using id()
+Python provides the built-in id() function to return an object's identity.
+a = [10, 20, 30]b = aprint(id(a))print(id(b))
+Both outputs will be the same number because they refer to the same object.
+
+The actual number may differ between program executions.
+
+Important: Object references are fundamental to understanding Python's memory model, mutable objects, function arguments, and copying.
+15. Complete Data Types Quick Reference
+Here is a summary of the main built-in data types you should know at this stage.
+Data type	Example	Description
+int	100	Whole numbers
+float	10.5	Decimal numbers
+complex	3+5j	Complex numbers
+str	"Python"	Text
+bool	True	Boolean values
+NoneType	None	Absence of value
+list	[1, 2, 3]	Ordered, mutable collection
+tuple	(1, 2, 3)	Ordered, immutable collection
+range	range(5)	Sequence of integers
+dict	{"name": "Ram"}	Key-value collection
+set	{1, 2, 3}	Unique elements
+frozenset	frozenset({1, 2})	Immutable set
+bytes	b"Hello"	Immutable byte sequence
+bytearray	bytearray(5)	Mutable byte sequence
+You will study collection types in detail in a separate chapter.
+16. Practical Exercises
+Now it's time to test your understanding. Don't just read the examples. Open VS Code and solve these exercises yourself.
+Your exercise tracker
+0/9 completed
+[ ] 1. Personal Information
+Easy
+1. Create variables for your name, age, country, and student status.
+
+2. Print all variables with their data types.
+
+3. Follow Python naming conventions.
+[ ] 2. Type Conversion
+Easy
+1. Take a number stored as a string: number = '250'.
+
+2. Convert it into an integer and a float.
+
+3. Print both values and their types.
+[ ] 3. Multiple Assignment
+Easy
+1. Assign three different values to three variables in one line.
+
+2. Swap the values of two variables without a third variable.
+[ ] 4. Simple Calculator
+Medium
+1. Create two numeric variables.
+
+2. Calculate addition, subtraction, multiplication, and division.
+
+3. Print each result with a meaningful message.
+[ ] 5. Identity vs Equality
+Medium
+1. Create two separate lists containing the same values.
+
+2. Check equality using == and identity using is.
+
+3. Assign one list to another variable and check again.
+[ ] 6. Mutable Objects
+Medium
+1. Create a list and assign it to another variable.
+
+2. Modify the second variable using append().
+
+3. Print both variables and explain the result.
+[ ] 7. Type Investigation
+Medium
+1. Create one variable for each: int, float, complex, str, bool, and None.
+
+2. Use type() and isinstance() to investigate them.
+
+3. Print all results.
+[ ] 8. Object Reference Challenge
+Hard
+1. Create a list named original.
+
+2. Assign it to a variable named reference.
+
+3. Create another list using original.copy().
+
+4. Modify each list separately and observe the results.
+
+5. Explain the difference between shared references and shallow copies.
+[ ] 9. Mini Student Profile
+Hard
+1. Create a student profile using variables.
+
+2. Include name, age, GPA, country, enrollment status, and an optional phone number initialized to None.
+
+3. Display the information with f-strings.
+
+4. Check and display the data type of every variable.
+Show solution guidanceReset progress
+17. Mastery Checklist
+Before moving to the next chapter, make sure you can confidently explain and demonstrate these concepts without looking at notes.
+- [ ] What is a variable, and how does assignment work?
+- [ ] What are Python naming conventions?
+- [ ] How does multiple assignment work?
+- [ ] What are constants?
+- [ ] What is dynamic typing?
+- [ ] What is the difference between type() and isinstance()?
+- [ ] What is implicit and explicit type conversion?
+- [ ] What are Python's numeric data types?
+- [ ] How do strings and Boolean values work?
+- [ ] What is NoneType?
+- [ ] What is the difference between mutable and immutable objects?
+- [ ] What is the difference between == and is?
+- [ ] What are object references?
+- [ ] What does the id() function do?
+My recommendation
+Spend approximately 2–3 days on this chapter.
+Day	Focus
+Day 1	Variables, assignment, naming, dynamic typing, type checking and casting
+Day 2	Data types, mutability, identity, equality and object references
+Day 3	Solve exercises independently and revise difficult concepts
+One important thing: Don't rush through mutable vs immutable objects and object references. These concepts are particularly important when you eventually study Python lists, dictionaries, functions, OOP, and data structures.
+
+Once you can solve these exercises independently and explain the concepts in your own words, you're ready for the next chapter: 3. Operators and Expressions in Python.
