@@ -1,0 +1,434 @@
+7. Strings in Python — Complete Learning Guide
+Strings are one of the most important concepts in Python. Almost every real-world application works with text in some way, including websites, databases, user authentication, data analysis, and automation.
+
+Let's learn strings from beginner to advanced level with practical examples, expected outputs, and problem-solving exercises.
+1. String Creation
+A string is a sequence of characters enclosed within quotation marks.
+
+Python supports three ways to create strings:
+# Single quotesname = 'Nawaraj'# Double quoteslanguage = "Python"# Triple quotesmessage = """Hello,Welcome to Python programming."""print(name)print(language)print(message)
+Output:
+Nawaraj
+Python
+Hello,
+Welcome to Python programming.
+You can also create an empty string:
+text = ""print(len(text))  # 0
+Important: Strings are objects of the str data type.
+name = "Python"print(type(name))
+Output:
+<class 'str'>
+2. String Indexing
+Indexing means accessing individual characters from a string.
+
+Python uses zero-based indexing.
+language = "Python"print(language[0])  # Pprint(language[1])  # yprint(language[2])  # tprint(language[3])  # hprint(language[4])  # oprint(language[5])  # n
+Positive indexing:
+STRING
+P
+
+0
+y
+
+1
+t
+
+2
+h
+
+3
+o
+
+4
+n
+
+5
+Index positions start from 0.
+Negative indexing:
+
+Negative indexing starts from the end of the string.
+language = "Python"print(language[-1])  # nprint(language[-2])  # oprint(language[-3])  # hprint(language[-6])  # P
+NEGATIVE INDEXING
+P
+
+-6
+y
+
+-5
+t
+
+-4
+h
+
+-3
+o
+
+-2
+n
+
+-1
+Index positions start from -6 and end at -1.
+Important: Accessing an invalid index produces an IndexError.
+text = "Python"print(text[10])  # IndexError
+3. String Slicing
+Slicing allows you to extract a portion of a string.
+
+Syntax:
+string[start:end:step]
+- start: Starting index (included).
+- end: Ending index (excluded).
+- step: Number of positions to move.
+Examples:
+text = "Programming"print(text[0:4])   # Progprint(text[0:7])   # Programprint(text[3:8])   # grammprint(text[:6])    # Prograprint(text[6:])    # mmingprint(text[:])     # Programming
+Using negative slicing:
+text = "Python"print(text[-4:-1])  # thoprint(text[-3:])    # hon
+Using step:
+text = "Python"print(text[::1])    # Pythonprint(text[::2])    # Ptoprint(text[::-1])   # nohtyPprint(text[1::2])   # yhn
+A particularly useful technique is reversing a string:
+name = "Nawaraj"reversed_name = name[::-1]print(reversed_name)
+Output:
+jarawaN
+4. String Concatenation
+Concatenation means joining two or more strings together.
+
+We use the + operator.
+first_name = "Nawaraj"last_name = "Gautam"full_name = first_name + " " + last_nameprint(full_name)
+Output:
+Nawaraj Gautam
+You can also concatenate multiple strings:
+a = "Learn"b = "Python"c = "Programming"result = a + " " + b + " " + cprint(result)
+Important: You cannot directly concatenate a string and an integer.
+age = 22# print("Age: " + age)  # TypeErrorprint("Age: " + str(age))
+Output:
+Age: 22
+5. String Repetition
+The * operator repeats a string multiple times.
+text = "Python "print(text * 3)
+Output:
+Python Python Python
+More examples:
+print("Hello " * 2)print("*" * 10)print("ABC" * 4)
+Output:
+Hello Hello
+**********
+ABCABCABCABC
+6. String Immutability
+This is one of the most important concepts to understand.
+
+Strings are immutable, meaning you cannot modify their individual characters after creating them.
+
+Example:
+name = "Python"name[0] = "J"  # TypeError
+You cannot directly change P into J.
+
+However, you can create a new string:
+name = "Python"name = "J" + name[1:]print(name)
+Output:
+Jython
+Notice that we did not modify the original string object. We created a new string and assigned it to the same variable.
+
+Understanding immutability:
+text = "Hello"print(id(text))text = "World"print(id(text))
+The object identity will generally be different because the variable now references a different string object. Python may reuse some immutable objects internally, so object IDs should not be used to infer every implementation detail.
+7. String Methods
+Python provides many built-in string methods for manipulating text.
+
+Let's divide them into categories.
+A. Case Conversion Methods
+Method	Purpose
+upper()	Converts to uppercase
+lower()	Converts to lowercase
+capitalize()	Capitalizes first character
+title()	Capitalizes each word
+swapcase()	Reverses letter cases
+casefold()	Aggressive lowercase conversion for comparisons
+text = "hello python programming"print(text.upper())print(text.lower())print(text.capitalize())print(text.title())print(text.swapcase())print("PYTHON".casefold())
+B. Removing Whitespace
+Method	Purpose
+strip()	Removes whitespace from both ends
+lstrip()	Removes whitespace from left
+rstrip()	Removes whitespace from right
+text = "   Hello Python   "print(text.strip())print(text.lstrip())print(text.rstrip())
+C. Searching Methods
+Method	Purpose
+find()	Returns first matching index or -1
+rfind()	Returns last matching index or -1
+index()	Returns first matching index or raises ValueError
+rindex()	Returns last matching index or raises ValueError
+count()	Counts occurrences
+startswith()	Checks starting characters
+endswith()	Checks ending characters
+text = "Python is easy. Python is powerful."print(text.find("Python"))       # 0print(text.rfind("Python"))      # 16print(text.count("Python"))      # 2print(text.startswith("Python")) # Trueprint(text.endswith("powerful.")) # True
+D. Replacing and Splitting Methods
+Method	Purpose
+replace()	Replaces text
+split()	Splits string into a list
+rsplit()	Splits from the right
+splitlines()	Splits at line boundaries
+partition()	Splits into three parts
+join()	Joins iterable elements
+text = "I love Java"print(text.replace("Java", "Python"))
+Output:
+I love Python
+Split:
+text = "Python Java JavaScript"languages = text.split()print(languages)
+Output:
+['Python', 'Java', 'JavaScript']
+Split using a separator:
+data = "Nawaraj,22,Nepal"result = data.split(",")print(result)
+Join:
+words = ["Python", "is", "powerful"]sentence = " ".join(words)print(sentence)
+Output:
+Python is powerful
+E. Checking String Content
+Method	Purpose
+isalpha()	Checks alphabetic characters
+isdigit()	Checks digit characters
+isnumeric()	Checks numeric characters
+isalnum()	Checks letters and numbers
+isspace()	Checks whitespace
+islower()	Checks lowercase
+isupper()	Checks uppercase
+istitle()	Checks title case
+isascii()	Checks ASCII characters
+Examples:
+print("Python".isalpha())  # Trueprint("12345".isdigit())   # Trueprint("Python123".isalnum()) # Trueprint("Hello World".islower()) # Falseprint("HELLO".isupper())   # Trueprint("   ".isspace())     # True
+Important distinction:
+- isdigit() checks digit characters.
+- isnumeric() accepts a broader range of numeric characters.
+- isalpha() returns False if spaces or numbers are present.
+8. String Formatting
+String formatting allows you to insert variables and values into strings.
+
+There are three important approaches.
+A. f-Strings (Recommended)
+name = "Nawaraj"age = 22language = "Python"print(f"My name is {name}.")print(f"I am {age} years old.")print(f"I am learning {language}.")
+You can also perform calculations:
+a = 10b = 20print(f"Sum = {a + b}")
+B. format() Method
+name = "Nawaraj"age = 22print("My name is {} and I am {} years old.".format(name, age))
+You can specify positions:
+print("{1} is learning {0}".format("Python", "Nawaraj"))
+C. Percentage Formatting
+name = "Nawaraj"age = 22print("Name: %s, Age: %d" % (name, age))
+Useful f-string formatting:
+price = 1234.5678print(f"{price:.2f}")  # 1234.57number = 1000000print(f"{number:,}")   # 1,000,000percentage = 0.85print(f"{percentage:.0%}")  # 85%
+9. String Comparison
+Python allows you to compare strings using comparison operators.
+a = "Python"b = "Python"c = "Java"print(a == b)  # Trueprint(a != c)  # Trueprint(a < c)   # True
+String comparison is generally lexicographical, based on Unicode code points.
+
+Case-sensitive comparison:
+print("Python" == "python")  # False
+For case-insensitive comparison:
+a = "PYTHON"b = "python"print(a.casefold() == b.casefold())  # True
+10. String Searching
+Searching means checking whether a particular character or substring exists inside a string.
+
+Using the in operator:
+text = "Python is an amazing language"print("Python" in text)  # Trueprint("Java" in text)    # False
+Using find():
+text = "I love Python"position = text.find("Python")print(position)  # 7
+Using count():
+text = "banana"print(text.count("a"))  # 3
+Using a loop:
+text = "Python"for char in text:    if char == "o":        print("Found!")
+11. String Manipulation
+String manipulation means modifying, extracting, combining, or transforming text to achieve a particular result.
+
+Remember that strings are immutable, so manipulation creates new strings.
+Example 1: Remove spaces
+text = "P y t h o n"result = text.replace(" ", "")print(result)
+Output:
+Python
+Example 2: Capitalize every word
+text = "python programming is interesting"result = text.title()print(result)
+Example 3: Reverse a string
+text = "Python"result = text[::-1]print(result)
+Example 4: Remove special characters
+text = "Hello@Python#123!"result = ""for char in text:    if char.isalnum() or char.isspace():        result += charprint(result)
+Output:
+HelloPython123
+Example 5: Extract digits
+text = "abc123xyz456"digits = ""for char in text:    if char.isdigit():        digits += charprint(digits)
+Output:
+123456
+12. Palindrome Checking
+A palindrome is a word, number, or sequence that reads the same forward and backward.
+
+Examples:
+- madam
+- level
+- radar
+- 121
+- 12321
+Method 1: Using slicing
+text = input("Enter a word: ")if text == text[::-1]:    print("Palindrome")else:    print("Not a palindrome")
+Method 2: Using a loop
+text = "madam"reversed_text = ""for char in text:    reversed_text = char + reversed_textif text == reversed_text:    print("Palindrome")else:    print("Not palindrome")
+Method 3: Two-pointer approach
+text = "madam"left = 0right = len(text) - 1is_palindrome = Truewhile left < right:    if text[left] != text[right]:        is_palindrome = False        break    left += 1    right -= 1print(is_palindrome)
+This third approach is especially useful for DSA because it develops your understanding of two pointers.
+13. Anagram Checking
+Two strings are anagrams if they contain exactly the same characters with the same frequencies, but possibly in a different order.
+
+Examples:
+- listen → silent
+- heart → earth
+- race → care
+Method 1: Using sorted()
+a = "listen"b = "silent"if sorted(a) == sorted(b):    print("Anagram")else:    print("Not anagram")
+Method 2: Using character frequency
+a = "listen"b = "silent"if len(a) != len(b):    print("Not anagram")else:    for char in a:        if a.count(char) != b.count(char):            print("Not anagram")            break    else:        print("Anagram")
+Note: This frequency approach works for these examples, but checking every character repeatedly can be inefficient.
+
+Method 3: Using Counter (Recommended)
+from collections import Countera = "listen"b = "silent"if Counter(a) == Counter(b):    print("Anagram")else:    print("Not anagram")
+For real-world text, decide whether spaces and uppercase/lowercase should matter. For example:
+from collections import Countera = "Dormitory".casefold()b = "Dirty room".replace(" ", "").casefold()print(Counter(a) == Counter(b))
+Output:
+True
+14. Frequency Counting
+Frequency counting means calculating how many times each character or element appears in a string.
+
+This is an important concept in DSA and coding interviews.
+Method 1: Using count()
+text = "banana"for char in set(text):    print(char, text.count(char))
+Method 2: Using a Dictionary
+text = "banana"frequency = {}for char in text:    if char in frequency:        frequency[char] += 1    else:        frequency[char] = 1print(frequency)
+Output (dictionary order follows first appearance):
+{'b': 1, 'a': 3, 'n': 2}
+Method 3: Using get()
+A cleaner approach:
+text = "banana"frequency = {}for char in text:    frequency[char] = frequency.get(char, 0) + 1print(frequency)
+Method 4: Using Counter
+from collections import Countertext = "banana"frequency = Counter(text)print(frequency)print(frequency["a"])  # 3
+15. Important Advanced String Concepts
+These are additional concepts worth learning before moving to the next Python topic.
+Concept	Example
+Escape characters	"\n, \t, \\, \"""
+Raw strings	"r""C:\Users\HP"""
+Multiline strings	"""""""Hello World"""""""
+String membership	"""Py"" in ""Python"""
+String iteration	for char in text
+ord()	"ord(""A"") → 65"
+chr()	chr(65) → A
+len()	"len(""Python"") → 6"
+enumerate()	Index and character together
+max() / min()	Largest/smallest character by code point
+sorted()	Sort characters
+bytes vs str	Text vs binary data
+Encoding	UTF-8
+Unicode	International characters
+String performance	Efficient concatenation with join()
+A. Escape Characters
+print("Hello\nWorld")print("Hello\tWorld")print("He said \"Hello\"")print("C:\\Users\\HP")
+B. ord() and chr()
+print(ord("A"))  # 65print(chr(65))   # A
+These are useful when learning ASCII, Unicode, and character-based algorithms.
+C. enumerate()
+text = "Python"for index, char in enumerate(text):    print(index, char)
+D. Raw Strings
+path = r"C:\Users\HP\Desktop"print(path)
+Useful when working with Windows file paths and regular expressions.
+E. String Joining for Performance
+Instead of repeatedly concatenating strings inside a large loop:
+words = ["Python", "is", "powerful"]result = " ".join(words)print(result)
+join() is generally preferable when combining many strings.
+16. Practical Programming Examples
+Try understanding these programs and their logic.
+
+Program 1: Count vowels and consonants
+text = "Python Programming"vowels = 0consonants = 0for char in text.lower():    if char.isalpha():        if char in "aeiou":            vowels += 1        else:            consonants += 1print("Vowels:", vowels)print("Consonants:", consonants)
+Program 2: Find the most frequent character
+text = "programming"frequency = {}for char in text:    frequency[char] = frequency.get(char, 0) + 1most_frequent = max(frequency, key=frequency.get)print(most_frequent)
+Program 3: Remove duplicate characters
+text = "programming"result = ""for char in text:    if char not in result:        result += charprint(result)
+Program 4: Count words in a sentence
+sentence = "Python is easy to learn"words = sentence.split()print("Total words:", len(words))
+Program 5: Find the longest word
+sentence = "Python programming is interesting"words = sentence.split()longest = max(words, key=len)print(longest)
+17. Practice Exercises
+Practice these yourself before looking at the answers. Try to solve them without copying the examples above.
+Your string practice
+0/15 completed
+Easy
+[ ] 1. Print the first, last, and middle character of a string.
+[ ] 2. Count the total number of characters without using len().
+[ ] 3. Convert a string to uppercase and lowercase.
+[ ] 4. Reverse a string without using slicing.
+[ ] 5. Count the vowels in a given sentence.
+Medium
+[ ] 6. Check whether a string is a palindrome, ignoring uppercase/lowercase.
+[ ] 7. Count how many times each character appears using a dictionary.
+[ ] 8. Remove all duplicate characters while preserving their original order.
+[ ] 9. Check whether two strings are anagrams.
+[ ] 10. Find the first non-repeating character in a string.
+Hard
+[ ] 11. Find the longest word in a sentence without using max().
+[ ] 12. Find the most frequently occurring character.
+[ ] 13. Check whether one string is a rotation of another.
+[ ] 14. Find the longest substring without repeating characters.
+[ ] 15. Group a list of words into anagram groups.
+Reset progress
+18. Mini Project: Text Analyzer
+After completing the exercises, build this small project.
+
+Requirements:
+1. Accept a sentence from the user.
+2. Count total characters.
+3. Count total words.
+4. Count vowels and consonants.
+5. Count uppercase and lowercase letters.
+6. Find the most frequent character.
+7. Display the reversed sentence.
+8. Check whether the sentence is a palindrome (ignoring spaces and case).
+Expected interaction:
+Enter a sentence: Python is amazing
+
+--- TEXT ANALYZER ---
+
+Total characters: 17
+Total words: 3
+Vowels: 6
+Consonants: 9
+Uppercase: 1
+Lowercase: 14
+Reversed: gnizama si nohtyP
+The exact character counts depend on whether you include spaces; define your counting rules clearly.
+19. What You Must Master Before Moving On
+Python Strings — Mastery Checklist
+YOUR PROGRESS
+
+0%
+[ ] String creation and indexing
+[ ] Positive and negative indexing
+[ ] Slicing with start, end and step
+[ ] Concatenation and repetition
+[ ] String immutability
+[ ] Common string methods
+[ ] String formatting and f-strings
+[ ] String comparison and searching
+[ ] String manipulation
+[ ] Palindrome and anagram problems
+[ ] Character frequency using dictionaries
+[ ] Counter and enumerate
+[ ] Unicode, encoding and escape characters
+[ ] Text Analyzer mini project
+My recommendation: Spend 3–4 days on strings. Don't just memorize methods. Focus particularly on slicing, immutability, dictionary-based frequency counting, palindrome checking, and anagram problems. These concepts will directly help you when you start solving DSA and LeetCode problems using Python.
+
+Next topic in your Python roadmap:
+8. Lists
+- List creation
+- Indexing and slicing
+- Adding and removing elements
+- Updating elements
+- List methods
+- List iteration
+- List comprehension
+- Nested lists
+- Copying lists
+- Sorting and searching
+- List operations
+- List-based problem solving
+Do you like this personality?

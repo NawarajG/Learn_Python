@@ -1,0 +1,607 @@
+5. Conditional Statements in Python
+Conditional statements allow a Python program to make decisions and execute different blocks of code depending on whether a condition is True or False.
+
+For example:
+- If a student gets 40 or more marks, they pass.
+- If the temperature is high, display a warning.
+- If a user enters the correct password, allow login.
+- If a product is out of stock, display an unavailable message.
+Conditional statements are essential for developing real-world applications.
+
+1. if Statement
+The if statement executes a block of code only when its condition is True.
+
+Syntax:
+if condition:    # code executes if condition is True
+
+
+
+Example:
+age = 20if age >= 18:    print("You are eligible to vote.")
+
+
+
+Output:
+You are eligible to vote.
+
+
+Dry Run:
+1. age = 20
+2. Python checks age >= 18.
+3. 20 >= 18 evaluates to True.
+4. The indented block executes.
+Another example:
+temperature = 35if temperature > 30:    print("It is a hot day.")
+
+
+
+Output:
+It is a hot day.
+
+
+Remember: Python uses indentation to identify the body of an if statement.
+
+2. if-else Statement
+The if-else statement executes one block when the condition is True and another block when it is False.
+
+Syntax:
+if condition:    # executes if Trueelse:    # executes if False
+
+
+
+Example:
+number = 7if number % 2 == 0:    print("Even number")else:    print("Odd number")
+
+
+
+Output:
+Odd number
+
+
+How it works:
+- number % 2 calculates the remainder.
+- If the remainder is 0, the number is even.
+- Otherwise, the number is odd.
+Real-world example:
+username = "admin"password = "12345"if username == "admin" and password == "12345":    print("Login successful")else:    print("Invalid username or password")
+
+
+
+Output:
+Login successful
+
+
+
+3. if-elif-else Statement
+Use elif (short for else if) when you need to check multiple conditions.
+
+Syntax:
+if condition1:    # first conditionelif condition2:    # second conditionelif condition3:    # third conditionelse:    # if none of the conditions are True
+
+
+
+Example: Grade Calculator
+marks = 85if marks >= 90:    print("Grade A+")elif marks >= 80:    print("Grade A")elif marks >= 70:    print("Grade B")elif marks >= 60:    print("Grade C")elif marks >= 40:    print("Grade D")else:    print("Fail")
+
+
+
+Output:
+Grade A
+
+
+Important concept:
+
+Python checks conditions from top to bottom.
+- When it finds the first True condition, its block executes.
+- The remaining conditions are skipped.
+- If none are true, else executes.
+Common mistake:
+marks = 85if marks >= 40:    print("Pass")elif marks >= 80:    print("Excellent")
+
+
+
+Output:
+Pass
+
+
+Why? Because marks >= 40 is already True. Python never checks the second condition.
+
+Always arrange conditions carefully, generally from the highest threshold to the lowest.
+
+4. Nested Conditions
+A nested condition means placing one conditional statement inside another conditional statement.
+
+Example:
+age = 22has_license = Trueif age >= 18:    if has_license:        print("You can drive.")    else:        print("You need a driving license.")else:    print("You are underage.")
+
+
+
+Output:
+You can drive.
+
+
+How it works:
+1. Python checks whether the person is at least 18.
+2. If true, it checks whether they have a driving license.
+3. If both conditions are true, driving is allowed.
+Another example:
+username = "nawaraj"password = "python123"if username == "nawaraj":    if password == "python123":        print("Welcome!")    else:        print("Incorrect password.")else:    print("Username not found.")
+
+
+
+Nested conditions are useful when one decision depends on another decision.
+
+5. Multiple Conditions
+You can combine multiple conditions using logical operators.
+
+Python provides three main logical operators:
+Operator	Meaning	Example
+and	Both conditions must be True	age >= 18 and age <= 60
+or	At least one condition must be True	"day == ""Saturday"" or day == ""Sunday"""
+not	Reverses the Boolean result	not is_logged_in
+
+Example 1: Using and
+age = 25has_id = Trueif age >= 18 and has_id:    print("Entry allowed")else:    print("Entry denied")
+
+
+
+Output:
+Entry allowed
+
+
+Example 2: Using or
+day = "Sunday"if day == "Saturday" or day == "Sunday":    print("Weekend")else:    print("Weekday")
+
+
+
+Output:
+Weekend
+
+
+Example 3: Using not
+is_raining = Falseif not is_raining:    print("You can go outside.")
+
+
+
+Output:
+You can go outside.
+
+
+Example 4: Combining multiple operators
+age = 25income = 50000credit_score = 750if age >= 18 and income >= 30000 and credit_score >= 700:    print("Loan approved")else:    print("Loan rejected")
+
+
+
+Output:
+Loan approved
+
+
+
+6. Ternary Operators (Conditional Expressions)
+A ternary operator allows you to write a simple if-else expression in a single line.
+
+Syntax:
+value_if_true if condition else value_if_false
+
+
+
+Example:
+age = 20result = "Adult" if age >= 18 else "Minor"print(result)
+
+
+
+Output:
+Adult
+
+
+This is equivalent to:
+age = 20if age >= 18:    result = "Adult"else:    result = "Minor"print(result)
+
+
+
+Another example:
+number = 10result = "Even" if number % 2 == 0 else "Odd"print(result)
+
+
+
+Output:
+Even
+
+
+Nested ternary expression:
+marks = 85grade = "A" if marks >= 80 else "B" if marks >= 60 else "C"print(grade)
+
+
+
+Output:
+A
+
+
+Avoid excessive nested ternary expressions because they reduce readability. Use normal if-elif-else when decisions become complex.
+
+7. Truthy and Falsy Values
+In Python, values can be evaluated as either True or False in conditional statements.
+
+These are called truthy and falsy values.
+Falsy values
+The following values evaluate to False:
+Value	Boolean result
+False	False
+None	False
+0	False
+0.0	False
+""""""	False
+[]	False
+{}	False
+()	False
+set()	False
+
+Almost everything else evaluates to True.
+
+Examples of truthy values:
+bool(10)          # Truebool(-5)          # Truebool("Python")    # Truebool("0")         # Truebool([1, 2, 3])   # Truebool({"a": 1})    # True
+
+
+
+Using truthy and falsy values in conditions
+username = ""if username:    print("Username entered")else:    print("Username is empty")
+
+
+
+Output:
+Username is empty
+
+
+Why?
+
+An empty string "" is falsy, so the else block executes.
+
+Real-world example:
+cart = ["Laptop", "Mouse"]if cart:    print("Your cart contains products.")else:    print("Your cart is empty.")
+
+
+
+Output:
+Your cart contains products.
+
+
+Important: "0" is truthy, but 0 is falsy. This is because "0" is a non-empty string.
+
+8. Boolean Evaluation
+Boolean evaluation means determining whether an expression evaluates to True or False.
+
+Python uses the bool() function to convert values into Boolean values.
+
+Examples:
+print(bool(100))print(bool(0))print(bool("Hello"))print(bool(""))print(bool(None))print(bool([1, 2]))
+
+
+
+Output:
+True
+False
+True
+False
+False
+True
+
+
+Comparison expressions
+Comparison operators also produce Boolean results.
+print(10 > 5)     # Trueprint(10 < 5)     # Falseprint(10 == 10)   # Trueprint(10 != 5)    # Trueprint(10 >= 10)   # Trueprint(5 <= 3)     # False
+
+
+
+Short-circuit evaluation
+Python sometimes stops evaluating a logical expression as soon as the final result is known.
+
+With and:
+x = 0result = x != 0 and 10 / x > 2print(result)
+
+
+
+Output:
+False
+
+
+Python does not evaluate 10 / x because the first condition is already False.
+
+With or:
+x = 10result = x > 5 or 10 / 0 > 2print(result)
+
+
+
+Output:
+True
+
+
+Python stops after the first condition because it is already True.
+
+This behavior is called short-circuit evaluation.
+
+9. Logical Decision-Making
+Logical decision-making means combining conditions to solve practical problems.
+
+Let's understand through some real-world examples.
+Example 1: Student Pass or Fail
+marks = 75attendance = 80if marks >= 40 and attendance >= 75:    print("Student passed")else:    print("Student failed")
+
+
+
+Example 2: ATM Withdrawal
+balance = 5000withdraw = 2000if withdraw > 0 and withdraw <= balance:    balance -= withdraw    print("Withdrawal successful")    print("Remaining balance:", balance)else:    print("Insufficient balance or invalid amount")
+
+
+
+Output:
+Withdrawal successful
+Remaining balance: 3000
+
+
+Example 3: Electricity Bill Calculator
+units = 150if units <= 50:    bill = units * 5elif units <= 100:    bill = 50 * 5 + (units - 50) * 7else:    bill = 50 * 5 + 50 * 7 + (units - 100) * 10print("Electricity bill:", bill)
+
+
+
+Output:
+Electricity bill: 1000
+
+
+These examples demonstrate how conditional statements form the foundation of application logic.
+
+10. match-case Statements
+Python introduced match-case in Python 3.10.
+
+It provides structural pattern matching, which is useful when comparing a value against multiple possible patterns.
+
+It can be used as an alternative to certain if-elif-else structures.
+
+Syntax:
+match variable:    case value1:        # code    case value2:        # code    case _:        # default code
+
+
+
+The underscore _ acts as a wildcard pattern, matching anything not matched earlier.
+Example: Day Selection
+day = 3match day:    case 1:        print("Sunday")    case 2:        print("Monday")    case 3:        print("Tuesday")    case 4:        print("Wednesday")    case 5:        print("Thursday")    case 6:        print("Friday")    case 7:        print("Saturday")    case _:        print("Invalid day")
+
+
+
+Output:
+Tuesday
+
+
+Example: Simple Calculator
+num1 = 20num2 = 10operator = "+"match operator:    case "+":        print(num1 + num2)    case "-":        print(num1 - num2)    case "*":        print(num1 * num2)    case "/":        print(num1 / num2)    case _:        print("Invalid operator")
+
+
+
+Output:
+30
+
+
+Multiple values in one case
+You can match multiple alternative values using |.
+day = "Saturday"match day:    case "Saturday" | "Sunday":        print("Weekend")    case "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday":        print("Weekday")    case _:        print("Invalid day")
+
+
+
+Output:
+Weekend
+
+
+
+11. Nested match-case
+A nested match-case means placing one match statement inside another match statement.
+
+It is useful when you need to make decisions based on multiple levels of categories.
+
+Example: Food Ordering System
+category = "Pizza"item = "Margherita"match category:    case "Pizza":        match item:            case "Margherita":                print("Price: Rs. 400")            case "Pepperoni":                print("Price: Rs. 500")            case _:                print("Pizza not available")    case "Burger":        match item:            case "Chicken Burger":                print("Price: Rs. 250")            case "Veg Burger":                print("Price: Rs. 200")            case _:                print("Burger not available")    case _:        print("Category not available")
+
+
+
+Output:
+Price: Rs. 400
+
+
+Important: match-case can do much more than simple value comparisons. It also supports:
+- Sequence patterns
+- Mapping patterns
+- Class patterns
+- OR patterns
+- Guard conditions
+- Capturing patterns
+These are advanced structural pattern-matching features worth learning later.
+
+12. Important Differences to Remember
+Concept	Main purpose
+if	Check one condition
+if-else	Choose between two paths
+if-elif-else	Choose between multiple conditions
+Nested conditions	Make dependent decisions
+Logical operators	Combine conditions
+Ternary operator	Write simple conditional expressions
+Truthy/falsy	Evaluate values as Boolean
+Boolean evaluation	Determine True/False results
+match-case	Match values against patterns
+Nested match-case	Match patterns at multiple levels
+
+13. Common Mistakes to Avoid
+1. Forgetting the colon
+
+Incorrect:
+if age >= 18    print("Adult")
+
+
+
+Correct:
+if age >= 18:    print("Adult")
+
+
+
+2. Using = instead of ==
+
+Incorrect:
+if age = 18:    print("Adult")
+
+
+
+Correct:
+if age == 18:    print("Adult")
+
+
+
+3. Incorrect indentation
+
+Incorrect:
+if age >= 18:print("Adult")
+
+
+
+Correct:
+if age >= 18:    print("Adult")
+
+
+
+4. Incorrect condition order
+
+Incorrect:
+marks = 95if marks >= 40:    print("Pass")elif marks >= 90:    print("Excellent")
+
+
+
+Correct:
+if marks >= 90:    print("Excellent")elif marks >= 40:    print("Pass")
+
+
+
+5. Confusing is and ==
+a = 1000b = 1000print(a == b)  # True: values are equalprint(a is b)  # Identity comparison; do not use for numeric equality
+
+
+
+Use == for value comparisons. Use is when checking object identity, particularly is None.
+
+14. Practice Exercises
+Try solving these exercises yourself before looking for solutions.
+Beginner level
+1. Write a program to check whether a number is positive, negative, or zero.
+2. Write a program to check whether a person is eligible to vote.
+3. Write a program to determine whether a number is even or odd.
+4. Write a program to find the largest of two numbers.
+5. Write a program to check whether a student passed or failed (passing marks: 40).
+Intermediate level
+6. Find the largest among three numbers.
+7. Create a grading system using if-elif-else.
+8. Create a simple login system with username and password.
+9. Check whether a year is a leap year.
+10. Create an electricity bill calculator using different unit ranges.
+11. Write a program to check whether a character is a vowel or consonant.
+12. Create a simple calculator using match-case.
+13. Check whether a user-entered list is empty or not.
+Advanced level
+14. Create an ATM withdrawal program with balance validation.
+15. Create a ticket pricing system based on age and ticket category.
+16. Build a student scholarship eligibility checker using multiple conditions.
+17. Create a restaurant ordering system using nested match-case.
+18. Build a basic authentication system with three login attempts.
+19. Create a tax calculator using multiple income ranges.
+20. Build a bank loan eligibility system using age, salary, and credit score.
+15. Test Your Understanding
+Try these without running the code first.
+Conditional statements quiz
+0/5 answered
+
+1. What will this code print?
+x = 0
+if x:
+    print('Yes')
+else:
+    print('No')
+
+
+Yes
+
+No
+
+0
+
+Error
+
+
+
+
+2. What is the output?
+x = 10
+if x > 5:
+    print('A')
+elif x > 8:
+    print('B')
+
+
+A
+
+B
+
+A and B
+
+Error
+
+
+
+
+3. Which operator checks whether both conditions are True?
+
+or
+
+not
+
+and
+
+is
+
+
+
+
+4. Which Python version introduced match-case?
+
+Python 3.6
+
+Python 3.8
+
+Python 3.10
+
+Python 3.12
+
+
+
+
+5. What does bool([]) return?
+
+True
+
+False
+
+None
+
+Error
+
+
+
+Submit answers
+
+16. What You Should Master Before Moving Forward
+Use this checklist to track your progress.
+- [ ] Understand if, else, and elif.
+- [ ] Write nested conditional statements.
+- [ ] Combine conditions using and, or, and not.
+- [ ] Understand truthy and falsy values.
+- [ ] Understand Boolean expressions and short-circuit evaluation.
+- [ ] Write ternary expressions.
+- [ ] Use match-case and wildcard patterns.
+- [ ] Solve problems involving real-world decision-making.
+- [ ] Complete at least 15 practice exercises independently.
+My recommendation: Don't just memorize conditional syntax. Focus on developing logical thinking: given a problem, identify the conditions, determine their order, and translate them into Python code.
+
+Once you can independently solve the intermediate exercises, you're ready to move forward to Functions in Python.
