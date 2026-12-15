@@ -1,0 +1,953 @@
+13. Mathematical Programming in Python
+Mathematical programming is about using programming logic to solve mathematical problems.
+
+It is an important part of learning Python because it improves your:
+- Logical thinking.
+- Problem-solving ability.
+- Understanding of loops and conditions.
+- Ability to work with numbers and formulas.
+- Preparation for Data Structures and Algorithms (DSA).
+We will cover each topic with explanations, Python code, expected outputs, and practical examples.
+1. Basic Mathematical Operations
+Python supports the basic mathematical operations through arithmetic operators.
+Operator	Operation	Example	Result
++	Addition	10 + 5	15
+-	Subtraction	10 - 5	5
+*	Multiplication	10 * 5	50
+/	Division	10 / 5	2.0
+//	Floor division	10 // 3	3
+%	Modulus (remainder)	10 % 3	1
+**	Exponentiation	2 ** 3	8
+Example 1: Basic calculator
+a = 20b = 5print("Addition:", a + b)print("Subtraction:", a - b)print("Multiplication:", a * b)print("Division:", a / b)print("Floor Division:", a // b)print("Modulus:", a % b)print("Power:", a ** b)
+
+
+Output:
+Addition: 25
+Subtraction: 15
+Multiplication: 100
+Division: 4.0
+Floor Division: 4
+Modulus: 0
+Power: 3200000
+
+
+Example 2: Understanding division and modulus
+print(17 / 5)print(17 // 5)print(17 % 5)
+
+
+Output:
+3.4
+3
+2
+
+
+Explanation:
+- / gives the division result.
+- // gives the floor of the division result.
+- % gives the remainder.
+Visual example: 17 divided by 5
+17
+=
+5 × 3
+15 used
+2
+Remaining
+
+Quotient = 3, Remainder = 2.
+
+Example 3: Using mathematical operations with user input
+num1 = float(input("Enter first number: "))num2 = float(input("Enter second number: "))print("Sum:", num1 + num2)print("Difference:", num1 - num2)print("Product:", num1 * num2)if num2 != 0:    print("Division:", num1 / num2)else:    print("Cannot divide by zero.")
+
+
+Other useful mathematical functions
+Python provides built-in functions and a math module.
+print(abs(-15))       # 15print(round(3.14159, 2))  # 3.14print(pow(2, 3))      # 8print(divmod(17, 5))  # (3, 2)
+
+
+Some useful functions from the math module:
+import mathprint(math.sqrt(25))       # 5.0print(math.factorial(5))   # 120print(math.ceil(4.2))      # 5print(math.floor(4.8))     # 4print(math.pi)             # 3.14159...
+
+
+2. Prime Numbers
+A prime number is a natural number greater than 1 that has exactly two positive factors:
+1. 1
+2. The number itself.
+Examples:
+2, 3, 5, 7, 11, 13, 17, 19, 23
+
+
+Examples of non-prime numbers:
+1, 4, 6, 8, 9, 10, 12, 15
+
+
+Remember:
+- 1 is neither prime nor composite.
+- 2 is the smallest prime number.
+- 2 is the only even prime number.
+Example 1: Check whether a number is prime
+number = 7if number <= 1:    print("Not a prime number")else:    is_prime = True    for i in range(2, number):        if number % i == 0:            is_prime = False            break    if is_prime:        print("Prime number")    else:        print("Not a prime number")
+
+
+Output:
+Prime number
+
+
+How does this work?
+Let's check whether 7 is prime.
+Divisor (i)	7 % i	Divisible?
+2	1	No
+3	1	No
+4	3	No
+5	2	No
+6	1	No
+None of the numbers divides 7 exactly, so it is prime.
+Example 2: Improved prime-checking solution
+We don't need to check every number up to number - 1.
+
+We only need to check possible divisors up to the square root of the number.
+import mathdef is_prime(number):    if number <= 1:        return False    for i in range(2, math.isqrt(number) + 1):        if number % i == 0:            return False    return Trueprint(is_prime(7))print(is_prime(15))print(is_prime(29))
+
+
+Output:
+True
+False
+True
+
+
+Why only up to the square root?
+
+If a number has a factor greater than its square root, it must have a corresponding factor smaller than its square root.
+
+Therefore, checking beyond the square root is unnecessary.
+Example 3: Print prime numbers within a range
+for number in range(1, 21):    if number <= 1:        continue    is_prime = True    for i in range(2, int(number ** 0.5) + 1):        if number % i == 0:            is_prime = False            break    if is_prime:        print(number)
+
+
+Output:
+2
+3
+5
+7
+11
+13
+17
+19
+
+
+Complexity: The optimized prime check takes \(O(\sqrt n)\) time.
+3. Factorials
+The factorial of a non-negative integer is the product of all positive integers from 1 up to that number.
+
+It is represented by the symbol !.
+
+For example:
+\[
+5! = 5 \times 4 \times 3 \times 2 \times 1 = 120
+\]
+
+Other examples:
+Number	Factorial
+0	1
+1	1
+2	2
+3	6
+4	24
+5	120
+Important:
+\[
+0! = 1
+\]
+
+Example 1: Factorial using a for loop
+number = 5factorial = 1for i in range(1, number + 1):    factorial *= iprint(factorial)
+
+
+Output:
+120
+
+
+Dry run
+Iteration	i	Calculation	factorial
+Initial	—	—	1
+1	1	1 × 1	1
+2	2	1 × 2	2
+3	3	2 × 3	6
+4	4	6 × 4	24
+5	5	24 × 5	120
+Example 2: Factorial using a function
+def factorial(number):    if number < 0:        return None    result = 1    for i in range(1, number + 1):        result *= i    return resultprint(factorial(5))print(factorial(0))print(factorial(-3))
+
+
+Output:
+120
+1
+None
+
+
+Example 3: Factorial using recursion
+Recursion means a function calls itself.
+def factorial(number):    if number == 0 or number == 1:        return 1    return number * factorial(number - 1)print(factorial(5))
+
+
+Output:
+120
+
+
+How the function works:
+factorial(5)
+= 5 × factorial(4)
+= 5 × 4 × factorial(3)
+= 5 × 4 × 3 × factorial(2)
+= 5 × 4 × 3 × 2 × factorial(1)
+= 5 × 4 × 3 × 2 × 1
+= 120
+
+
+Complexity:
+- Iterative factorial: \(O(n)\) time and \(O(1)\) auxiliary space.
+- Recursive factorial: \(O(n)\) time and \(O(n)\) call-stack space.
+4. Fibonacci Sequence
+The Fibonacci sequence is a series of numbers in which each number is the sum of the two preceding numbers.
+
+The sequence usually starts with 0 and 1.
+Fibonacci sequence
+0
+#0
+1
+#1
+1
+#2
+2
+#3
+3
+#4
+5
+#5
+8
+#6
+13
+#7
+
+Each new term is the sum of the previous two terms.
+The mathematical rule is:
+\[
+F(n) = F(n-1) + F(n-2)
+\]
+
+Where:
+\[
+F(0)=0,\quad F(1)=1
+\]
+
+Example 1: Generate Fibonacci numbers using a loop
+n = 8a = 0b = 1for i in range(n):    print(a, end=" ")    a, b = b, a + b
+
+
+Output:
+0 1 1 2 3 5 8 13
+
+
+How does it work?
+Initially:
+a = 0
+b = 1
+
+
+The statement:
+a, b = b, a + b
+
+
+updates both variables together.
+Iteration	a before	b before	New a	New b
+1	0	1	1	1
+2	1	1	1	2
+3	1	2	2	3
+4	2	3	3	5
+5	3	5	5	8
+Example 2: Fibonacci using a function
+def fibonacci(n):    a = 0    b = 1    for i in range(n):        print(a, end=" ")        a, b = b, a + bfibonacci(10)
+
+
+Output:
+0 1 1 2 3 5 8 13 21 34
+
+
+Example 3: Fibonacci using recursion
+def fibonacci(n):    if n <= 1:        return n    return fibonacci(n - 1) + fibonacci(n - 2)for i in range(8):    print(fibonacci(i), end=" ")
+
+
+Output:
+0 1 1 2 3 5 8 13
+
+
+Important for DSA: This basic recursive version repeats many calculations. Its time complexity is exponential, approximately \(O(2^n)\). The iterative solution takes \(O(n)\) time and \(O(1)\) auxiliary space.
+5. GCD and LCM
+GCD and LCM are two important mathematical concepts used in programming.
+A. GCD — Greatest Common Divisor
+GCD is the largest positive integer that divides two or more numbers without leaving a remainder.
+
+Example:
+Numbers: 12 and 18
+
+Factors of 12: 1, 2, 3, 4, 6, 12
+Factors of 18: 1, 2, 3, 6, 9, 18
+
+Common factors: 1, 2, 3, 6
+
+GCD = 6
+
+
+B. LCM — Least Common Multiple
+LCM is the smallest positive integer that is divisible by both numbers.
+
+Example:
+Multiples of 4: 4, 8, 12, 16, 20, 24 ...
+Multiples of 6: 6, 12, 18, 24, 30 ...
+
+LCM = 12
+
+
+C. Understanding GCD and LCM together
+For this example, consider 48 and 18.
+A = 482
+
+2
+
+2
+
+2
+
+3
+
+
+
+B = 182
+
+3
+
+3
+
+
+
+
+A only2
+2
+2
+
+
+Shared2
+3
+
+
+B only3
+
+
+
+
+
+
+
+
+\(\text{GCF}(48,18)=2\times3=6\)
+\(\text{LCM}(48,18)=2\times2\times2\times2\times3\times3=144\)
+
+\(A\)
+
+
+
+\(B\)
+
+
+
+Focus
+GCFLCMBoth
+
+
+
+
+
+
+
+
+
+
+Give feedback
+
+The mathematical relationship for positive integers is:
+\[
+GCD(a,b) \times LCM(a,b) = a \times b
+\]
+
+Example 1: Find GCD using a loop
+a = 12b = 18gcd = 1for i in range(1, min(a, b) + 1):    if a % i == 0 and b % i == 0:        gcd = iprint(gcd)
+
+
+Output:
+6
+
+
+This approach checks every possible common divisor.
+Example 2: GCD using the Euclidean algorithm
+The Euclidean algorithm is a much more efficient way to find GCD.
+
+Its main idea:
+\[
+GCD(a,b) = GCD(b,a \bmod b)
+\]
+
+Repeat until the second number becomes zero.
+def gcd(a, b):    while b != 0:        a, b = b, a % b    return abs(a)print(gcd(48, 18))print(gcd(12, 18))
+
+
+Output:
+6
+6
+
+
+Dry run for gcd(48, 18):
+Step	a	b	a % b
+1	48	18	12
+2	18	12	6
+3	12	6	0
+When b becomes zero, a contains the GCD: 6.
+Example 3: Find LCM using GCD
+We can calculate LCM using the relationship:
+\[
+LCM(a,b) = \frac{|a \times b|}{GCD(a,b)}
+\]
+
+In code, divide before multiplying to keep intermediate values smaller.
+def gcd(a, b):    while b:        a, b = b, a % b    return abs(a)def lcm(a, b):    if a == 0 or b == 0:        return 0    return abs(a // gcd(a, b) * b)print(lcm(12, 18))print(lcm(4, 6))
+
+
+Output:
+36
+12
+
+
+Python also provides built-in functions:
+import mathprint(math.gcd(48, 18))print(math.lcm(12, 18))
+
+
+Output:
+6
+36
+
+
+Complexity: The Euclidean algorithm takes \(O(\log(\min(a,b)))\) time.
+6. Armstrong Numbers
+An Armstrong number is a number equal to the sum of its digits, each raised to the power of the number of digits.
+
+For a three-digit number, each digit is raised to the power of 3.
+
+Example:
+\[
+153 = 1^3 + 5^3 + 3^3
+\]
+
+\[
+153 = 1 + 125 + 27 = 153
+\]
+
+Therefore, 153 is an Armstrong number.
+
+Other examples:
+0, 1, 153, 370, 371, 407, 1634
+
+
+Example 1: Check an Armstrong number
+number = 153original = numberdigits = len(str(number))total = 0while number > 0:    digit = number % 10    total += digit ** digits    number //= 10if total == original:    print("Armstrong number")else:    print("Not an Armstrong number")
+
+
+Output:
+Armstrong number
+
+
+Understanding the logic
+We start with:
+number = 153digits = 3total = 0
+
+
+The loop extracts digits using % 10 and removes the last digit using // 10.
+Iteration	Extracted digit	Calculation	Total
+1	3	\(3^3\)	27
+2	5	\(5^3\)	152
+3	1	\(1^3\)	153
+Finally:
+total == original
+153 == 153
+
+
+So it is an Armstrong number.
+Example 2: Armstrong number using a function
+def is_armstrong(number):    if number < 0:        return False    original = number    digits = len(str(number))    total = 0    while number > 0:        digit = number % 10        total += digit ** digits        number //= 10    return total == originalprint(is_armstrong(153))print(is_armstrong(370))print(is_armstrong(123))print(is_armstrong(0))
+
+
+Output:
+True
+True
+False
+True
+
+
+7. Perfect Numbers
+A perfect number is a positive integer that is equal to the sum of its positive proper divisors.
+
+Proper divisors are all positive divisors except the number itself.
+
+Example:
+Number = 6
+
+Proper divisors:
+1, 2, 3
+
+Sum:
+1 + 2 + 3 = 6
+
+
+Therefore, 6 is a perfect number.
+
+Other examples:
+6, 28, 496, 8128
+
+
+Example 1: Check whether a number is perfect
+number = 28total = 0for i in range(1, number):    if number % i == 0:        total += iif total == number:    print("Perfect number")else:    print("Not a perfect number")
+
+
+Output:
+Perfect number
+
+
+Example 2: Using a function
+def is_perfect(number):    if number <= 1:        return False    total = 0    for i in range(1, number):        if number % i == 0:            total += i    return total == numberprint(is_perfect(6))print(is_perfect(28))print(is_perfect(12))
+
+
+Output:
+True
+True
+False
+
+
+Optimization: You can check divisors only up to the square root of the number and add both members of each divisor pair. This reduces the time complexity from \(O(n)\) to \(O(\sqrt n)\).
+8. Digit Manipulation
+Digit manipulation means extracting, counting, adding, or modifying the individual digits of a number.
+
+Two important operators are:
+- % 10: extracts the last digit.
+- // 10: removes the last digit.
+Consider:
+number = 4729digit = number % 10print(digit)
+
+
+Output:
+9
+
+
+Now remove the last digit:
+number = 4729number = number // 10print(number)
+
+
+Output:
+472
+
+
+Example 1: Count the digits
+number = 4729count = 0while number > 0:    number //= 10    count += 1print(count)
+
+
+Output:
+4
+
+
+A shorter alternative:
+number = 4729print(len(str(number)))
+
+
+Output:
+4
+
+
+Example 2: Find the sum of digits
+number = 4729total = 0while number > 0:    digit = number % 10    total += digit    number //= 10print(total)
+
+
+Output:
+22
+
+
+Calculation:
+\[
+4 + 7 + 2 + 9 = 22
+\]
+
+Example 3: Find the product of digits
+number = 234product = 1while number > 0:    digit = number % 10    product *= digit    number //= 10print(product)
+
+
+Output:
+24
+
+
+Calculation:
+\[
+2 \times 3 \times 4 = 24
+\]
+
+Example 4: Count even and odd digits
+number = 123456even_count = 0odd_count = 0while number > 0:    digit = number % 10    if digit % 2 == 0:        even_count += 1    else:        odd_count += 1    number //= 10print("Even digits:", even_count)print("Odd digits:", odd_count)
+
+
+Output:
+Even digits: 3
+Odd digits: 3
+
+
+Important: These examples use positive integers. For general digit-manipulation functions, decide how to handle negative numbers and zero. A common approach is to work with abs(number) and handle zero explicitly.
+9. Number Reversal
+Number reversal means reversing the order of digits in a number.
+
+Example:
+Original number: 12345
+Reversed number: 54321
+
+
+Example 1: Reverse a number using a while loop
+number = 12345reverse = 0while number > 0:    digit = number % 10    reverse = reverse * 10 + digit    number //= 10print(reverse)
+
+
+Output:
+54321
+
+
+How does it work?
+The important statement is:
+reverse = reverse * 10 + digit
+
+
+It shifts the existing digits one position to the left and adds the newly extracted digit.
+Iteration	Extracted digit	Calculation	Reverse
+1	5	0 × 10 + 5	5
+2	4	5 × 10 + 4	54
+3	3	54 × 10 + 3	543
+4	2	543 × 10 + 2	5432
+5	1	5432 × 10 + 1	54321
+Example 2: Reverse using a function
+def reverse_number(number):    sign = -1 if number < 0 else 1    number = abs(number)    reverse = 0    while number > 0:        digit = number % 10        reverse = reverse * 10 + digit        number //= 10    return sign * reverseprint(reverse_number(12345))print(reverse_number(-12345))print(reverse_number(1200))
+
+
+Output:
+54321
+-54321
+21
+
+
+Notice that leading zeros disappear when the reversed result is stored as an integer. For example, reversing 1200 gives the integer 21, not 0021.
+10. Mathematical Patterns
+Mathematical patterns are arrangements of numbers or symbols generated using logical rules and loops.
+
+Pattern programming helps develop:
+- Nested-loop understanding.
+- Counting logic.
+- Row and column relationships.
+- Mathematical reasoning.
+- Problem-solving skills.
+Example 1: Right-angled star pattern
+rows = 5for i in range(1, rows + 1):    for j in range(i):        print("*", end=" ")    print()
+
+
+Output:
+*
+* *
+* * *
+* * * *
+* * * * *
+
+
+Explanation:
+- The outer loop controls the rows.
+- The inner loop controls the stars in each row.
+- Each row prints one more star than the previous row.
+Example 2: Inverted star pattern
+rows = 5for i in range(rows, 0, -1):    for j in range(i):        print("*", end=" ")    print()
+
+
+Output:
+* * * * *
+* * * *
+* * *
+* *
+*
+
+
+Example 3: Number triangle
+rows = 5for i in range(1, rows + 1):    for j in range(1, i + 1):        print(j, end=" ")    print()
+
+
+Output:
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+
+
+Example 4: Multiplication table
+number = 5for i in range(1, 11):    print(number, "x", i, "=", number * i)
+
+
+Output:
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50
+
+
+Example 5: Number square pattern
+rows = 4for i in range(rows):    for j in range(1, rows + 1):        print(j, end=" ")    print()
+
+
+Output:
+1 2 3 4
+1 2 3 4
+1 2 3 4
+1 2 3 4
+
+
+Practice tip: Try changing the number of rows, columns, and starting values. Predict the output before running the program.
+11. Mathematical Programming: Complexity Summary
+Understanding how efficiently your mathematical algorithms work is also important for DSA.
+Problem	Typical time complexity	Auxiliary space
+Basic arithmetic operation	O(1)	O(1)
+Prime checking (optimized)	O(√n)	O(1)
+Factorial using a loop	O(n)	O(1)
+Fibonacci using a loop	O(n)	O(1)
+Fibonacci using basic recursion	O(2ⁿ)	O(n)
+GCD using Euclidean algorithm	O(log(min(a, b)))	O(1)
+Armstrong number checking	O(d)	O(1)
+Perfect number checking (basic)	O(n)	O(1)
+Digit sum / digit reversal	O(d)	O(1)
+Printing a triangle of n rows	O(n²)	O(1) auxiliary space
+Here, n represents the input number or number of elements, and d represents the number of digits.
+14. Practical Python Projects
+Now let's apply your Python knowledge to small real-world projects.
+
+These projects will help you combine variables, data types, operators, conditions, loops, functions, lists, dictionaries, and mathematical operations.
+Project 1: Password Generator
+Beginner
+cybernews.com
+
+
+Objective: Create a program that generates random passwords.
+
+Features:
+- User specifies password length.
+- Includes uppercase letters.
+- Includes lowercase letters.
+- Includes numbers.
+- Includes special characters.
+Complete Python code
+import secretsimport stringdef generate_password(length):    if length < 4:        raise ValueError("Password length must be at least 4.")    lowercase = secrets.choice(string.ascii_lowercase)    uppercase = secrets.choice(string.ascii_uppercase)    digit = secrets.choice(string.digits)    special = secrets.choice(string.punctuation)    characters = [        lowercase,        uppercase,        digit,        special    ]    all_characters = (        string.ascii_letters +        string.digits +        string.punctuation    )    for _ in range(length - 4):        characters.append(secrets.choice(all_characters))    secrets.SystemRandom().shuffle(characters)    return "".join(characters)try:
+
+
+Example output (your generated password will differ):
+Enter password length: 12
+Generated password: a7$Kp2!mQ9@x
+
+
+Concepts practiced: Functions, strings, loops, lists, exceptions, and Python modules.
+
+Note: This uses Python's secrets module for security-conscious random generation rather than the ordinary random module.
+Project 2: Quiz Application
+Beginner
+github.com
+
+
+Objective: Create a quiz where users answer multiple-choice questions and receive a score.
+
+Features:
+- Multiple questions.
+- Four answer choices.
+- Automatic answer checking.
+- Score calculation.
+- Final result.
+Complete Python code
+questions = [    {        "question": "What is the output of 2 ** 3?",        "options": ["A. 5", "B. 6", "C. 8", "D. 9"],        "answer": "C"    },    {        "question": "Which data type is immutable?",        "options": ["A. List", "B. Dictionary", "C. Set", "D. Tuple"],        "answer": "D"    },    {        "question": "Which keyword defines a function?",        "options": ["A. function", "B. def", "C. fun", "D. define"],        "answer": "B"    }]score = 0print("===== PYTHON QUIZ =====")for index, question in enumerate(questions, start=1):    print(f"\nQuestion {index}: {question['question']}")    for option in question["options"]:        print(option)    answer = input("Enter your answer: ").strip().upper()    if answer == question["answer"]:        print("Correct answer!")        score += 1    else:        print("Wrong answer!")
+
+
+Example output:
+===== PYTHON QUIZ =====
+
+Question 1: What is the output of 2 ** 3?
+A. 5
+B. 6
+C. 8
+D. 9
+Enter your answer: C
+Correct answer!
+
+...
+
+===== QUIZ RESULT =====
+Your score: 3 / 3
+Percentage: 100.0 %
+
+
+Concepts practiced: Lists, dictionaries, loops, conditions, functions, enumerate(), and mathematical calculations.
+Project 3: Contact Book
+Beginner to Intermediate
+platzi.com
+
+
+Objective: Create a program to store and manage contact information.
+
+Features:
+- Add new contacts.
+- View all contacts.
+- Search for contacts.
+- Delete contacts.
+- Store names and phone numbers.
+Complete Python code
+contacts = {}    print("Contact added successfully!")def view_contacts():    if not contacts:        print("Contact book is empty.")        return    print("\n===== CONTACTS =====")    for name, phone in contacts.items():        print(f"{name}: {phone}")def search_contact():    name = input("Enter name to search: ").strip()    if name in contacts:        print("Phone number:", contacts[name])    else:        print("Contact not found.")def delete_contact():    name = input("Enter name to delete: ").strip()    if name in contacts:        del contacts[name]        print("Contact deleted successfully!")    else:        print("Contact not found.")while True:    print("\n===== CONTACT BOOK =====")    print("1. Add Contact")    print("2. View Contacts")    print("3. Search Contact")    print("4. Delete Contact")    print("5. Exit")    choice = input("Enter choice: ")    if choice == "1":        add_contact()    elif choice == "2":        view_contacts()    elif choice == "3":        search_contact()    elif choice == "4":        delete_contact()    elif choice == "5":        print("Thank you!")        break    else:        print("Invalid choice.")
+
+
+Concepts practiced: Dictionaries, functions, loops, conditions, CRUD operations, and menu-driven programming.
+
+This first version stores contacts only while the program is running. Later, you can add JSON or database storage.
+Project 4: Expense Tracker
+Beginner to Intermediate
+aadarshx.in
+
+
+Objective: Create a program to record daily expenses and calculate total spending.
+
+Features:
+- Add expenses.
+- Record expense categories.
+- View expense history.
+- Calculate total expenses.
+- Calculate category-wise spending.
+Complete Python code
+expenses = []def total_expenses():    total = sum(expense["amount"] for expense in expenses)    print("Total expenses: Rs.", total)def category_summary():    summary = {}    for expense in expenses:        category = expense["category"]        amount = expense["amount"]        summary[category] = summary.get(category, 0) + amount    print("\n===== CATEGORY SUMMARY =====")    for category, amount in summary.items():        print(f"{category}: Rs. {amount:.2f}")while True:    print("\n===== EXPENSE TRACKER =====")    print("1. Add Expense")    print("2. View Expenses")    print("3. Total Expenses")    print("4. Category Summary")    print("5. Exit")    choice = input("Enter choice: ")    if choice == "1":        add_expense()    elif choice == "2":        view_expenses()    elif choice == "3":        total_expenses()    elif choice == "4":        category_summary()    elif choice == "5":        break    else:        print("Invalid choice.")
+
+
+Example:
+===== EXPENSE TRACKER =====
+
+1. Add Expense
+2. View Expenses
+3. Total Expenses
+4. Category Summary
+5. Exit
+
+Enter choice: 1
+Enter category: Food
+Enter amount: 500
+
+Expense added successfully!
+
+
+Concepts practiced: Lists, dictionaries, functions, loops, conditions, sum(), and exception handling.
+
+Later, you can improve it with monthly reports, dates, budget limits, charts, and JSON or SQLite storage.
+Project 5: ATM Simulation
+Intermediate
+dribbble.com
+
+
+Objective: Simulate basic ATM operations through a menu-driven Python program.
+
+Features:
+- PIN verification.
+- Balance checking.
+- Money deposits.
+- Money withdrawals.
+- Exit functionality.
+- Basic input validation.
+Complete Python code
+correct_pin = "1234"balance = 10000authenticated = False# PIN verificationfor attempt in range(3):    pin = input("Enter your PIN: ")    if pin == correct_pin:        authenticated = True        break    print("Incorrect PIN. Try again.")# ATM operationsif authenticated:    print("\nLogin successful!")    while True:        print("\n===== ATM MENU =====")        print("1. Check Balance")        print("2. Deposit Money")        print("3. Withdraw Money")        print("4. Exit")        choice = input("Enter choice: ")        if choice == "1":
+
+
+Example:
+Enter your PIN: 1234
+
+Login successful!
+
+===== ATM MENU =====
+
+1. Check Balance
+2. Deposit Money
+3. Withdraw Money
+4. Exit
+
+Enter choice: 1
+
+Available balance: Rs. 10000
+
+
+Concepts practiced: Conditions, loops, variables, functions, arithmetic operations, and exception handling.
+
+This is an educational simulation, not a real banking system. The PIN and balance are stored directly in the program and are not protected like real banking credentials.
+15. Recommended Project-Building Order
+I recommend completing these projects in this order:
+Project	Main concepts	Difficulty
+Password Generator	Strings, loops, functions, modules	Easy
+Quiz Application	Lists, dictionaries, conditions	Easy
+Contact Book	Dictionaries, CRUD operations	Easy–Medium
+Expense Tracker	Lists, dictionaries, calculations	Medium
+ATM Simulation	Conditions, loops, validation	Medium
+How to improve each project
+Do not stop after making the basic version work. Improve it gradually.
+Project	Next improvement
+Password Generator	Add password-strength checking and copy functionality
+Quiz Application	Add categories, difficulty levels, and a timer
+Contact Book	Add JSON file storage and contact editing
+Expense Tracker	Add monthly summaries, budgets, and charts
+ATM Simulation	Add transaction history and multiple simulated accounts
+16. Practice Exercises
+Before moving forward, try these mathematical programming problems yourself.
+Mathematical programming tracker
+0/15 completed
+
+Easy
+[ ] Create a calculator using user input.
+[ ] Check whether a number is prime.
+[ ] Calculate the factorial of a number.
+[ ] Generate the first 10 Fibonacci numbers.
+[ ] Calculate the sum of digits of a number.
+
+Medium
+[ ] Find GCD and LCM of two numbers without using math.gcd() or math.lcm().
+[ ] Check whether a number is an Armstrong number.
+[ ] Check whether a number is a perfect number.
+[ ] Reverse a number without converting it into a string.
+[ ] Print all prime numbers between 1 and 100.
+
+Challenge
+[ ] Find all Armstrong numbers within a given range.
+[ ] Find the sum of factorials of each digit of a number.
+[ ] Print a Pascal's triangle using nested loops.
+[ ] Create a number-guessing game with limited attempts.
+[ ] Build a menu-driven mathematical calculator using functions.
+
+Reset progress
+17. Chapter Completion Checklist
+You should now be comfortable with:
+- [ ] Basic mathematical operations.
+- [ ] Prime number checking.
+- [ ] Factorial calculation.
+- [ ] Fibonacci sequence generation.
+- [ ] GCD and LCM.
+- [ ] Armstrong numbers.
+- [ ] Perfect numbers.
+- [ ] Digit manipulation.
+- [ ] Number reversal.
+- [ ] Mathematical patterns.
+- [ ] Building small Python applications.

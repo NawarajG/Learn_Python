@@ -1,0 +1,754 @@
+Python Functional Programming – Complete Learning Guide
+Functional programming is a programming approach where we use functions to process data, transform values, and produce results.
+
+Python supports multiple programming paradigms, including:
+- Procedural programming
+- Object-oriented programming (OOP)
+- Functional programming
+You don't need to become a functional programming expert immediately. However, understanding these concepts will make you a better Python programmer and help you write cleaner code.
+
+This chapter covers all 14 topics in your roadmap with practical examples, expected outputs, and exercises.
+1. Functional Programming Concepts
+Functional programming focuses on using functions to perform operations and transform data.
+
+Its major concepts include:
+1. First-class functions
+Functions can be treated like ordinary values.
+def greet():    return "Hello Python"message = greetprint(message())
+
+
+Output:
+Hello Python
+
+
+2. Higher-order functions
+A function can accept another function as an argument or return another function.
+def square(n):    return n ** 2def calculate(func, value):    return func(value)print(calculate(square, 5))
+
+
+Output:
+25
+
+
+3. Pure functions
+A pure function produces the same output for the same input and does not modify external state.
+def add(a, b):    return a + bprint(add(10, 20))print(add(10, 20))
+
+
+Output:
+30
+30
+
+
+4. Immutability
+Immutability means an object's value cannot be changed after creation.
+
+Python has immutable types such as:
+- Integers
+- Floats
+- Strings
+- Tuples
+- Frozensets
+Example:
+name = "Python"new_name = name.upper()print(name)print(new_name)
+
+
+Output:
+Python
+PYTHON
+
+
+The original string remains unchanged.
+5. Function composition
+Function composition means combining multiple functions so that the output of one function becomes the input of another.
+def add_five(n):    return n + 5def multiply_two(n):    return n * 2result = multiply_two(add_five(10))print(result)
+
+
+Output:
+30
+
+
+Execution:
+10 → add_five() → 15 → multiply_two() → 30
+
+
+These concepts form the foundation of functional programming in Python.
+2. map()
+The map() function applies a given function to every element of an iterable.
+
+Syntax:
+map(function, iterable)
+
+
+It returns a map iterator, not a list.
+Example 1: Square every number
+numbers = [1, 2, 3, 4, 5]result = map(lambda x: x ** 2, numbers)print(list(result))
+
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+Understanding:
+- lambda x: x ** 2 defines the operation.
+- numbers provides the input values.
+- map() applies the operation to each number.
+- list() converts the iterator into a list.
+Example 2: Convert strings to uppercase
+names = ["ram", "hari", "shyam"]result = map(str.upper, names)print(list(result))
+
+
+Output:
+['RAM', 'HARI', 'SHYAM']
+
+
+Example 3: Convert strings into integers
+numbers = ["10", "20", "30", "40"]result = map(int, numbers)print(list(result))
+
+
+Output:
+[10, 20, 30, 40]
+
+
+Example 4: Using a normal function
+def square(number):    return number ** 2numbers = [2, 4, 6, 8]result = map(square, numbers)print(list(result))
+
+
+Output:
+[4, 16, 36, 64]
+
+
+Remember: Use map() when you want to apply the same transformation to every element.
+3. filter()
+The filter() function selects elements from an iterable based on a condition.
+
+Syntax:
+filter(function, iterable)
+
+
+It returns a filter iterator containing elements for which the function returns a truthy value.
+Example 1: Filter even numbers
+numbers = [1, 2, 3, 4, 5, 6, 7, 8]result = filter(lambda x: x % 2 == 0, numbers)print(list(result))
+
+
+Output:
+[2, 4, 6, 8]
+
+
+Example 2: Filter numbers greater than 10
+numbers = [5, 12, 8, 20, 15, 3]result = filter(lambda x: x > 10, numbers)print(list(result))
+
+
+Output:
+[12, 20, 15]
+
+
+Example 3: Filter long words
+words = ["Python", "Java", "JavaScript", "C", "React"]result = filter(lambda word: len(word) > 4, words)print(list(result))
+
+
+Output:
+['Python', 'JavaScript', 'React']
+
+
+Example 4: Using a normal function
+def is_positive(number):    return number > 0numbers = [-5, 10, -2, 8, 0, 15]result = filter(is_positive, numbers)print(list(result))
+
+
+Output:
+[10, 8, 15]
+
+
+Remember:
+- map() transforms elements.
+- filter() selects elements.
+4. reduce()
+The reduce() function repeatedly applies a function to elements of an iterable and reduces them to a single result.
+
+Unlike map() and filter(), reduce() is not a built-in function directly available by default. You must import it from functools.
+
+Syntax:
+from functools import reducereduce(function, iterable)
+
+
+Example 1: Sum of all numbers
+from functools import reducenumbers = [1, 2, 3, 4, 5]result = reduce(lambda a, b: a + b, numbers)print(result)
+
+
+Output:
+15
+
+
+Understanding the execution:
+Step 1: 1 + 2 = 3
+Step 2: 3 + 3 = 6
+Step 3: 6 + 4 = 10
+Step 4: 10 + 5 = 15
+
+
+Example 2: Multiply all numbers
+from functools import reducenumbers = [1, 2, 3, 4, 5]result = reduce(lambda a, b: a * b, numbers)print(result)
+
+
+Output:
+120
+
+
+Example 3: Find the largest number
+from functools import reducenumbers = [10, 45, 23, 89, 12]result = reduce(lambda a, b: a if a > b else b, numbers)print(result)
+
+
+Output:
+89
+
+
+Example 4: Using an initializer
+You can provide an initial value as the third argument.
+from functools import reducenumbers = [1, 2, 3, 4]result = reduce(lambda a, b: a + b, numbers, 10)print(result)
+
+
+Output:
+20
+
+
+Calculation:
+10 + 1 + 2 + 3 + 4 = 20
+
+
+Important: For ordinary addition, prefer sum() rather than reduce(). reduce() is useful when you need a custom operation that combines values into one result.
+5. zip()
+The zip() function combines multiple iterables element by element.
+
+Syntax:
+zip(iterable1, iterable2, ...)
+
+
+It returns a zip iterator containing tuples.
+Example 1: Combine two lists
+names = ["Ram", "Hari", "Shyam"]marks = [80, 90, 85]result = zip(names, marks)print(list(result))
+
+
+Output:
+[('Ram', 80), ('Hari', 90), ('Shyam', 85)]
+
+
+Example 2: Create a dictionary
+names = ["Ram", "Hari", "Shyam"]marks = [80, 90, 85]students = dict(zip(names, marks))print(students)
+
+
+Output:
+{'Ram': 80, 'Hari': 90, 'Shyam': 85}
+
+
+Example 3: Combine three lists
+names = ["Ram", "Hari", "Shyam"]ages = [20, 22, 21]courses = ["BCA", "BCSIT", "BIM"]result = list(zip(names, ages, courses))print(result)
+
+
+Output:
+[('Ram', 20, 'BCA'), ('Hari', 22, 'BCSIT'), ('Shyam', 21, 'BIM')]
+
+
+Important: Different iterable lengths
+By default, zip() stops when the shortest iterable is exhausted.
+names = ["Ram", "Hari", "Shyam"]marks = [80, 90]print(list(zip(names, marks)))
+
+
+Output:
+[('Ram', 80), ('Hari', 90)]
+
+
+If you need to preserve all elements, Python provides itertools.zip_longest().
+6. enumerate()
+The enumerate() function allows you to loop through an iterable while keeping track of its index.
+
+Syntax:
+enumerate(iterable, start=0)
+
+
+Example 1: Basic enumeration
+names = ["Ram", "Hari", "Shyam"]for index, name in enumerate(names):    print(index, name)
+
+
+Output:
+0 Ram
+1 Hari
+2 Shyam
+
+
+Example 2: Start indexing from 1
+names = ["Ram", "Hari", "Shyam"]for index, name in enumerate(names, start=1):    print(index, name)
+
+
+Output:
+1 Ram
+2 Hari
+3 Shyam
+
+
+Example 3: Display numbered tasks
+tasks = ["Study Python", "Practice DSA", "Build Projects"]for number, task in enumerate(tasks, start=1):    print(f"{number}. {task}")
+
+
+Output:
+1. Study Python
+2. Practice DSA
+3. Build Projects
+
+
+Remember: enumerate() is usually better than manually maintaining a counter variable when iterating over a list.
+7. any()
+The any() function returns True if at least one element in an iterable evaluates to True.
+
+If all elements are false, it returns False.
+
+Syntax:
+any(iterable)
+
+
+Example 1
+numbers = [1, 3, 5, 8, 9]result = any(n % 2 == 0 for n in numbers)print(result)
+
+
+Output:
+True
+
+
+Why?
+
+Because at least one number (8) is even.
+Example 2
+numbers = [1, 3, 5, 7, 9]result = any(n % 2 == 0 for n in numbers)print(result)
+
+
+Output:
+False
+
+
+Example 3: Check whether a student passed
+marks = [25, 35, 65, 30]result = any(mark >= 40 for mark in marks)print(result)
+
+
+Output:
+True
+
+
+8. all()
+The all() function returns True only when every element in an iterable evaluates to True.
+
+If at least one element is false, it returns False.
+
+Syntax:
+all(iterable)
+
+
+Example 1
+numbers = [2, 4, 6, 8]result = all(n % 2 == 0 for n in numbers)print(result)
+
+
+Output:
+True
+
+
+Example 2
+numbers = [2, 4, 5, 8]result = all(n % 2 == 0 for n in numbers)print(result)
+
+
+Output:
+False
+
+
+Example 3: Check whether all students passed
+marks = [80, 65, 75, 90]result = all(mark >= 40 for mark in marks)print(result)
+
+
+Output:
+True
+
+
+Difference between any() and all()
+Function	Meaning	Result
+any()	At least one condition is true	True if one or more are true
+all()	Every condition is true	True only if all are true
+Important: Both functions return True for an empty iterable. This is a Python logical convention called vacuous truth.
+9. sorted()
+The sorted() function returns a new sorted list from an iterable.
+
+Syntax:
+sorted(iterable, key=None, reverse=False)
+
+
+Example 1: Sort numbers
+numbers = [5, 2, 8, 1, 9, 3]result = sorted(numbers)print(result)
+
+
+Output:
+[1, 2, 3, 5, 8, 9]
+
+
+Example 2: Sort in descending order
+numbers = [5, 2, 8, 1, 9, 3]result = sorted(numbers, reverse=True)print(result)
+
+
+Output:
+[9, 8, 5, 3, 2, 1]
+
+
+Example 3: Sort strings alphabetically
+names = ["Shyam", "Ram", "Hari", "Nawaraj"]result = sorted(names)print(result)
+
+
+Output:
+['Hari', 'Nawaraj', 'Ram', 'Shyam']
+
+
+Example 4: Sort by string length
+words = ["Python", "C", "JavaScript", "Java"]result = sorted(words, key=len)print(result)
+
+
+Output:
+['C', 'Java', 'Python', 'JavaScript']
+
+
+Important: sorted() creates a new list and does not modify the original iterable.
+10. reversed()
+The reversed() function returns an iterator that produces elements in reverse order.
+
+Syntax:
+reversed(sequence)
+
+
+Example 1: Reverse a list
+numbers = [1, 2, 3, 4, 5]result = reversed(numbers)print(list(result))
+
+
+Output:
+[5, 4, 3, 2, 1]
+
+
+Example 2: Reverse a string
+word = "Python"result = reversed(word)print("".join(result))
+
+
+Output:
+nohtyP
+
+
+Example 3: Reverse a list using a loop
+numbers = [10, 20, 30, 40]for number in reversed(numbers):    print(number)
+
+
+Output:
+40
+30
+20
+10
+
+
+Important: reversed() does not modify the original sequence.
+
+It works with reversible objects such as lists, tuples, strings, and ranges. It does not directly accept every iterable, such as a generator.
+11. min() and max()
+These functions find the smallest and largest values in an iterable or among multiple arguments.
+min()
+Returns the smallest value.
+numbers = [10, 5, 30, 2, 15]print(min(numbers))
+
+
+Output:
+2
+
+
+max()
+Returns the largest value.
+numbers = [10, 5, 30, 2, 15]print(max(numbers))
+
+
+Output:
+30
+
+
+Example: Find the shortest and longest word
+words = ["Python", "Java", "JavaScript", "C"]print(min(words, key=len))print(max(words, key=len))
+
+
+Output:
+C
+JavaScript
+
+
+Example: Find minimum and maximum marks
+marks = [75, 90, 65, 85, 95]highest = max(marks)lowest = min(marks)print("Highest:", highest)print("Lowest:", lowest)
+
+
+Output:
+Highest: 95
+Lowest: 65
+
+
+12. sum()
+The sum() function calculates the total of numeric elements in an iterable.
+
+Syntax:
+sum(iterable, start=0)
+
+
+Example 1: Sum of numbers
+numbers = [10, 20, 30, 40]result = sum(numbers)print(result)
+
+
+Output:
+100
+
+
+Example 2: Sum of even numbers
+numbers = [1, 2, 3, 4, 5, 6]result = sum(n for n in numbers if n % 2 == 0)print(result)
+
+
+Output:
+12
+
+
+Example 3: Sum with an initial value
+numbers = [10, 20, 30]result = sum(numbers, 100)print(result)
+
+
+Output:
+160
+
+
+Calculation:
+100 + 10 + 20 + 30 = 160
+
+
+13. Key Functions
+A key function determines which value Python should use when sorting or finding minimum and maximum elements.
+
+You can use:
+- key with sorted().
+- key with min().
+- key with max().
+- key with list .sort().
+Example 1: Sort words by length
+words = ["Python", "C", "Java", "JavaScript"]result = sorted(words, key=len)print(result)
+
+
+Output:
+['C', 'Java', 'Python', 'JavaScript']
+
+
+Python uses the length of each word for sorting.
+Example 2: Sort numbers by their last digit
+numbers = [25, 13, 42, 31, 18]result = sorted(numbers, key=lambda x: x % 10)print(result)
+
+
+Output:
+[31, 42, 13, 25, 18]
+
+
+Explanation:
+Number	Last digit
+25	5
+13	3
+42	2
+31	1
+18	8
+The numbers are sorted based on their last digit.
+Example 3: Sort students by marks
+students = [    ("Ram", 80),    ("Hari", 95),    ("Shyam", 70),    ("Sita", 85)]result = sorted(students, key=lambda student: student[1])print(result)
+
+
+Output:
+[('Shyam', 70), ('Ram', 80), ('Sita', 85), ('Hari', 95)]
+
+
+For descending order:
+result = sorted(    students,    key=lambda student: student[1],    reverse=True)print(result)
+
+
+Example 4: Sort dictionaries by marks
+students = [    {"name": "Ram", "marks": 80},    {"name": "Hari", "marks": 95},    {"name": "Shyam", "marks": 70}]result = sorted(    students,    key=lambda student: student["marks"],    reverse=True)print(result)
+
+
+Output:
+[
+    {'name': 'Hari', 'marks': 95},
+    {'name': 'Ram', 'marks': 80},
+    {'name': 'Shyam', 'marks': 70}
+]
+
+
+DSA connection: Understanding key functions is useful for sorting records, tuples, intervals, custom objects, and other structured data.
+14. Functional vs Procedural Programming
+Python supports both functional and procedural programming.
+
+Let's understand the difference.
+Procedural programming
+Procedural programming organizes a program around a sequence of instructions and procedures.
+
+Example:
+numbers = [1, 2, 3, 4, 5]squares = []for number in numbers:    squares.append(number ** 2)print(squares)
+
+
+Here, we explicitly describe the steps needed to produce the result.
+Functional programming
+Functional programming emphasizes function-based transformations and expressions.
+
+Example:
+numbers = [1, 2, 3, 4, 5]squares = list(map(lambda x: x ** 2, numbers))print(squares)
+
+
+Here, we describe the transformation using a function.
+Comparison
+Feature	Procedural	Functional
+Main focus	Steps and procedures	Functions and transformations
+Organization	Procedures and control flow	Function composition
+State	Often uses changing variables	Prefers minimizing mutable state
+Data modification	Often modifies existing data	Often creates transformed results
+Loops	Common	Higher-order functions and iteration
+Side effects	Commonly used	Usually minimized
+Reusability	Through procedures	Through reusable functions
+Important: These approaches are not mutually exclusive. Python allows you to combine them in the same program. Functional programming is also not limited to using map() and filter().
+15. Practical Combined Examples
+Now let's combine multiple functional programming tools in practical programs.
+Example 1: Student result analysis
+students = [    ("Ram", 85),    ("Hari", 35),    ("Shyam", 75),    ("Sita", 90),    ("Gita", 45)]# Filter passed studentspassed = list(filter(lambda s: s[1] >= 40, students))# Sort by marks (highest first)ranked = sorted(passed, key=lambda s: s[1], reverse=True)# Calculate average marksaverage = sum(map(lambda s: s[1], students)) / len(students)print("Passed:", passed)print("Ranked:", ranked)print("Average:", average)
+
+
+Output:
+Passed: [('Ram', 85), ('Shyam', 75), ('Sita', 90), ('Gita', 45)]
+
+Ranked: [('Sita', 90), ('Ram', 85), ('Shyam', 75), ('Gita', 45)]
+
+Average: 66.0
+
+
+Example 2: Shopping cart
+cart = [    {"product": "Laptop", "price": 80000},    {"product": "Mouse", "price": 1000},    {"product": "Keyboard", "price": 2500},    {"product": "Monitor", "price": 15000}]# Extract pricesprices = map(lambda item: item["price"], cart)# Calculate totaltotal = sum(prices)# Find most expensive productexpensive = max(cart, key=lambda item: item["price"])print("Total:", total)print("Most expensive:", expensive["product"])
+
+
+Output:
+Total: 98500
+Most expensive: Laptop
+
+
+Example 3: Process a list of numbers
+numbers = [10, 15, 20, 25, 30, 35, 40]# Select even numberseven = filter(lambda x: x % 2 == 0, numbers)# Square selected numberssquares = map(lambda x: x ** 2, even)# Convert to listresult = list(squares)print(result)print("Total:", sum(result))print("Maximum:", max(result))
+
+
+Output:
+[100, 400, 900, 1600]
+Total: 3000
+Maximum: 1600
+
+
+16. Practice Exercises
+Practice these problems yourself. Try solving them using normal functions first, then use the functional programming tools.
+Functional programming tracker
+0/15 completed
+
+AllEasyMediumHard
+[ ] Square numbers
+
+Use map() to calculate squares of all numbers in a list.
+
+[ ] Filter even numbers
+
+Use filter() to extract even numbers.
+
+[ ] Convert to uppercase
+
+Use map() to convert all names into uppercase.
+
+[ ] Sum of numbers
+
+Calculate the sum of a list using sum().
+
+[ ] Find largest and smallest
+
+Use max() and min() to find both values.
+
+[ ] Product of numbers
+
+Use reduce() to multiply all elements in a list.
+
+[ ] Combine two lists
+
+Use zip() to combine names and marks.
+
+[ ] Numbered items
+
+Use enumerate() to display list elements with numbering starting at 1.
+
+[ ] Check conditions
+
+Use any() and all() to check whether numbers satisfy a given condition.
+
+[ ] Sort by length
+
+Sort a list of words according to their lengths.
+
+[ ] Student ranking
+
+Sort student records by marks in descending order using key.
+
+[ ] Shopping cart total
+
+Use map() and sum() to calculate the total price of products.
+
+[ ] Filter and transform
+
+Filter positive numbers and calculate their squares using filter() and map().
+
+[ ] Find common logic
+
+Use zip() and map() to add corresponding elements of two lists.
+
+[ ] Combined data analysis
+
+Find the average, maximum, minimum and sorted order of student marks using functional tools.
+
+
+17. Important Concepts to Remember
+Function	Main purpose	Return type
+map()	Transform elements	Map iterator
+filter()	Select elements	Filter iterator
+reduce()	Combine elements into one result	Final accumulated value
+zip()	Combine iterables	Zip iterator
+enumerate()	Generate indexes and values	Enumerate iterator
+any()	Check at least one true	Boolean
+all()	Check all true	Boolean
+sorted()	Sort elements	List
+reversed()	Reverse iteration	Reverse iterator
+min()	Find minimum	Element
+max()	Find maximum	Element
+sum()	Calculate total	Numeric value
+18. What You Should Master
+Chapter completion checklist
+- [ ] Understand functional programming concepts.
+- [ ] Use first-class and higher-order functions.
+- [ ] Understand pure functions and immutability.
+- [ ] Apply map() and filter().
+- [ ] Understand reduce().
+- [ ] Combine data using zip().
+- [ ] Track indexes using enumerate().
+- [ ] Use any() and all().
+- [ ] Sort data using sorted().
+- [ ] Use reversed().
+- [ ] Find values using min() and max().
+- [ ] Calculate totals using sum().
+- [ ] Understand key functions.
+- [ ] Differentiate functional and procedural programming.
+
+Recommended learning time: 3–4 days, including exercises.
+19. Important for Your DSA Preparation
+Since you're learning DSA using Python, pay particular attention to these:
+Function	DSA application
+sorted()	Sorting problems
+min() / max()	Finding extreme values
+enumerate()	Array traversal with indexes
+zip()	Processing paired arrays
+sum()	Array sum problems
+any() / all()	Condition checking
+map() / filter()	Data transformation and filtering
+reversed()	Reverse traversal
+One important interview tip: Don't use functional tools just to shorten your code. LeetCode problems frequently require explicit loops, two pointers, sliding windows, and other techniques where normal iteration is clearer.

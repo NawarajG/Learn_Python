@@ -1,0 +1,637 @@
+12. Problem-Solving Techniques in Python
+Problem-solving is one of the most important skills in programming. Knowing Python syntax is not enough; you also need to understand how to approach a problem, design a solution, test it, and improve it.
+
+These techniques are especially important for learning DSA and solving coding interview problems.
+
+We will learn each technique with simple explanations and Python examples.
+1. Understanding Problem Statements
+Before writing code, understand exactly what the problem is asking.
+
+A problem statement usually contains three important things:
+Element	Meaning
+Input	What information is given?
+Output	What should your program return or print?
+Conditions	What rules or restrictions must you follow?
+Example problem:
+Given a list of integers, count how many numbers are even.
+
+Let's break it down:
+- Input: A list of integers.
+- Output: The total number of even numbers.
+- Condition: A number is even when its remainder after division by 2 is 0.
+Example:
+numbers = [10, 15, 20, 25, 30]
+
+
+Expected output:
+3
+
+
+Why? The even numbers are 10, 20, and 30.
+
+Before coding, ask yourself:
+1. What exactly is the problem asking?
+2. What input will I receive?
+3. What output should I produce?
+4. What conditions must I check?
+5. Are there any special cases?
+6. Can I solve it with a loop, condition, function, or data structure?
+Important: Do not start coding immediately. First make sure you understand the problem.
+2. Breaking Problems into Smaller Steps
+A large problem can feel difficult when you try to solve everything at once.
+
+The solution is to divide the problem into smaller, manageable tasks.
+
+Consider this problem:
+Find the sum of all even numbers in a list.
+
+Instead of thinking about the complete solution, break it down:
+1. Create a list of numbers.
+2. Initialize a variable to store the sum.
+3. Visit each number in the list.
+4. Check whether the current number is even.
+5. If it is even, add it to the sum.
+6. Display the final sum.
+Python implementation:
+numbers = [10, 15, 20, 25, 30]total = 0for num in numbers:    if num % 2 == 0:        total += numprint(total)
+
+
+Output:
+60
+
+
+The even numbers are 10, 20, and 30.
+
+Therefore:
+\[
+10 + 20 + 30 = 60
+\]
+
+Key idea: Solve one small step at a time. Once each step works, combine them into the complete solution.
+3. Pseudocode
+Pseudocode is a way of writing the logic of a program using simple English-like instructions.
+
+It is not a real programming language. You do not need to follow Python syntax.
+
+Example problem: Find the largest number in a list.
+
+Pseudocode:
+START
+
+Create a list of numbers
+
+Set largest to the first number
+
+FOR each number in the list:
+    IF number is greater than largest:
+        Update largest
+
+Display largest
+
+END
+
+
+Now convert the pseudocode into Python:
+numbers = [10, 45, 20, 80, 30]largest = numbers[0]for num in numbers:    if num > largest:        largest = numprint(largest)
+
+
+Output:
+80
+
+
+Why is pseudocode useful?
+- Helps organize your thoughts.
+- Separates problem logic from programming syntax.
+- Makes complex problems easier to understand.
+- Helps identify mistakes before coding.
+You can write pseudocode in a notebook before implementing a DSA problem.
+4. Flowcharts
+A flowchart is a visual representation of an algorithm or program's execution.
+
+It uses different shapes to represent different operations.
+Common flowchart symbols
+Start / End
+
+Oval – beginning or ending
+
+Process
+
+Rectangle – calculation or action
+
+Input / Output
+
+Parallelogram – read or display data
+
+Decision?
+
+Diamond – condition with branches
+
+
+
+Example: Check whether a number is even or odd.
+
+Flowchart logic:
+        START
+          |
+      Input number
+          |
+      number % 2 == 0?
+         /     \
+       Yes      No
+        |        |
+    Print Even  Print Odd
+        \        /
+          END
+
+
+Python implementation:
+number = 7if number % 2 == 0:    print("Even")else:    print("Odd")
+
+
+Output:
+Odd
+
+
+Flowcharts are particularly useful when designing algorithms that contain multiple conditions, loops, and decision-making steps.
+5. Dry Running
+Dry running means manually executing a program step by step without actually running it in Python.
+
+It helps you understand how variables change during execution.
+
+Consider this code:
+numbers = [2, 4, 6]total = 0for num in numbers:    total += numprint(total)
+
+
+Let's dry run it manually.
+
+Initial values:
+numbers = [2, 4, 6]
+total = 0
+
+
+Iteration 1:
+num = 2
+total = 0 + 2
+total = 2
+
+
+Iteration 2:
+num = 4
+total = 2 + 4
+total = 6
+
+
+Iteration 3:
+num = 6
+total = 6 + 6
+total = 12
+
+
+Final output:
+12
+
+
+Important for DSA
+Dry running helps you understand loops, recursion, nested loops, pointers, sorting algorithms, and searching algorithms.
+6. Trace Tables
+A trace table is a table used to track how variables change during program execution.
+
+Let's use the previous example.
+numbers = [2, 4, 6]total = 0for num in numbers:    total += num
+
+
+Trace table:
+Iteration	num	total before	total after
+Initial	—	—	0
+1	2	0	2
+2	4	2	6
+3	6	6	12
+Final value:
+total = 12
+
+
+Dry run vs Trace table
+Dry Run	Trace Table
+Manually executes the program	Records execution in a structured table
+Can be explained in words	Usually uses rows and columns
+Focuses on understanding the logic	Focuses on tracking variable values
+Both techniques help detect logical errors.
+7. Pattern Recognition
+Pattern recognition means identifying similarities between problems you have already solved and new problems.
+
+Many programming problems use similar approaches.
+
+For example:
+Problem	Common approach
+Find the sum of numbers	Accumulator pattern
+Count even numbers	Counter pattern
+Find largest or smallest number	Tracking variable
+Search for an element	Linear search
+Reverse an array	Two pointers
+Check whether a string is a palindrome	Two pointers
+Find repeated elements	Set or dictionary
+Find pairs that meet a condition	Nested loops or hash map
+Solve problems involving sorted arrays	Binary search or two pointers
+Important problem-solving patterns
+A. Counter pattern
+
+Used when counting elements that satisfy a condition.
+numbers = [1, 2, 3, 4, 5, 6]count = 0for num in numbers:    if num % 2 == 0:        count += 1print(count)
+
+
+Output:
+3
+
+
+B. Accumulator pattern
+
+Used when calculating a total.
+numbers = [10, 20, 30]total = 0for num in numbers:    total += numprint(total)
+
+
+Output:
+60
+
+
+C. Tracking pattern
+
+Used when tracking the largest or smallest value.
+numbers = [12, 45, 8, 90, 34]largest = numbers[0]for num in numbers:    if num > largest:        largest = numprint(largest)
+
+
+Output:
+90
+
+
+D. Two-pointer pattern
+
+Used when working with two positions in a sequence.
+numbers = [1, 2, 3, 4, 5]left = 0right = len(numbers) - 1while left < right:    numbers[left], numbers[right] = numbers[right], numbers[left]    left += 1    right -= 1print(numbers)
+
+
+Output:
+[5, 4, 3, 2, 1]
+
+
+Pattern recognition becomes stronger through regular problem-solving practice.
+8. Introduction to Time and Space Complexity
+When solving programming problems, we should not only ask:
+
+"Does my code work?"
+
+We should also ask:
+- How much time does my algorithm take?
+- How much additional memory does it use?
+- Will it still work efficiently with a large input?
+This is where time complexity and space complexity come in.
+A. Time complexity
+Time complexity describes how the number of operations grows as the input size increases.
+
+We commonly use Big O notation to express it.
+
+Here are the most important complexity types:
+Complexity	Name	Example
+\(O(1)\)	Constant	Accessing a list element by index
+\(O(\log n)\)	Logarithmic	Binary search
+\(O(n)\)	Linear	Traversing a list
+\(O(n \log n)\)	Linearithmic	Efficient sorting algorithms
+\(O(n^2)\)	Quadratic	Comparing every pair using nested loops
+\(O(2^n)\)	Exponential	Some recursive subset solutions
+\(O(n!)\)	Factorial	Generating all permutations
+General performance comparison — lower growth is usually more efficient for large inputs.
+Example 1: O(1) — Constant time
+numbers = [10, 20, 30, 40, 50]print(numbers[2])
+
+
+Output:
+30
+
+
+We access one element directly using its index.
+
+The number of operations does not depend on the list size.
+
+Therefore:
+\[
+O(1)
+\]
+
+Example 2: O(n) — Linear time
+numbers = [10, 20, 30, 40, 50]for num in numbers:    print(num)
+
+
+The loop visits every element.
+
+For 5 elements, it performs 5 iterations.
+
+For 100 elements, it performs 100 iterations.
+
+Therefore:
+\[
+O(n)
+\]
+
+Example 3: O(n²) — Quadratic time
+numbers = [1, 2, 3, 4]for i in numbers:    for j in numbers:        print(i, j)
+
+
+The outer loop runs 4 times, and the inner loop runs 4 times for each outer iteration.
+
+Total:
+\[
+4 \times 4 = 16
+\]
+
+For n elements:
+\[
+n \times n = n^2
+\]
+
+Therefore:
+\[
+O(n^2)
+\]
+
+B. Space complexity
+Space complexity describes how much memory an algorithm uses as the input size grows.
+
+Consider these two examples.
+
+Example 1: O(1) auxiliary space
+numbers = [1, 2, 3, 4, 5]total = 0for num in numbers:    total += numprint(total)
+
+
+The algorithm uses only a few additional variables, regardless of the list size.
+
+So its auxiliary space complexity is:
+\[
+O(1)
+\]
+
+Example 2: O(n) auxiliary space
+numbers = [1, 2, 3, 4, 5]squares = []for num in numbers:    squares.append(num ** 2)print(squares)
+
+
+The squares list grows as the input grows.
+
+For n input elements, it stores n additional elements.
+
+So its auxiliary space complexity is:
+\[
+O(n)
+\]
+
+C. Complexity analysis rules
+Remember these basic rules:
+Code structure	Typical time complexity
+Single statement	O(1)
+One loop over n elements	O(n)
+Two nested loops over n elements	O(n²)
+Two separate loops over n elements	O(n)
+Repeatedly halving the search space	O(log n)
+For example:
+for i in range(n):    print(i)for j in range(n):    print(j)
+
+
+Each loop takes O(n).
+
+Together, they take:
+\[
+O(n) + O(n) = O(2n) = O(n)
+\]
+
+We ignore constant factors in Big O notation.
+
+Important: These are introductory rules. Actual complexity depends on what each operation does, how many times it executes, and the algorithm's behavior.
+9. Edge Cases
+An edge case is an unusual or boundary input that may cause your program to behave incorrectly.
+
+A solution should not only work for normal input; it should also handle possible edge cases.
+
+Consider this problem:
+Find the largest number in a list.
+
+A beginner might write:
+numbers = [10, 20, 30, 40]largest = 0for num in numbers:    if num > largest:        largest = numprint(largest)
+
+
+Output:
+40
+
+
+It works for this input.
+
+But what happens when all numbers are negative?
+numbers = [-10, -20, -30, -40]
+
+
+The program incorrectly returns:
+0
+
+
+Why? Because largest was initialized to 0, even though 0 does not exist in the list.
+
+Correct solution:
+numbers = [-10, -20, -30, -40]largest = numbers[0]for num in numbers:    if num > largest:        largest = numprint(largest)
+
+
+Output:
+-10
+
+
+We initialize largest with the first actual element instead of assuming that zero is a valid starting value.
+Common edge cases to test
+Problem type	Edge case
+Working with lists	Empty list
+Finding largest/smallest	All negative numbers
+Searching	Target does not exist
+Searching	Target is the first or last element
+Counting	No elements match the condition
+Working with strings	Empty string
+Working with numbers	Zero or negative values
+Duplicate checking	All values are identical
+Array problems	Only one element
+Arithmetic	Division by zero
+Example: Handling an empty list
+def find_largest(numbers):    if len(numbers) == 0:        return None    largest = numbers[0]    for num in numbers:        if num > largest:            largest = num    return largestprint(find_largest([10, 30, 20]))print(find_largest([]))
+
+
+Output:
+30
+None
+
+
+The function checks whether the list is empty before accessing numbers[0].
+
+Good habit: Before submitting a coding problem, test normal input, minimum input, maximum or boundary input, and unusual input.
+10. Debugging Logical Errors
+Debugging is the process of finding, understanding, and fixing errors in a program.
+
+There are three common categories of programming errors:
+Error type	Meaning	Example
+Syntax error	Violating Python syntax rules	Missing colon
+Runtime error	Error occurs while the program runs	Dividing by zero
+Logical error	Program runs but produces an incorrect result	Incorrect condition
+A. Syntax error
+if age >= 18    print("Adult")
+
+
+Output:
+SyntaxError
+
+
+The colon is missing after the condition.
+
+Correct code:
+if age >= 18:    print("Adult")
+
+
+B. Runtime error
+number = 10result = number / 0
+
+
+Output:
+ZeroDivisionError
+
+
+We cannot divide a number by zero in Python.
+C. Logical error
+This is particularly important for DSA.
+
+Consider:
+numbers = [1, 2, 3, 4, 5]total = 0for num in numbers:    total = numprint(total)
+
+
+Expected output:
+15
+
+
+Actual output:
+5
+
+
+The program runs without any error, but the logic is incorrect.
+
+The problem is:
+total = num
+
+
+It replaces the previous value instead of adding to it.
+
+Correct code:
+numbers = [1, 2, 3, 4, 5]total = 0for num in numbers:    total += numprint(total)
+
+
+Output:
+15
+
+
+Techniques for debugging logical errors
+1. Use print() statements
+
+Display variable values to understand what is happening.
+numbers = [2, 4, 6]total = 0for num in numbers:    print("Current number:", num)    total += num    print("Current total:", total)
+
+
+2. Use a debugger
+
+VS Code provides debugging features such as:
+- Breakpoints
+- Step Over
+- Step Into
+- Step Out
+- Variable inspection
+- Call Stack
+These tools allow you to execute your program step by step and inspect its state.
+
+3. Use dry runs and trace tables
+
+Manually track the values of variables and compare them with what you expect.
+
+4. Test edge cases
+
+A bug may not appear with normal inputs. Try empty lists, negative numbers, duplicates, and boundary values.
+
+5. Check your conditions
+
+Carefully inspect comparison operators, loop conditions, indexes, and return statements.
+11. A Complete Problem-Solving Workflow
+Whenever you receive a new programming problem, follow this process:
+1. Understand the problem
+   
+   Identify the input, expected output, conditions, and constraints.
+2. Break it into smaller steps
+   
+   Divide the problem into simple tasks.
+3. Identify the pattern
+   
+   Decide whether the problem involves counting, searching, sorting, two pointers, recursion, or another approach.
+4. Write pseudocode
+   
+   Plan the solution before writing Python code.
+5. Draw a flowchart if useful
+   
+   Visualize the decisions and execution flow.
+6. Write the Python code
+   
+   Convert your planned logic into working code.
+7. Dry run the program
+   
+   Manually trace variable values and execution.
+8. Test edge cases
+   
+   Try different inputs, including unusual and boundary values.
+9. Debug and optimize
+   
+   Fix logical errors and analyze time and space complexity.
+
+You do not need to draw a flowchart or write pseudocode for every small problem. Use the techniques that help you understand the problem.
+12. Practical Exercises
+Try to solve these problems yourself. Start with the easy problems and gradually move toward the harder ones.
+Problem-solving practice tracker
+0/15 completed
+
+Easy
+[ ] Find the sum of all numbers in a list.
+[ ] Count the even and odd numbers in a list.
+[ ] Find the largest and smallest numbers in a list.
+[ ] Reverse a string without using reversed().
+[ ] Check whether a number is prime.
+
+Medium
+[ ] Find the second-largest element in a list.
+[ ] Check whether a string is a palindrome.
+[ ] Remove duplicate elements from a list.
+[ ] Find the frequency of each element in a list.
+[ ] Find the missing number from a sequence of integers.
+
+Hard
+[ ] Find two numbers whose sum equals a given target.
+[ ] Find the maximum sum of a contiguous subarray.
+[ ] Find the first non-repeating character in a string.
+[ ] Merge two sorted lists into one sorted list.
+[ ] Find the longest substring without repeating characters.
+
+Reset progress
+For every exercise, try to write down:
+1. Problem understanding.
+2. Input and expected output.
+3. Pseudocode.
+4. Python solution.
+5. At least two test cases.
+6. Time and space complexity.
+13. Chapter Completion Checklist
+By the end of this chapter, you should be able to:
+- [ ] Understand programming problem statements.
+- [ ] Break complex problems into smaller steps.
+- [ ] Write basic pseudocode.
+- [ ] Understand and draw simple flowcharts.
+- [ ] Perform dry runs manually.
+- [ ] Create trace tables.
+- [ ] Recognize common problem-solving patterns.
+- [ ] Understand basic Big O notation.
+- [ ] Identify time and space complexity.
+- [ ] Identify and test edge cases.
+- [ ] Find and fix logical errors.
+What comes next?
+You have now learned the fundamentals of Python and introductory problem-solving techniques.

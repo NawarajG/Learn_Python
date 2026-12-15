@@ -1,0 +1,795 @@
+Python Functions – Complete Learning Guide
+Functions are one of the most important concepts in Python. They allow you to organize code, avoid repetition, solve complex problems, and build reusable programs.
+
+Since you're learning Python step by step before moving deeper into DSA, focus on understanding how functions work, how data moves into and out of functions, and how to break problems into smaller functions.
+
+Let's cover all 24 topics in your roadmap with explanations, examples, expected outputs, and practice exercises.
+1. Function Introduction
+A function is a reusable block of code designed to perform a particular task.
+
+Instead of writing the same code repeatedly, you can define a function once and call it whenever needed.
+
+Without a function:
+print("Hello, Nawaraj!")print("Welcome to Python!")print("Hello, Nawaraj!")print("Welcome to Python!")
+
+
+With a function:
+def greet():    print("Hello, Nawaraj!")    print("Welcome to Python!")greet()greet()
+
+
+Output:
+Hello, Nawaraj!
+Welcome to Python!
+Hello, Nawaraj!
+Welcome to Python!
+
+
+Benefits of functions:
+- Code reusability.
+- Less code duplication.
+- Better organization.
+- Easier debugging.
+- Improved readability.
+- Easier testing and maintenance.
+2. Defining Functions
+In Python, we define a function using the def keyword.
+
+Syntax:
+def function_name():    # Function body    statements
+
+
+Example:
+def welcome():    print("Welcome to Python Programming!")welcome()
+
+
+Output:
+Welcome to Python Programming!
+
+
+Important points:
+- def defines a function.
+- welcome is the function name.
+- Parentheses () contain parameters.
+- The colon : starts the function body.
+- Indentation defines the function body.
+Important: Defining a function does not execute it. You must call it.
+3. Calling Functions
+Calling a function means executing the code inside it.
+def say_hello():    print("Hello!")say_hello()say_hello()say_hello()
+
+
+Output:
+Hello!
+Hello!
+Hello!
+
+
+You can call a function multiple times.
+
+You can also call one function inside another.
+def greet():    print("Hello!")def welcome():    greet()    print("Welcome to the program!")welcome()
+
+
+Output:
+Hello!
+Welcome to the program!
+
+
+4. Parameters and Arguments
+These two terms are related but different.
+- Parameter: A variable listed in a function definition.
+- Argument: The actual value passed when calling a function.
+Example:
+def greet(name):  # name is a parameter    print("Hello", name)greet("Nawaraj")  # "Nawaraj" is an argument
+
+
+Output:
+Hello Nawaraj
+
+
+Another example:
+def add(a, b):    print(a + b)add(10, 20)
+
+
+Output:
+30
+
+
+Here:
+- a and b are parameters.
+- 10 and 20 are arguments.
+5. Positional Arguments
+Positional arguments are passed according to the position of parameters.
+def student(name, age, course):    print("Name:", name)    print("Age:", age)    print("Course:", course)student("Nawaraj", 22, "BCSIT")
+
+
+Output:
+Name: Nawaraj
+Age: 22
+Course: BCSIT
+
+
+Python assigns values based on their positions.
+
+What happens if you change the order?
+student(22, "Nawaraj", "BCSIT")
+
+
+The values will be assigned incorrectly because positional arguments depend on order.
+6. Keyword Arguments
+Keyword arguments pass values using parameter names.
+def student(name, age, course):    print(name, age, course)student(    course="BCSIT",    name="Nawaraj",    age=22)
+
+
+Output:
+Nawaraj 22 BCSIT
+
+
+Unlike positional arguments, the order does not matter when all arguments are passed by keyword.
+
+You can also combine positional and keyword arguments.
+def student(name, age, course):    print(name, age, course)student("Nawaraj", age=22, course="BCSIT")
+
+
+Remember: positional arguments must come before keyword arguments.
+7. Default Arguments
+Default arguments provide predefined values to parameters.
+
+If the caller doesn't provide a value, Python uses the default.
+def greet(name="Guest"):    print("Hello", name)greet()greet("Nawaraj")
+
+
+Output:
+Hello Guest
+Hello Nawaraj
+
+
+Another example:
+def calculate_price(price, tax=13):    total = price + (price * tax / 100)    print(total)calculate_price(1000)calculate_price(1000, 10)
+
+
+Output:
+1130.0
+1100.0
+
+
+Important rule: Parameters with default values must come after parameters without default values.
+
+Valid:
+def student(name, age=20):    pass
+
+
+Invalid:
+# def student(age=20, name):#     pass
+
+
+Important mutable default argument warning:
+
+Avoid using mutable objects such as lists as default arguments.
+
+Problematic:
+def add_item(item, items=[]):    items.append(item)    return items
+
+
+The same list can be reused across calls.
+
+Better:
+def add_item(item, items=None):    if items is None:        items = []    items.append(item)    return items
+
+
+8. Arbitrary Positional Arguments (*args)
+Sometimes you don't know how many arguments a function will receive.
+
+Python provides *args to handle an arbitrary number of positional arguments.
+
+Example:
+def add_numbers(*args):    print(args)add_numbers(10, 20, 30)add_numbers(5, 10, 15, 20, 25)
+
+
+Output:
+(10, 20, 30)
+(5, 10, 15, 20, 25)
+
+
+Notice that args is stored as a tuple.
+
+You can also perform calculations:
+def add_numbers(*args):    total = 0    for number in args:        total += number    return totalprint(add_numbers(10, 20, 30))print(add_numbers(5, 10, 15, 20))
+
+
+Output:
+60
+50
+
+
+Remember:
+- *args accepts multiple positional arguments.
+- Python collects them into a tuple.
+- The name args is conventional; you can use another name.
+9. Arbitrary Keyword Arguments (**kwargs)
+**kwargs allows a function to accept an arbitrary number of keyword arguments.
+
+Example:
+def student_info(**kwargs):    print(kwargs)student_info(    name="Nawaraj",    age=22,    course="BCSIT")
+
+
+Output:
+{'name': 'Nawaraj', 'age': 22, 'course': 'BCSIT'}
+
+
+Python collects keyword arguments into a dictionary.
+
+Access individual values:
+def student_info(**kwargs):    print("Name:", kwargs["name"])    print("Age:", kwargs["age"])    print("Course:", kwargs["course"])student_info(    name="Nawaraj",    age=22,    course="BCSIT")
+
+
+Output:
+Name: Nawaraj
+Age: 22
+Course: BCSIT
+
+
+Difference between *args and **kwargs:
+Feature	*args	**kwargs
+Accepts	Positional arguments	Keyword arguments
+Stores data	Tuple	Dictionary
+Example	10, 20, 30	"name=""Ram"""
+Access	By index	By key
+You can use both together:
+def display(*args, **kwargs):    print("Positional:", args)    print("Keyword:", kwargs)display(10, 20, name="Nawaraj", age=22)
+
+
+Output:
+Positional: (10, 20)
+Keyword: {'name': 'Nawaraj', 'age': 22}
+
+
+10. Return Statements
+The return statement sends a result back from a function to the place where it was called.
+
+Example:
+def add(a, b):    return a + bresult = add(10, 20)print(result)
+
+
+Output:
+30
+
+
+Difference between print() and return:
+
+print() displays information on the screen.
+
+return sends a value back to the caller.
+
+Example:
+def add_print(a, b):    print(a + b)def add_return(a, b):    return a + bresult1 = add_print(10, 20)result2 = add_return(10, 20)print("Result 1:", result1)print("Result 2:", result2)
+
+
+Output:
+30
+Result 1: None
+Result 2: 30
+
+
+Why is the first result None?
+
+Because the first function prints the answer but doesn't return anything.
+
+Python automatically returns None when a function finishes without an explicit return statement.
+
+Important: Once Python executes return, the function immediately terminates.
+11. Multiple Return Values
+Python allows a function to return multiple values.
+
+Example:
+def calculate(a, b):    addition = a + b    subtraction = a - b    multiplication = a * b    return addition, subtraction, multiplicationresult = calculate(20, 10)print(result)
+
+
+Output:
+(30, 10, 200)
+
+
+Python actually packs these values into a tuple.
+
+You can unpack them:
+def calculate(a, b):    return a + b, a - b, a * badd, subtract, multiply = calculate(20, 10)print(add)print(subtract)print(multiply)
+
+
+Output:
+30
+10
+200
+
+
+12. Function Scope
+Scope determines where a variable can be accessed in a program.
+
+Python mainly follows the LEGB rule:
+Python's LEGB scope rule
+L – Local
+
+Variables defined inside the current function.
+
+E – Enclosing
+
+Variables in an outer function containing a nested function.
+
+G – Global
+
+Variables defined at the module level.
+
+B – Built-in
+
+Python's predefined names, such as print(), len(), and sum().
+
+
+Python searches for a variable in this order: Local → Enclosing → Global → Built-in.
+13. Local and Global Variables
+Local variables
+
+Variables created inside a function are generally accessible only within that function.
+def my_function():    message = "Hello Python"    print(message)my_function()# print(message)  # NameError
+
+
+Global variables
+
+Variables defined outside functions at the module level are accessible throughout that module.
+name = "Nawaraj"def greet():    print("Hello", name)greet()print(name)
+
+
+Output:
+Hello Nawaraj
+Nawaraj
+
+
+14. global Keyword
+The global keyword allows you to modify a global variable from inside a function.
+
+Example:
+count = 10def update_count():    global count    count = 20update_count()print(count)
+
+
+Output:
+20
+
+
+Without global, assigning to count inside the function creates a local variable instead.
+
+Example:
+count = 10def update_count():    count = 20    print(count)update_count()print(count)
+
+
+Output:
+20
+10
+
+
+Best practice: Avoid modifying global variables unnecessarily. Passing values through parameters and returning results usually makes programs easier to understand and test.
+15. nonlocal Keyword
+The nonlocal keyword allows an inner function to modify a variable belonging to its nearest enclosing function.
+
+Example:
+def outer():    count = 10    def inner():        nonlocal count        count = 20    inner()    print(count)outer()
+
+
+Output:
+20
+
+
+Without nonlocal, assigning count = 20 inside inner() would create a new local variable.
+
+Difference:
+Keyword	Modifies
+global	Module-level variable
+nonlocal	Variable in an enclosing function
+16. First-Class Functions
+In Python, functions are first-class objects.
+
+This means functions can be:
+- Assigned to variables.
+- Passed as arguments.
+- Returned from other functions.
+- Stored in data structures.
+Example 1: Assigning a function to a variable.
+def greet():    print("Hello!")message = greetmessage()
+
+
+Output:
+Hello!
+
+
+Notice that we used greet, not greet().
+- greet refers to the function object.
+- greet() executes the function.
+Example 2: Storing functions in a list.
+def add(a, b):    return a + bdef multiply(a, b):    return a * boperations = [add, multiply]print(operations[0](10, 5))print(operations[1](10, 5))
+
+
+Output:
+15
+50
+
+
+17. Higher-Order Functions
+A higher-order function is a function that either:
+1. Takes another function as an argument.
+2. Returns another function.
+Example:
+def square(number):    return number ** 2def apply_function(func, value):    return func(value)result = apply_function(square, 5)print(result)
+
+
+Output:
+25
+
+
+Here:
+- square() is passed as an argument.
+- apply_function() accepts another function.
+- Therefore, apply_function() is a higher-order function.
+Python provides built-in higher-order functions, including:
+- map()
+- filter()
+- sorted() with a key function.
+Example using map():
+numbers = [1, 2, 3, 4, 5]squares = list(map(lambda x: x ** 2, numbers))print(squares)
+
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+18. Nested Functions
+A nested function is a function defined inside another function.
+
+Example:
+def outer():    print("Outer function")    def inner():        print("Inner function")    inner()outer()
+
+
+Output:
+Outer function
+Inner function
+
+
+The inner function is normally accessible only within the outer function.
+
+When are nested functions useful?
+- Organizing related operations.
+- Hiding helper functions.
+- Creating closures.
+- Implementing decorators.
+19. Closures
+A closure occurs when an inner function remembers and accesses variables from its enclosing function, even after the outer function has finished executing.
+
+Example:
+def outer(message):    def inner():        print(message)    return innermy_function = outer("Hello Python!")my_function()
+
+
+Output:
+Hello Python!
+
+
+Let's understand the execution:
+1. outer() receives "Hello Python!".
+2. inner() is created inside outer().
+3. outer() returns the inner function.
+4. The outer function finishes.
+5. my_function() still remembers the message variable.
+This is called a closure.
+
+Another practical example: Creating a multiplier.
+def multiplier(factor):    def multiply(number):        return number * factor    return multiplydouble = multiplier(2)triple = multiplier(3)print(double(10))print(triple(10))
+
+
+Output:
+20
+30
+
+
+20. Recursive Functions
+A recursive function is a function that calls itself to solve a problem.
+
+Every recursive function should have:
+1. Base case: Stops the recursion.
+2. Recursive case: Calls the function again with a smaller or simpler problem.
+Example: Countdown.
+def countdown(number):    if number == 0:        print("Finished!")        return    print(number)    countdown(number - 1)countdown(5)
+
+
+Output:
+5
+4
+3
+2
+1
+Finished!
+
+
+Example: Factorial.
+
+Factorial of 5:
+\[
+5! = 5 \times 4 \times 3 \times 2 \times 1 = 120
+\]
+
+Python implementation:
+def factorial(n):    if n == 0 or n == 1:        return 1    return n * factorial(n - 1)print(factorial(5))
+
+
+Output:
+120
+
+
+Dry run of factorial(5):
+factorial(5)
+    5 * factorial(4)
+        4 * factorial(3)
+            3 * factorial(2)
+                2 * factorial(1)
+                    1
+
+
+Returning:
+2 * 1 = 2
+3 * 2 = 6
+4 * 6 = 24
+5 * 24 = 120
+
+
+Important concepts:
+- Base case.
+- Recursive case.
+- Call stack.
+- Stack overflow / RecursionError.
+- Recursion depth.
+Since you're learning DSA with Python, recursion is particularly important for trees, backtracking, divide and conquer, and graph algorithms.
+21. Lambda Functions
+A lambda function is a small anonymous function created using the lambda keyword.
+
+Syntax:
+lambda arguments: expression
+
+
+Example:
+square = lambda x: x ** 2print(square(5))
+
+
+Output:
+25
+
+
+Equivalent normal function:
+def square(x):    return x ** 2
+
+
+Multiple arguments:
+add = lambda a, b: a + bprint(add(10, 20))
+
+
+Output:
+30
+
+
+Practical example using sorted():
+students = [    ("Ram", 80),    ("Shyam", 95),    ("Hari", 70)]students.sort(key=lambda student: student[1])print(students)
+
+
+Output:
+[('Hari', 70), ('Ram', 80), ('Shyam', 95)]
+
+
+Lambda functions are useful for short, simple operations. Use regular def functions for complex logic.
+22. Pure Functions
+A pure function:
+1. Always returns the same output for the same input.
+2. Does not produce side effects or modify external state.
+Example of a pure function:
+def add(a, b):    return a + bprint(add(10, 20))print(add(10, 20))
+
+
+Output:
+30
+30
+
+
+Example of an impure function:
+total = 0def add_to_total(number):    global total    total += number    return totalprint(add_to_total(10))print(add_to_total(10))
+
+
+Output:
+10
+20
+
+
+The same input produces different results because the function modifies external state.
+
+Pure functions are useful for:
+- Predictable code.
+- Easier debugging.
+- Unit testing.
+- Functional programming.
+- Reducing unexpected side effects.
+23. Function Annotations
+Function annotations allow you to describe the expected types of parameters and return values.
+
+Example:
+def add(a: int, b: int) -> int:    return a + bprint(add(10, 20))
+
+
+Output:
+30
+
+
+Explanation:
+- a: int indicates an expected integer.
+- b: int indicates an expected integer.
+- -> int indicates an expected integer return value.
+Another example:
+def greet(name: str) -> str:    return f"Hello, {name}!"print(greet("Nawaraj"))
+
+
+Output:
+Hello, Nawaraj!
+
+
+Important: Python does not automatically enforce these types. They are mainly useful for documentation, IDE support, and static type checking.
+
+You can inspect annotations:
+def multiply(a: int, b: int) -> int:    return a * bprint(multiply.__annotations__)
+
+
+Output:
+{'a': <class 'int'>, 'b': <class 'int'>, 'return': <class 'int'>}
+
+
+24. Docstrings
+A docstring is a string written at the beginning of a function, class, or module to describe its purpose.
+
+Example:
+def calculate_area(length, width):    """    Calculate the area of a rectangle.    Parameters:        length: Length of the rectangle.        width: Width of the rectangle.    Returns:        Area of the rectangle.    """    return length * widthprint(calculate_area(10, 5))
+
+
+Output:
+50
+
+
+You can access the docstring using:
+print(calculate_area.__doc__)
+
+
+You can also use Python's built-in help():
+help(calculate_area)
+
+
+Best practice: Write meaningful docstrings for functions that are part of larger projects.
+25. Important Built-in Functions Related to Functions
+You should also understand these Python built-ins:
+Function	Purpose	Example
+map()	Applies a function to each item	map(str, numbers)
+filter()	Filters items based on a condition	filter(is_even, numbers)
+zip()	Combines multiple iterables	zip(names, ages)
+enumerate()	Returns index and value	enumerate(items)
+sorted()	Returns sorted data	sorted(numbers)
+any()	Checks whether at least one item is true	any(values)
+all()	Checks whether all items are true	all(values)
+callable()	Checks whether an object is callable	callable(print)
+isinstance()	Checks an object's type	isinstance(10, int)
+26. Practical Function Examples
+Now let's combine your learning into some practical programs.
+
+Example 1: Simple calculator
+def add(a, b):    return a + bdef subtract(a, b):    return a - bdef multiply(a, b):    return a * bdef divide(a, b):    if b == 0:        return "Cannot divide by zero"    return a / bprint("Addition:", add(10, 5))print("Subtraction:", subtract(10, 5))print("Multiplication:", multiply(10, 5))print("Division:", divide(10, 5))
+
+
+Example 2: Check even or odd
+def is_even(number):    if number % 2 == 0:        return True    return Falseprint(is_even(10))print(is_even(7))
+
+
+Output:
+True
+False
+
+
+Example 3: Find the largest number
+def find_largest(numbers):    largest = numbers[0]    for number in numbers:        if number > largest:            largest = number    return largestnumbers = [10, 45, 23, 89, 12]print(find_largest(numbers))
+
+
+Output:
+89
+
+
+Example 4: Count vowels
+def count_vowels(text):    vowels = "aeiou"    count = 0    for character in text.lower():        if character in vowels:            count += 1    return countprint(count_vowels("Python Programming"))
+
+
+Output:
+4
+
+
+27. Practice Exercises
+Now it's time to test your understanding. Try solving these yourself before checking solutions.
+Function practice tracker
+0/15 completed
+
+Easy exercises
+[ ] Basic greeting
+
+Create a function that accepts a name and prints a greeting.
+
+[ ] Addition function
+
+Create a function that accepts two numbers and returns their sum.
+
+[ ] Even or odd
+
+Create a function that returns True if a number is even and False otherwise.
+
+[ ] Default arguments
+
+Create a function that accepts a name and a country. Set the default country to Nepal.
+
+[ ] Maximum of three
+
+Create a function that returns the largest of three numbers.
+
+Medium exercises
+[ ] Sum of numbers
+
+Create a function that accepts any number of positional arguments and returns their sum.
+
+[ ] Student information
+
+Create a function that accepts any number of keyword arguments and displays them.
+
+[ ] Palindrome checker
+
+Create a function that checks whether a string is a palindrome.
+
+[ ] Factorial
+
+Create a recursive function to calculate the factorial of a number.
+
+[ ] Prime checker
+
+Create a function that checks whether a number is prime.
+
+Hard exercises
+[ ] Fibonacci
+
+Create a recursive function to return the nth Fibonacci number.
+
+[ ] Function as argument
+
+Create a function that accepts another function and a list, then applies that function to every item.
+
+[ ] Closure counter
+
+Create a function that returns another function. Each call to the inner function should increase a counter by one.
+
+[ ] Custom sorting
+
+Sort a list of student tuples based on their marks using a lambda function.
+
+[ ] Mini calculator
+
+Create a calculator using separate functions for addition, subtraction, multiplication and division.
+
+Show hints
+28. What You Must Master Before Moving Forward
+For your Python and DSA journey, I recommend mastering these concepts in this order:
+Priority	Topics	Importance
+1	Defining and calling functions	Essential
+2	Parameters and arguments	Essential
+3	Return statements	Essential
+4	*args and **kwargs	Important
+5	Local and global scope	Essential
+6	Recursion	Essential for DSA
+7	Lambda functions	Important
+8	Higher-order functions	Important
+9	Nested functions and closures	Advanced
+10	Annotations and docstrings	Good practice
+My recommendation: Spend around 5–7 days on this chapter, depending on your understanding and practice time.
+
+You don't need to master decorators or advanced functional programming yet. First become comfortable writing your own functions to solve programming problems.
+Next chapter in your Python roadmap
+After Functions, move to:
+

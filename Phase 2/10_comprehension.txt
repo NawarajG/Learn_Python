@@ -1,0 +1,580 @@
+Python Comprehensions – Complete Learning Guide
+Comprehensions are a powerful Python feature that allows you to create new collections from existing iterables using concise and readable syntax.
+
+Instead of writing multiple lines using for loops, you can often accomplish the same task in a single line.
+
+Comprehensions are particularly useful when working with:
+- Lists
+- Dictionaries
+- Sets
+- Generators
+- Data transformation
+- Filtering data
+- DSA problems
+Let's cover all seven topics step by step.
+1. List Comprehensions
+A list comprehension is a concise way to create a new list using an existing iterable.
+
+Traditional approach using a for loop:
+numbers = [1, 2, 3, 4, 5]squares = []for number in numbers:    squares.append(number ** 2)print(squares)
+
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+Using list comprehension:
+numbers = [1, 2, 3, 4, 5]squares = [number ** 2 for number in numbers]print(squares)
+
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+Both approaches produce the same result.
+
+Syntax:
+new_list = [expression for item in iterable]
+
+
+Understanding the syntax:
+Component	Meaning
+expression	What you want to store
+item	Current element
+iterable	Collection being iterated
+More examples
+Example 1: Create a list of numbers
+numbers = [1, 2, 3, 4, 5]result = [number for number in numbers]print(result)
+
+
+Output:
+[1, 2, 3, 4, 5]
+
+
+Example 2: Convert numbers into their squares
+numbers = [2, 4, 6, 8]squares = [n ** 2 for n in numbers]print(squares)
+
+
+Output:
+[4, 16, 36, 64]
+
+
+Example 3: Convert strings to uppercase
+names = ["ram", "hari", "shyam"]uppercase_names = [name.upper() for name in names]print(uppercase_names)
+
+
+Output:
+['RAM', 'HARI', 'SHYAM']
+
+
+Example 4: Extract the length of each word
+words = ["Python", "Java", "JavaScript"]lengths = [len(word) for word in words]print(lengths)
+
+
+Output:
+[6, 4, 10]
+
+
+2. Conditional List Comprehensions
+Conditional list comprehensions allow you to filter elements based on a condition.
+
+Traditional approach:
+numbers = [1, 2, 3, 4, 5, 6, 7, 8]even_numbers = []for number in numbers:    if number % 2 == 0:        even_numbers.append(number)print(even_numbers)
+
+
+Output:
+[2, 4, 6, 8]
+
+
+Using list comprehension:
+numbers = [1, 2, 3, 4, 5, 6, 7, 8]even_numbers = [n for n in numbers if n % 2 == 0]print(even_numbers)
+
+
+Output:
+[2, 4, 6, 8]
+
+
+Syntax:
+new_list = [expression for item in iterable if condition]
+
+
+The condition determines which elements are included.
+More examples
+Example 1: Extract odd numbers
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]odd_numbers = [n for n in numbers if n % 2 != 0]print(odd_numbers)
+
+
+Output:
+[1, 3, 5, 7, 9]
+
+
+Example 2: Extract numbers greater than 10
+numbers = [5, 12, 8, 20, 15, 3]result = [n for n in numbers if n > 10]print(result)
+
+
+Output:
+[12, 20, 15]
+
+
+Example 3: Filter names by length
+names = ["Ram", "Nawaraj", "Hari", "Shyam"]result = [name for name in names if len(name) > 4]print(result)
+
+
+Output:
+['Nawaraj', 'Shyam']
+
+
+Conditional expressions (if-else)
+You can also use if-else to determine what value should be placed in the new list.
+
+Example:
+numbers = [1, 2, 3, 4, 5, 6]result = ["Even" if n % 2 == 0 else "Odd" for n in numbers]print(result)
+
+
+Output:
+['Odd', 'Even', 'Odd', 'Even', 'Odd', 'Even']
+
+
+Notice the difference:
+
+Filtering condition:
+[n for n in numbers if n % 2 == 0]
+
+
+Conditional expression:
+["Even" if n % 2 == 0 else "Odd" for n in numbers]
+
+
+The first removes elements that don't meet the condition. The second transforms every element.
+3. Nested List Comprehensions
+Nested list comprehensions allow you to work with multiple loops inside a single comprehension.
+
+First, understand nested loops.
+
+Traditional approach:
+matrix = []for row in range(3):    current_row = []    for column in range(3):        current_row.append(column)    matrix.append(current_row)print(matrix)
+
+
+Output:
+[[0, 1, 2], [0, 1, 2], [0, 1, 2]]
+
+
+Using nested list comprehension:
+matrix = [[column for column in range(3)] for row in range(3)]print(matrix)
+
+
+Output:
+[[0, 1, 2], [0, 1, 2], [0, 1, 2]]
+
+
+Understanding the execution order
+Consider:
+result = [    column    for row in range(3)    for column in range(3)]
+
+
+Output:
+[0, 1, 2, 0, 1, 2, 0, 1, 2]
+
+
+The order is equivalent to:
+for row in range(3):    for column in range(3):        # expression
+
+
+The leftmost for is the outer loop.
+More examples
+Example 1: Generate multiplication pairs
+pairs = [(x, y) for x in range(1, 4) for y in range(1, 3)]print(pairs)
+
+
+Output:
+[(1, 1), (1, 2), (2, 1), (2, 2), (3, 1), (3, 2)]
+
+
+Example 2: Flatten a 2D list
+
+Flattening means converting a nested list into a single list.
+matrix = [    [1, 2, 3],    [4, 5, 6],    [7, 8, 9]]result = [number for row in matrix for number in row]print(result)
+
+
+Output:
+[1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+
+Example 3: Create a multiplication table
+table = [    [row * column for column in range(1, 6)]    for row in range(1, 6)]for row in table:    print(row)
+
+
+Output:
+[1, 2, 3, 4, 5]
+[2, 4, 6, 8, 10]
+[3, 6, 9, 12, 15]
+[4, 8, 12, 16, 20]
+[5, 10, 15, 20, 25]
+
+
+DSA connection: Nested comprehensions are useful for matrices, grids, 2D arrays, and data transformations. However, understand nested loops first because many DSA algorithms require more complex control flow.
+4. Dictionary Comprehensions
+Dictionary comprehensions allow you to create dictionaries in a concise way.
+
+Traditional approach:
+numbers = [1, 2, 3, 4, 5]squares = {}for number in numbers:    squares[number] = number ** 2print(squares)
+
+
+Output:
+{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+
+Using dictionary comprehension:
+numbers = [1, 2, 3, 4, 5]squares = {number: number ** 2 for number in numbers}print(squares)
+
+
+Output:
+{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+
+Syntax:
+new_dict = {key: value for item in iterable}
+
+
+More examples
+Example 1: Create a dictionary of numbers and squares
+numbers = [1, 2, 3, 4, 5]result = {n: n ** 2 for n in numbers}print(result)
+
+
+Example 2: Convert names to uppercase
+names = ["ram", "hari", "shyam"]result = {name: name.upper() for name in names}print(result)
+
+
+Output:
+{'ram': 'RAM', 'hari': 'HARI', 'shyam': 'SHYAM'}
+
+
+Example 3: Conditional dictionary comprehension
+numbers = [1, 2, 3, 4, 5, 6]result = {n: n ** 2 for n in numbers if n % 2 == 0}print(result)
+
+
+Output:
+{2: 4, 4: 16, 6: 36}
+
+
+Example 4: Create a dictionary using two lists
+names = ["Ram", "Hari", "Shyam"]marks = [80, 90, 85]students = {    names[i]: marks[i]    for i in range(len(names))}print(students)
+
+
+Output:
+{'Ram': 80, 'Hari': 90, 'Shyam': 85}
+
+
+A cleaner alternative uses zip():
+students = {    name: mark    for name, mark in zip(names, marks)}print(students)
+
+
+5. Set Comprehensions
+Set comprehensions allow you to create sets using comprehension syntax.
+
+Remember:
+- Sets contain unique elements.
+- Sets are unordered.
+- Duplicate elements are automatically removed.
+Traditional approach:
+numbers = [1, 2, 2, 3, 3, 4, 5]unique_squares = set()for number in numbers:    unique_squares.add(number ** 2)print(unique_squares)
+
+
+Using set comprehension:
+numbers = [1, 2, 2, 3, 3, 4, 5]unique_squares = {number ** 2 for number in numbers}print(unique_squares)
+
+
+Output (order may vary):
+{1, 4, 9, 16, 25}
+
+
+Syntax:
+new_set = {expression for item in iterable}
+
+
+More examples
+Example 1: Extract unique characters
+text = "programming"characters = {char for char in text}print(characters)
+
+
+Output: A set containing unique characters from "programming".
+
+Example 2: Extract even numbers
+numbers = [1, 2, 3, 4, 5, 6, 7, 8]even_numbers = {n for n in numbers if n % 2 == 0}print(even_numbers)
+
+
+Output:
+{8, 2, 4, 6}
+
+
+Example 3: Find unique word lengths
+words = ["Python", "Java", "C", "JavaScript", "Ruby"]lengths = {len(word) for word in words}print(lengths)
+
+
+Output (order may vary):
+{1, 4, 6, 10}
+
+
+6. Generator Expressions
+Generator expressions are similar to list comprehensions, but instead of creating an entire list immediately, they generate values one at a time when requested.
+
+This is especially useful when working with large amounts of data.
+
+List comprehension:
+numbers = [n ** 2 for n in range(1, 6)]print(numbers)
+
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+Generator expression:
+numbers = (n ** 2 for n in range(1, 6))print(numbers)
+
+
+Output will look similar to:
+<generator object <genexpr> at ...>
+
+
+Why?
+
+Because a generator expression produces a generator object, not a complete list.
+
+You can retrieve values using a for loop:
+numbers = (n ** 2 for n in range(1, 6))for number in numbers:    print(number)
+
+
+Output:
+1
+4
+9
+16
+25
+
+
+Syntax:
+generator = (expression for item in iterable)
+
+
+Using next()
+You can retrieve the next generated value using next().
+numbers = (n ** 2 for n in range(1, 6))print(next(numbers))print(next(numbers))print(next(numbers))
+
+
+Output:
+1
+4
+9
+
+
+Each call moves to the next value.
+
+When all values are exhausted, calling next() again raises StopIteration.
+Generator expressions vs List comprehensions
+Feature	List comprehension	Generator expression
+Syntax	[]	()
+Result	List	Generator
+Execution	Creates values immediately	Generates values on demand
+Memory	Stores all results	Stores generator state, not all results
+Reusable	Yes	Normally consumed once
+Best for	Small/medium collections	Large or streamed data
+Practical example: Sum of squares
+Using a list:
+numbers = [n ** 2 for n in range(1, 1001)]print(sum(numbers))
+
+
+Using a generator:
+numbers = (n ** 2 for n in range(1, 1001))print(sum(numbers))
+
+
+Output:
+333833500
+
+
+The generator allows sum() to process values one at a time without first constructing a list of all the squares.
+7. When to Use Comprehensions
+Comprehensions are useful, but you shouldn't use them everywhere.
+
+The goal is not to write the shortest possible code. The goal is to write readable and efficient code.
+When to use each type
+Type	When to use	Example
+List comprehension	Transforming elements into a list	[x*2 for x in nums]
+Conditional list comprehension	Filtering elements	[x for x in nums if x>5]
+Nested comprehension	Simple nested iteration	[x for row in matrix for x in row]
+Dictionary comprehension	Creating key-value mappings	{x:x*x for x in nums}
+Set comprehension	Extracting unique values	{x for x in nums}
+Generator expression	Processing values lazily	(x*x for x in nums)
+When NOT to use comprehensions
+Avoid comprehensions when:
+1. The logic is too complicated.
+2. You need multiple independent operations.
+3. You need extensive debugging.
+4. You need complex nested conditions.
+5. A traditional loop makes the logic easier to understand.
+Example of unnecessarily complicated code:
+result = [    x ** 2 if x % 2 == 0 else x ** 3    for x in numbers    if x > 5 and x < 100]
+
+
+A traditional loop may be easier to maintain in some situations.
+
+Remember: Readability is more important than writing everything in one line.
+8. Important Differences Between Comprehensions
+Four major comprehension types
+List
+[x * 2 for x in range(5)]
+
+
+Creates a list of values.
+
+Dictionary
+{x: x * 2 for x in range(5)}
+
+
+Creates key-value pairs.
+
+Set
+{x * 2 for x in range(5)}
+
+
+Creates unique values.
+
+Generator
+(x * 2 for x in range(5))
+
+
+Generates values on demand.
+
+
+9. Practical Programming Examples
+These examples combine multiple comprehension concepts.
+Example 1: Separate even and odd numbers
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]even = [n for n in numbers if n % 2 == 0]odd = [n for n in numbers if n % 2 != 0]print("Even:", even)print("Odd:", odd)
+
+
+Output:
+Even: [2, 4, 6, 8, 10]
+Odd: [1, 3, 5, 7, 9]
+
+
+Example 2: Student grade system
+students = {    "Ram": 85,    "Hari": 45,    "Shyam": 75,    "Sita": 35}passed = {    name: marks    for name, marks in students.items()    if marks >= 40}print(passed)
+
+
+Output:
+{'Ram': 85, 'Hari': 45, 'Shyam': 75}
+
+
+Example 3: Flatten a nested list
+matrix = [    [10, 20],    [30, 40],    [50, 60]]flattened = [num for row in matrix for num in row]print(flattened)
+
+
+Output:
+[10, 20, 30, 40, 50, 60]
+
+
+Example 4: Find common elements
+list1 = [1, 2, 3, 4, 5]list2 = [3, 4, 5, 6, 7]common = [x for x in list1 if x in list2]print(common)
+
+
+Output:
+[3, 4, 5]
+
+
+For large collections, converting list2 to a set first can improve lookup performance:
+set2 = set(list2)common = [x for x in list1 if x in set2]print(common)
+
+
+10. Practice Exercises
+Try these exercises without looking at the solutions. They will help you understand how comprehensions work in real programming.
+Comprehension practice tracker
+0/15
+
+Easy exercises
+[ ] Create a list of squares
+
+Given numbers from 1 to 10, create a list containing their squares.
+
+[ ] Extract even numbers
+
+Given a list of 1 to 20, extract only even numbers.
+
+[ ] Convert to uppercase
+
+Convert all words in a list into uppercase.
+
+[ ] Filter long words
+
+Extract words having more than five characters.
+
+[ ] Create a list of cubes
+
+Create a list containing cubes of numbers from 1 to 10.
+
+Medium exercises
+[ ] Positive numbers
+
+Given a list containing positive, negative and zero values, extract only positive numbers.
+
+[ ] Conditional labels
+
+Convert numbers into 'Even' or 'Odd' using a conditional expression.
+
+[ ] Dictionary of squares
+
+Create a dictionary where numbers are keys and their squares are values.
+
+[ ] Unique characters
+
+Given a string, create a set containing its unique characters.
+
+[ ] Flatten a matrix
+
+Convert a 2D list into a 1D list using nested comprehension.
+
+Hard exercises
+[ ] Filter passed students
+
+Given a dictionary of students and marks, create a new dictionary containing only students who scored 40 or above.
+
+[ ] Common elements
+
+Find common elements between two lists using comprehension.
+
+[ ] Matrix generation
+
+Generate a 5 × 5 multiplication matrix using nested comprehensions.
+
+[ ] Generator expression
+
+Create a generator that produces squares of numbers from 1 to 100 and calculate their sum.
+
+[ ] Word frequency
+
+Create a dictionary comprehension that maps each unique word in a sentence to its length.
+
+Show practice reminder
+11. What You Should Master Before Moving Forward
+Use this checklist to evaluate your understanding.
+Concept	Expected ability
+List comprehension	Create and transform lists
+Conditional comprehension	Filter elements
+If-else comprehension	Transform based on conditions
+Nested comprehension	Work with nested lists
+Dictionary comprehension	Create dictionaries
+Set comprehension	Extract unique elements
+Generator expressions	Generate values lazily
+Practical usage	Choose the appropriate approach
+Recommended learning time: 2–3 days with hands-on practice.
+Important for your DSA journey
+Comprehensions are useful in DSA, but don't become dependent on them.
+
+You should be comfortable writing both:
+# Traditional loopresult = []for n in numbers:    if n % 2 == 0:        result.append(n)
+
+
+# List comprehensionresult = [n for n in numbers if n % 2 == 0]
+
+
+In coding interviews and LeetCode, traditional loops are often preferable because they offer greater control over indexes, pointers, conditions, and updates.
+
+My recommendation: Learn comprehensions well, but prioritize problem-solving logic over one-line Python tricks.

@@ -1,0 +1,1378 @@
+14. Object-Oriented Programming (OOP) in Python
+Object-Oriented Programming (OOP) is one of the most important concepts in Python.
+
+Until now, you have mainly worked with variables, conditions, loops, functions, lists, dictionaries, and procedural programming.
+
+Now you will learn how to organize programs using classes and objects.
+
+OOP is especially important when developing larger applications such as banking systems, inventory management systems, e-commerce websites, and student management systems.
+
+Let's understand it step by step.
+Part 1: OOP Fundamentals
+1. Introduction to OOP
+Object-Oriented Programming is a programming paradigm that organizes code around objects rather than only functions and instructions.
+
+An object represents something that contains:
+- Attributes: Data or information about the object.
+- Methods: Functions that describe what the object can do.
+Think about a real-world student.
+
+A student has information:
+- Name
+- Age
+- Student ID
+- Course
+A student can also perform actions:
+- Study
+- Attend classes
+- Submit assignments
+- Take examinations
+In OOP, we can represent that student as an object.
+Real-world object: Student
+Attributes
+
+Name: Ram
+
+Age: 21
+
+Course: BCSIT
+
+Student ID: 101
+
+Methods
+
+study()
+
+attend_class()
+
+submit_assignment()
+
+take_exam()
+
+
+Student Object
+Combines data and behavior into one unit
+
+
+OOP helps you create reusable, organized, and maintainable code.
+Main concepts of OOP
+Concept	Meaning
+Class	Blueprint for creating objects
+Object	An instance of a class
+Attribute	Data stored in an object or class
+Method	Function defined inside a class
+Constructor	Creation and initialization mechanism
+Inheritance	Reusing and extending another class
+Encapsulation	Controlling access to data
+Abstraction	Hiding unnecessary implementation details
+Polymorphism	Using a common interface for different behavior
+2. Procedural vs Object-Oriented Programming
+You have already learned procedural programming.
+
+Procedural programming organizes code around functions and a sequence of instructions.
+
+Object-oriented programming organizes related data and behavior into classes and objects.
+Example: Procedural programming
+student_name = "Ram"student_age = 21student_course = "BCSIT"def display_student():    print("Name:", student_name)    print("Age:", student_age)    print("Course:", student_course)display_student()
+
+
+Output:
+Name: Ram
+Age: 21
+Course: BCSIT
+
+
+Here, the data and function are separate.
+Example: Object-oriented programming
+class Student:    def __init__(self, name, age, course):        self.name = name        self.age = age        self.course = course    def display_student(self):        print("Name:", self.name)        print("Age:", self.age)        print("Course:", self.course)student1 = Student("Ram", 21, "BCSIT")student1.display_student()
+
+
+Output:
+Name: Ram
+Age: 21
+Course: BCSIT
+
+
+Here, the data and behavior are grouped inside the Student class.
+Comparison
+Procedural programming	Object-oriented programming
+Organized around functions	Organized around classes and objects
+Data and functions are often separate	Data and behavior are grouped
+Suitable for small, straightforward programs	Useful for larger, structured applications
+Reuse often happens through functions	Reuse can happen through classes and inheritance
+Does not require objects	Uses objects as core building blocks
+Important: Neither approach is always better. Python supports both, and real-world applications often combine them.
+3. Classes and Objects
+A. What is a class?
+A class is a blueprint or template used to create objects.
+
+It defines what attributes and methods its objects can have.
+
+Syntax:
+class ClassName:    # Attributes    # Methods    pass
+
+
+Example:
+class Student:    pass
+
+
+Here, Student is a class.
+
+By convention, Python class names use PascalCase: Student, BankAccount, InventoryItem.
+B. What is an object?
+An object is an instance of a class.
+
+We create objects by calling the class name like a function.
+class Student:    passstudent1 = Student()student2 = Student()print(student1)print(student2)
+
+
+Output will look similar to:
+<__main__.Student object at ...>
+<__main__.Student object at ...>
+
+
+These are two separate objects created from the same class.
+Class vs Object
+Class: Student
+Blueprint
+student1
+Object 1
+
+student2
+Object 2
+
+student3
+Object 3
+
+
+One class can create many independent objects.
+Example: Creating multiple objects
+class Student:    def display(self):        print("I am a student.")student1 = Student()student2 = Student()student3 = Student()student1.display()student2.display()student3.display()
+
+
+Output:
+I am a student.
+I am a student.
+I am a student.
+
+
+All three objects were created from the same class.
+4. Attributes
+Attributes are variables associated with a class or an object.
+
+They store information about an object.
+
+There are two main types:
+1. Instance attributes.
+2. Class attributes.
+A. Instance attributes
+Instance attributes belong to individual objects.
+
+Each object can have its own values.
+
+Example:
+class Student:    def __init__(self, name, age):        self.name = name        self.age = agestudent1 = Student("Ram", 21)student2 = Student("Hari", 22)print(student1.name)print(student1.age)print(student2.name)print(student2.age)
+
+
+Output:
+Ram
+21
+Hari
+22
+
+
+Here:
+self.name = nameself.age = age
+
+
+creates instance attributes.
+
+Each object stores its own name and age.
+B. Class attributes
+Class attributes are defined directly inside the class, outside its instance methods.
+
+They are shared through the class by its instances unless an instance shadows the attribute with its own value.
+
+Example:
+class Student:    college = "Himalayan College"    def __init__(self, name):        self.name = namestudent1 = Student("Ram")student2 = Student("Hari")print(student1.college)print(student2.college)print(Student.college)
+
+
+Output:
+Himalayan College
+Himalayan College
+Himalayan College
+
+
+The college attribute is defined at the class level.
+Instance attributes vs Class attributes
+Instance attributes	Class attributes
+Belong to individual objects	Belong to the class
+Usually defined using self	Defined directly inside the class
+Each instance can have different values	Commonly shared by instances
+Accessed through an object	Accessed through the class or an object
+Important example:
+class Student:    college = "College A"student1 = Student()student2 = Student()student1.college = "College B"print(student1.college)print(student2.college)print(Student.college)
+
+
+Output:
+College B
+College A
+College A
+
+
+student1.college = "College B" creates an instance attribute that shadows the class attribute. It does not change the shared class attribute.
+5. Methods
+A method is a function defined inside a class.
+
+Methods generally describe the behavior or actions of objects.
+
+Example:
+class Student:    def study(self):        print("Student is studying.")    def attend_class(self):        print("Student is attending class.")    def submit_assignment(self):        print("Student submitted an assignment.")student1 = Student()student1.study()student1.attend_class()student1.submit_assignment()
+
+
+Output:
+Student is studying.
+Student is attending class.
+Student submitted an assignment.
+
+
+There are three commonly discussed method types in Python:
+- Instance methods.
+- Class methods.
+- Static methods.
+6. Constructors
+A constructor is commonly described as a special mechanism that initializes a newly created object.
+
+In Python, you will usually work with the __init__() method.
+
+Example:
+class Student:    def __init__(self):        print("Student object initialized.")student1 = Student()
+
+
+Output:
+Student object initialized.
+
+
+The __init__() method runs automatically when an object is instantiated.
+Constructor with parameters
+class Student:    def __init__(self, name, age):        self.name = name        self.age = agestudent1 = Student("Ram", 21)print(student1.name)print(student1.age)
+
+
+Output:
+Ram
+21
+
+
+The values passed during object creation are used to initialize the object's attributes.
+Important distinction: __new__() and __init__()
+Technically, object creation and initialization are different operations:
+- __new__() creates and returns a new object.
+- __init__() initializes the newly created object.
+Most of the time, you only need to define __init__().
+7. Understanding self
+self refers to the current instance of the class.
+
+It allows an instance method to access that object's attributes and other methods.
+
+Example:
+class Student:    def __init__(self, name, age):        self.name = name        self.age = age    def display(self):        print(self.name, self.age)student1 = Student("Ram", 21)student2 = Student("Hari", 22)student1.display()student2.display()
+
+
+Output:
+Ram 21
+Hari 22
+
+
+Let's understand:
+student1.display()
+
+
+Python passes student1 as the first argument to the method.
+
+Conceptually, this is equivalent to:
+Student.display(student1)
+
+
+Similarly:
+student2.display()
+
+
+is equivalent to:
+Student.display(student2)
+
+
+Therefore, self refers to a different object depending on which object calls the method.
+
+Remember: self is a naming convention, not a reserved Python keyword. However, you should consistently use self for the first parameter of an instance method.
+8. Instance Methods
+An instance method works with a particular object.
+
+It receives self as its first parameter.
+
+Example:
+class BankAccount:    def __init__(self, owner, balance):        self.owner = owner        self.balance = balance    def deposit(self, amount):        self.balance += amount    def display_balance(self):        print("Owner:", self.owner)        print("Balance:", self.balance)account1 = BankAccount("Ram", 1000)account1.deposit(500)account1.display_balance()
+
+
+Output:
+Owner: Ram
+Balance: 1500
+
+
+The deposit() instance method updates the balance of the object that calls it.
+9. Class Methods
+A class method works with the class rather than a particular instance.
+
+It receives cls as its first parameter and uses the @classmethod decorator.
+
+Example:
+class Student:    college = "College A"    def __init__(self, name):        self.name = name    @classmethod    def change_college(cls, new_college):        cls.college = new_collegestudent1 = Student("Ram")print(Student.college)Student.change_college("College B")print(Student.college)print(student1.college)
+
+
+Output:
+College A
+College B
+College B
+
+
+The class method changes the class-level college attribute.
+When should you use class methods?
+Class methods are useful when you want to:
+- Modify class-level data.
+- Create alternative ways of constructing objects.
+- Work with class-wide configuration.
+Example of an alternative constructor:
+class Student:    def __init__(self, name, age):        self.name = name        self.age = age    @classmethod    def from_string(cls, data):        name, age = data.split(",")        return cls(name, int(age))student1 = Student.from_string("Ram,21")print(student1.name)print(student1.age)
+
+
+Output:
+Ram
+21
+
+
+10. Static Methods
+A static method is a method placed inside a class that does not automatically receive self or cls.
+
+It uses the @staticmethod decorator.
+
+Example:
+class Calculator:    @staticmethod    def add(a, b):        return a + b    @staticmethod    def multiply(a, b):        return a * bprint(Calculator.add(10, 20))print(Calculator.multiply(10, 20))
+
+
+Output:
+30
+200
+
+
+Static methods are useful when a function logically belongs to a class but does not need to access instance or class data.
+Instance vs Class vs Static Methods
+Feature	Instance method	Class method	Static method
+First parameter	self	cls	No automatic parameter
+Decorator	None	@classmethod	@staticmethod
+Access instance data	Yes	Not directly	Not directly
+Access class data	Yes	Yes	Not automatically
+Main purpose	Object behavior	Class-level behavior	Related utility operations
+11. Object Creation and Initialization
+Let's combine what you have learned.
+class Employee:    company = "ABC Company"    def __init__(self, name, salary):        self.name = name        self.salary = salary    def display(self):        print("Name:", self.name)        print("Salary:", self.salary)        print("Company:", self.company)employee1 = Employee("Ram", 30000)employee2 = Employee("Hari", 40000)employee1.display()print("----------------")employee2.display()
+
+
+Output:
+Name: Ram
+Salary: 30000
+Company: ABC Company
+----------------
+Name: Hari
+Salary: 40000
+Company: ABC Company
+
+
+What happened?
+1. We created an Employee class.
+2. We defined a class attribute named company.
+3. We defined __init__() to initialize employee objects.
+4. We defined an instance method called display().
+5. We created two separate employee objects.
+6. Each object stores its own name and salary.
+This is the foundation of object-oriented programming in Python.
+Part 2: The Four Pillars of OOP
+The four pillars are the fundamental principles of object-oriented programming:
+1. Encapsulation
+2. Abstraction
+3. Inheritance
+4. Polymorphism
+These principles help make applications easier to organize, extend, and maintain.
+12. Encapsulation
+Encapsulation means combining data and the methods that operate on that data inside a class, while controlling how that data is accessed or modified.
+
+For example, consider a bank account.
+
+You should not allow anyone to change an account balance freely without following the rules.
+Without encapsulation
+class BankAccount:    def __init__(self, balance):        self.balance = balanceaccount = BankAccount(1000)account.balance = -5000print(account.balance)
+
+
+Output:
+-5000
+
+
+The balance was changed directly, even though a negative balance might not be allowed by the application's rules.
+With encapsulation
+class BankAccount:    def __init__(self, balance):        self.__balance = balance    def deposit(self, amount):        if amount > 0:            self.__balance += amount            print("Deposit successful.")        else:            print("Invalid amount.")    def get_balance(self):        return self.__balanceaccount = BankAccount(1000)account.deposit(500)print(account.get_balance())
+
+
+Output:
+Deposit successful.
+1500
+
+
+Here, __balance uses double-underscore name mangling.
+
+Python does not provide strict private access control like some other languages. Name mangling helps prevent accidental access or overriding; it is not a security boundary.
+Python attribute naming conventions
+Naming style	Meaning
+name	Public attribute
+_name	Intended for internal or protected use by convention
+__name	Name-mangled attribute
+For example:
+class Student:    def __init__(self, name, age):        self.name = name        self._age = age        self.__marks = 85student = Student("Ram", 21)print(student.name)print(student._age)# print(student.__marks)  # AttributeError
+
+
+The double-underscore attribute is internally name-mangled, commonly to _Student__marks.
+
+Why is encapsulation useful?
+- Protects objects from accidental invalid changes.
+- Keeps data and related operations together.
+- Allows validation before changing data.
+- Makes application code easier to maintain.
+13. Abstraction
+Abstraction means exposing essential functionality while hiding unnecessary implementation details.
+
+Consider using an ATM.
+
+You can withdraw money by selecting an option and entering an amount. You do not need to understand all the internal banking operations.
+
+Similarly, in programming, users of a class should be able to use its methods without needing to understand every internal detail.
+Example: Abstraction using an abstract class
+Python provides the abc module for defining abstract base classes.
+from abc import ABC, abstractmethodclass Payment(ABC):    @abstractmethod    def pay(self, amount):        passclass EsewaPayment(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using eSewa.")class KhaltiPayment(Payment):    def pay(self, amount):        print(f"Paid Rs. {amount} using Khalti.")payment1 = EsewaPayment()payment2 = KhaltiPayment()payment1.pay(500)payment2.pay(1000)
+
+
+Output:
+Paid Rs. 500 using eSewa.
+Paid Rs. 1000 using Khalti.
+
+
+Explanation:
+- Payment defines a common structure.
+- pay() is an abstract method.
+- EsewaPayment and KhaltiPayment provide their own implementations.
+- You cannot instantiate Payment directly while it has unimplemented abstract methods.
+Important idea
+payment = EsewaPayment()payment.pay(500)
+
+
+You only need to know that the object supports pay(). You do not need to know the complete internal implementation.
+
+Why is abstraction useful?
+- Hides implementation complexity.
+- Defines common interfaces.
+- Encourages consistent implementations.
+- Makes large software systems easier to manage.
+14. Inheritance
+Inheritance allows one class to acquire attributes and methods from another class.
+
+It helps reuse existing code and extend its functionality.
+
+The class whose features are inherited is called the parent class or base class.
+
+The class that inherits those features is called the child class or derived class.
+Example
+class Animal:    def eat(self):        print("Animal is eating.")class Dog(Animal):    def bark(self):        print("Dog is barking.")dog1 = Dog()dog1.eat()dog1.bark()
+
+
+Output:
+Animal is eating.
+Dog is barking.
+
+
+Explanation:
+- Animal is the parent class.
+- Dog is the child class.
+- Dog inherits the eat() method.
+- Dog also has its own bark() method.
+Inheritance relationship
+Animal
+Parent classeat()
+
+Inheritance
+Dog
+Child classeat() + bark()
+
+
+Example: Inheritance with attributes
+class Person:    def __init__(self, name, age):        self.name = name        self.age = age    def display(self):        print(self.name, self.age)class Student(Person):    def __init__(self, name, age, course):        super().__init__(name, age)        self.course = course    def show_course(self):        print("Course:", self.course)student1 = Student("Ram", 21, "BCSIT")student1.display()student1.show_course()
+
+
+Output:
+Ram 21
+Course: BCSIT
+
+
+Here, Student inherits from Person and reuses its initialization logic.
+15. Polymorphism
+Polymorphism means "many forms."
+
+In OOP, it means different objects can respond to the same method or interface in different ways.
+Example: Same method, different behavior
+class Dog:    def sound(self):        print("Dog barks.")class Cat:    def sound(self):        print("Cat meows.")class Cow:    def sound(self):        print("Cow moos.")animals = [Dog(), Cat(), Cow()]for animal in animals:    animal.sound()
+
+
+Output:
+Dog barks.
+Cat meows.
+Cow moos.
+
+
+Notice that every object uses the same method name:
+animal.sound()
+
+
+But each object produces different behavior.
+Another example: Polymorphism through inheritance
+class Shape:    def area(self):        passclass Rectangle(Shape):    def __init__(self, length, width):        self.length = length        self.width = width    def area(self):        return self.length * self.widthclass Circle(Shape):    def __init__(self, radius):        self.radius = radius    def area(self):        return 3.14159 * self.radius ** 2shapes = [    Rectangle(10, 5),    Circle(7)]for shape in shapes:    print(shape.area())
+
+
+Output:
+50
+153.93791
+
+
+Both objects provide an area() method, but their calculations are different.
+Four pillars: Quick comparison
+Pillar	Main idea	Example
+Encapsulation	Control access to data	Bank balance
+Abstraction	Hide implementation details	Payment interface
+Inheritance	Reuse and extend classes	Student inherits Person
+Polymorphism	Same interface, different behavior	Different shapes calculate area
+Remember: You should understand all four pillars before moving deeper into advanced inheritance and design patterns.
+Part 3: Advanced OOP
+16. Types of Inheritance
+Python supports several inheritance structures.
+A. Single inheritance
+A child class inherits from one parent class.
+class Animal:    def eat(self):        print("Eating...")class Dog(Animal):    def bark(self):        print("Barking...")dog = Dog()dog.eat()dog.bark()
+
+
+Structure:
+Animal
+   |
+  Dog
+
+
+B. Multiple inheritance
+A child class inherits from more than one parent class.
+class Father:    def skill1(self):        print("Gardening")class Mother:    def skill2(self):        print("Cooking")class Child(Father, Mother):    def skill3(self):        print("Programming")child = Child()child.skill1()child.skill2()child.skill3()
+
+
+Output:
+Gardening
+Cooking
+Programming
+
+
+Structure:
+Father     Mother
+    \       /
+      Child
+
+
+C. Multilevel inheritance
+A class inherits from another child class, forming a chain.
+class Grandparent:    def house(self):        print("Family house")class Parent(Grandparent):    def car(self):        print("Family car")class Child(Parent):    def laptop(self):        print("Personal laptop")child = Child()child.house()child.car()child.laptop()
+
+
+Structure:
+Grandparent
+     |
+   Parent
+     |
+   Child
+
+
+D. Hierarchical inheritance
+Multiple child classes inherit from the same parent class.
+class Animal:    def eat(self):        print("Eating...")class Dog(Animal):    def bark(self):        print("Barking...")class Cat(Animal):    def meow(self):        print("Meowing...")dog = Dog()cat = Cat()dog.eat()dog.bark()cat.eat()cat.meow()
+
+
+Structure:
+       Animal
+       /    \
+     Dog    Cat
+
+
+E. Hybrid inheritance
+Hybrid inheritance combines multiple inheritance structures.
+
+Example:
+class Person:    def display_person(self):        print("Person")class Student(Person):    def study(self):        print("Studying")class Employee(Person):    def work(self):        print("Working")class TeachingAssistant(Student, Employee):    def assist(self):        print("Assisting in teaching")ta = TeachingAssistant()ta.display_person()ta.study()ta.work()ta.assist()
+
+
+Structure:
+          Person
+          /    \
+     Student  Employee
+          \    /
+     TeachingAssistant
+
+
+Inheritance types summary
+Type	Description
+Single	One parent, one child
+Multiple	One child, multiple parents
+Multilevel	Inheritance in a chain
+Hierarchical	Multiple children, one parent
+Hybrid	Combination of inheritance types
+17. Method Overriding
+Method overriding occurs when a child class provides its own implementation of a method already defined in the parent class.
+
+Example:
+class Animal:    def sound(self):        print("Animal makes a sound.")class Dog(Animal):    def sound(self):        print("Dog barks.")animal = Animal()dog = Dog()animal.sound()dog.sound()
+
+
+Output:
+Animal makes a sound.
+Dog barks.
+
+
+The child class overrides the parent's sound() method.
+Using super() with method overriding
+Sometimes, you want the child class to extend the parent's method rather than completely replace it.
+class Animal:    def sound(self):        print("Animals make sounds.")class Dog(Animal):    def sound(self):        super().sound()        print("Dogs bark.")dog = Dog()dog.sound()
+
+
+Output:
+Animals make sounds.
+Dogs bark.
+
+
+18. Method Overloading Concepts
+Method overloading generally means defining multiple methods with the same name but different parameter lists.
+
+Languages such as Java support traditional method overloading.
+
+Python does not support traditional signature-based method overloading in the same way.
+
+For example:
+class Calculator:    def add(self, a, b):        return a + b    # This replaces the earlier add() definition.    def add(self, a, b, c):        return a + b + ccalculator = Calculator()print(calculator.add(10, 20, 30))
+
+
+Output:
+60
+
+
+The second add() method replaces the first one in the class definition.
+How to achieve similar behavior in Python
+You can use default parameters:
+class Calculator:    def add(self, a, b, c=0):        return a + b + ccalculator = Calculator()print(calculator.add(10, 20))print(calculator.add(10, 20, 30))
+
+
+Output:
+30
+60
+
+
+You can also use *args:
+class Calculator:    def add(self, *numbers):        return sum(numbers)calculator = Calculator()print(calculator.add(10, 20))print(calculator.add(10, 20, 30))print(calculator.add(1, 2, 3, 4, 5))
+
+
+Output:
+30
+60
+15
+
+
+Python also supports type annotations with typing.overload for describing multiple call signatures to type checkers. These overload declarations do not create separate runtime implementations by themselves.
+19. Understanding super()
+The super() function is used to access methods and behavior from the next class in the Method Resolution Order (MRO).
+
+It is commonly used in inheritance.
+
+Example:
+class Person:    def __init__(self, name):        self.name = nameclass Student(Person):    def __init__(self, name, course):        super().__init__(name)        self.course = coursestudent = Student("Ram", "BCSIT")print(student.name)print(student.course)
+
+
+Output:
+Ram
+BCSIT
+
+
+This:
+super().__init__(name)
+
+
+calls the next class's __init__() implementation according to the inheritance resolution order.
+
+Important: In multiple inheritance, super() does not simply mean "call my direct parent." It follows the MRO. This is why compatible cooperative initialization is important when designing multiple-inheritance classes.
+20. MRO (Method Resolution Order)
+MRO defines the order in which Python searches classes for methods and attributes, especially when multiple inheritance is used.
+
+Let's understand it using an example.
+class A:    def show(self):        print("Class A")class B(A):    def show(self):        print("Class B")class C(A):    def show(self):        print("Class C")class D(B, C):    passobj = D()obj.show()print(D.mro())
+
+
+Output begins with:
+Class B
+
+
+The MRO is:
+D -> B -> C -> A -> object
+
+
+Python uses the C3 method resolution algorithm to create a consistent ordering.
+
+You can inspect the order with:
+print(D.__mro__)
+
+
+Why is MRO important?
+- Helps understand multiple inheritance.
+- Determines which overridden method is called.
+- Explains how super() works.
+- Helps avoid unexpected method-resolution behavior.
+21. Composition
+Composition is a relationship where one class contains an object of another class as part of its structure.
+
+It represents a strong "has-a" relationship.
+
+Example:
+class Engine:    def start(self):        print("Engine started.")class Car:    def __init__(self):        self.engine = Engine()    def start_car(self):        self.engine.start()        print("Car is ready.")car = Car()car.start_car()
+
+
+Output:
+Engine started.
+Car is ready.
+
+
+Here:
+- A Car has an Engine.
+- The Car uses the Engine object.
+- The car creates its engine as part of its construction in this example.
+Structure:
+Car
+ |
+ +---- Engine
+
+
+22. Aggregation
+Aggregation is also a "has-a" relationship, but the contained object can exist independently of the containing object.
+
+Example:
+class Teacher:    def __init__(self, name):        self.name = nameclass Department:    def __init__(self, teacher):        self.teacher = teacherteacher1 = Teacher("Ram")department1 = Department(teacher1)print(department1.teacher.name)
+
+
+Output:
+Ram
+
+
+The teacher object is created independently and passed into the department.
+
+The teacher can continue to exist even when the department object is no longer used.
+23. Association
+Association is a general relationship in which two independent objects interact with each other.
+
+Example:
+class Student:    def __init__(self, name):        self.name = nameclass Teacher:    def teach(self, student):        print(            f"Teacher is teaching {student.name}."        )student1 = Student("Ram")teacher1 = Teacher()teacher1.teach(student1)
+
+
+Output:
+Teacher is teaching Ram.
+
+
+The teacher interacts with the student but does not necessarily own or control the student's lifetime.
+Composition vs Aggregation vs Association
+Relationship	Meaning	Example
+Composition	Strong whole-part relationship	Car and its engine
+Aggregation	Weaker whole-part relationship	Department and teacher
+Association	Objects interact	Teacher teaches student
+These are conceptual design relationships, not special Python keywords. Their exact meaning depends on the application's ownership and lifecycle rules.
+24. Abstract Classes
+An abstract class is a class intended to be used as a base class rather than instantiated directly.
+
+It can define common behavior and require subclasses to implement certain methods.
+
+Python provides ABC through the abc module.
+
+Example:
+from abc import ABC, abstractmethodclass Vehicle(ABC):    @abstractmethod    def start(self):        pass    def stop(self):        print("Vehicle stopped.")class Car(Vehicle):    def start(self):        print("Car started.")car = Car()car.start()car.stop()
+
+
+Output:
+Car started.
+Vehicle stopped.
+
+
+Trying to instantiate Vehicle directly would raise a TypeError because it has an unimplemented abstract method.
+25. Abstract Methods
+An abstract method is a method declared in an abstract class that concrete subclasses must implement.
+
+Example:
+from abc import ABC, abstractmethodclass Shape(ABC):    @abstractmethod    def area(self):        passclass Rectangle(Shape):    def __init__(self, length, width):        self.length = length        self.width = width    def area(self):        return self.length * self.widthrectangle = Rectangle(10, 5)print(rectangle.area())
+
+
+Output:
+50
+
+
+The abstract class defines what a shape should provide, while the child class defines how its area is calculated.
+26. Interfaces and Protocols
+An interface describes a set of methods or behaviors that an object should provide.
+
+Python does not have a separate interface keyword like Java.
+
+Instead, you commonly use abstract base classes or Protocol to describe interfaces.
+A. Interface using an abstract base class
+from abc import ABC, abstractmethodclass PaymentInterface(ABC):    @abstractmethod    def pay(self, amount):        passclass CardPayment(PaymentInterface):    def pay(self, amount):        print(f"Paid Rs. {amount} using card.")payment = CardPayment()payment.pay(1000)
+
+
+B. Protocol
+A protocol describes expected behavior through structural typing.
+
+In simple terms, an object can satisfy a protocol by providing the required methods, even if it does not explicitly inherit from the protocol.
+from typing import Protocolclass Printable(Protocol):    def display(self) -> None:        ...class Student:    def display(self) -> None:        print("Displaying student information.")def show_data(item: Printable):    item.display()student = Student()show_data(student)
+
+
+Output:
+Displaying student information.
+
+
+The Student class does not inherit from Printable, but it provides the required display() method.
+
+Protocols are particularly useful when working with type hints and larger Python projects.
+27. Properties and Decorators
+A property allows you to access a method like an attribute.
+
+Python provides the @property decorator for this.
+
+It is useful when you want to control attribute access without changing how the attribute is used.
+
+Example:
+class Student:    def __init__(self, marks):        self._marks = marks    @property    def marks(self):        return self._marksstudent = Student(85)print(student.marks)
+
+
+Output:
+85
+
+
+Notice that we use:
+student.marks
+
+
+instead of:
+student.marks()
+
+
+Using a property setter
+A setter allows you to validate or control changes to a property.
+class Student:    def __init__(self, marks):        self._marks = marks    @property    def marks(self):        return self._marks    @marks.setter    def marks(self, value):        if 0 <= value <= 100:            self._marks = value        else:            raise ValueError("Marks must be between 0 and 100.")student = Student(80)print(student.marks)student.marks = 95print(student.marks)
+
+
+Output:
+80
+95
+
+
+The setter prevents invalid marks from being assigned.
+28. Getters and Setters
+Getters and setters are methods used to retrieve and update attributes.
+Example without properties
+class Student:    def __init__(self, marks):        self._marks = marks    def get_marks(self):        return self._marks    def set_marks(self, value):        if 0 <= value <= 100:            self._marks = value        else:            print("Invalid marks.")student = Student(80)print(student.get_marks())student.set_marks(95)print(student.get_marks())
+
+
+Output:
+80
+95
+
+
+Getter and setter using properties
+The property approach gives cleaner attribute syntax:
+student.marksstudent.marks = 95
+
+
+instead of:
+student.get_marks()student.set_marks(95)
+
+
+Key difference
+Getter/Setter methods	Properties
+Explicit method calls	Attribute-like syntax
+get_marks()	marks
+set_marks(90)	marks = 90
+Common in many OOP languages	Pythonic approach for controlled attributes
+Recommendation: In Python, prefer normal public attributes when no validation is needed. Use @property when you need controlled access or want to maintain a clean interface while changing the internal implementation.
+Part 4: Special Methods (Dunder Methods)
+29. Introduction to Dunder Methods
+Dunder means double underscore.
+
+Dunder methods are special methods in Python whose names begin and end with double underscores.
+
+For example:
+__init__()__str__()__len__()__add__()
+
+
+They are also called magic methods.
+
+These methods allow your custom classes and objects to work with Python's built-in operations.
+
+For example, you can use:
+print(student)len(student)student1 + student2
+
+
+Python internally calls the corresponding special methods when appropriate.
+
+Let's understand the important ones.
+30. __init__()
+__init__() initializes an object after it has been created.
+
+Example:
+class Student:    def __init__(self, name, age):        self.name = name        self.age = agestudent = Student("Ram", 21)print(student.name)print(student.age)
+
+
+Output:
+Ram
+21
+
+
+31. __str__()
+__str__() defines a human-readable string representation of an object.
+
+It is commonly called when you use print().
+
+Example without __str__():
+class Student:    def __init__(self, name):        self.name = namestudent = Student("Ram")print(student)
+
+
+Output will look similar to:
+<__main__.Student object at ...>
+
+
+Now let's implement __str__():
+class Student:    def __init__(self, name, age):        self.name = name        self.age = age    def __str__(self):        return f"Student: {self.name}, Age: {self.age}"student = Student("Ram", 21)print(student)
+
+
+Output:
+Student: Ram, Age: 21
+
+
+32. __repr__()
+__repr__() provides an unambiguous, developer-oriented representation of an object.
+
+It is especially useful for debugging.
+
+Example:
+class Student:    def __init__(self, name, age):        self.name = name        self.age = age    def __repr__(self):        return f"Student(name={self.name!r}, age={self.age!r})"student = Student("Ram", 21)print(repr(student))
+
+
+Output:
+Student(name='Ram', age=21)
+
+
+__str__() vs __repr__()
+__str__()	__repr__()
+Human-readable representation	Developer-oriented representation
+Used by str() and print()	Used by repr()
+Focuses on readability	Focuses on clarity and debugging
+If __str__() is not defined, Python can fall back to __repr__() for string representation.
+33. __len__()
+__len__() defines what should happen when the built-in len() function is used with an object.
+
+Example:
+class ShoppingCart:    def __init__(self):        self.items = []    def add_item(self, item):        self.items.append(item)    def __len__(self):        return len(self.items)cart = ShoppingCart()cart.add_item("Laptop")cart.add_item("Mouse")cart.add_item("Keyboard")print(len(cart))
+
+
+Output:
+3
+
+
+Here, len(cart) internally uses:
+cart.__len__()
+
+
+The method should return a non-negative integer.
+34. __eq__()
+__eq__() defines how two objects are compared using the equality operator ==.
+
+Example:
+class Student:    def __init__(self, student_id):        self.student_id = student_id    def __eq__(self, other):        if not isinstance(other, Student):            return NotImplemented        return self.student_id == other.student_idstudent1 = Student(101)student2 = Student(101)student3 = Student(102)print(student1 == student2)print(student1 == student3)
+
+
+Output:
+True
+False
+
+
+The objects are considered equal when their student IDs match.
+
+By default, ordinary user-defined objects generally compare by identity rather than by the values of their attributes.
+
+Important: Defining __eq__() without a compatible __hash__() normally makes instances unhashable. This matters when using objects as dictionary keys or set elements.
+35. __lt__()
+__lt__() defines behavior for the less-than operator <.
+
+Example:
+class Student:    def __init__(self, marks):        self.marks = marks    def __lt__(self, other):        return self.marks < other.marksstudent1 = Student(75)student2 = Student(90)print(student1 < student2)
+
+
+Output:
+True
+
+
+Because 75 is less than 90.
+
+You can use it to customize how your objects are compared.
+36. __add__()
+__add__() defines behavior for the addition operator +.
+
+Example:
+class Number:    def __init__(self, value):        self.value = value    def __add__(self, other):        if not isinstance(other, Number):            return NotImplemented        return Number(self.value + other.value)    def __repr__(self):        return f"Number({self.value})"num1 = Number(10)num2 = Number(20)result = num1 + num2print(result)
+
+
+Output:
+Number(30)
+
+
+Internally:
+num1 + num2
+
+
+calls the addition behavior defined in __add__().
+37. __iter__()
+__iter__() makes an object iterable.
+
+An iterable is an object that can provide an iterator, allowing it to be used in a for loop.
+
+Example:
+class ShoppingCart:    def __init__(self):        self.items = []    def add_item(self, item):        self.items.append(item)    def __iter__(self):        return iter(self.items)cart = ShoppingCart()cart.add_item("Laptop")cart.add_item("Mouse")cart.add_item("Keyboard")for item in cart:    print(item)
+
+
+Output:
+Laptop
+Mouse
+Keyboard
+
+
+The __iter__() method returns an iterator over the internal list.
+38. __next__()
+__next__() defines how an iterator returns its next value.
+
+An iterator must implement both:
+- __iter__()
+- __next__()
+Example:
+class Count:    def __init__(self, limit):        self.limit = limit        self.current = 1    def __iter__(self):        return self    def __next__(self):        if self.current <= self.limit:            value = self.current            self.current += 1            return value        raise StopIterationnumbers = Count(5)for number in numbers:    print(number)
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+Explanation:
+1. iter(numbers) calls __iter__().
+2. next(numbers) calls __next__().
+3. Each call returns the next number.
+4. When there are no more values, StopIteration is raised.
+5. The for loop stops automatically.
+39. __call__()
+__call__() allows an object to be called like a function.
+
+Example:
+class Greeter:    def __init__(self, name):        self.name = name    def __call__(self):        print(f"Hello, {self.name}!")greet = Greeter("Ram")greet()
+
+
+Output:
+Hello, Ram!
+
+
+Normally, you call a method like this:
+greet.say_hello()
+
+
+But with __call__(), you can call the object directly:
+greet()
+
+
+40. Operator Overloading
+Operator overloading means defining how operators behave when they are used with your custom objects.
+
+Python allows you to customize operators through special methods.
+Operator	Special method
++	__add__()
+-	__sub__()
+*	__mul__()
+/	__truediv__()
+//	__floordiv__()
+%	__mod__()
+**	__pow__()
+==	__eq__()
+!=	__ne__()
+<	__lt__()
+>	__gt__()
+Example: Overloading the + operator
+class Point:    def __init__(self, x, y):        self.x = x        self.y = y    def __add__(self, other):        if not isinstance(other, Point):            return NotImplemented        return Point(            self.x + other.x,            self.y + other.y        )    def __repr__(self):        return f"Point({self.x}, {self.y})"p1 = Point(10, 20)p2 = Point(5, 8)result = p1 + p2print(result)
+
+
+Output:
+Point(15, 28)
+
+
+Here:
+p1 + p2
+
+
+is equivalent to using the addition behavior implemented by Point.__add__().
+
+Important: Operator overloading should make intuitive sense. For example, adding two points should produce another point, not an unrelated object.
+Part 5: Practical OOP Projects
+Now let's use OOP to build applications.
+
+Unlike the earlier procedural projects, these applications will organize their data and behavior into separate classes.
+41. Project 1: Banking Management System
+Recommended first OOP project
+banxs.com
+
+
+Objective: Develop a basic banking system that manages customer accounts and financial transactions.
+Main features
+- Create new bank accounts.
+- Deposit money.
+- Withdraw money.
+- Check account balance.
+- Display account information.
+- View transaction history.
+Classes and responsibilities
+Class	Responsibility
+BankAccount	Account details and transactions
+Bank	Managing multiple accounts
+Transaction	Recording transaction information
+Complete beginner-friendly implementation
+class BankAccount:    def __init__(self, account_number, owner, balance=0):        self.account_number = account_number        self.owner = owner        self.__balance = balance        self.transactions = []    def deposit(self, amount):        if amount <= 0:            print("Invalid deposit amount.")            return        self.__balance += amount        self.transactions.append(f"Deposited: Rs. {amount}")        print("Deposit successful.")    def withdraw(self, amount):        if amount <= 0:            print("Invalid withdrawal amount.")        elif amount > self.__balance:            print("Insufficient balance.")        else:            self.__balance -= amount            self.transactions.append(f"Withdrawn: Rs. {amount}")            print("Withdrawal successful.")    def get_balance(self):        return self.__balance
+
+
+OOP concepts used
+Concept	Application
+Classes and objects	Bank, BankAccount
+Encapsulation	__balance
+Instance methods	deposit(), withdraw()
+Composition/association	Bank manages account objects
+Constructors	__init__()
+Dictionaries	Store multiple accounts
+This is an educational in-memory simulation. A real banking system would need secure authentication, persistent storage, transaction controls, audit logs, and other safeguards.
+42. Project 2: Library Management System
+Beginner to Intermediate
+github.com
+
+
+Objective: Manage books, library members, and borrowing activities.
+Main features
+- Add new books.
+- Display available books.
+- Register library members.
+- Borrow books.
+- Return books.
+- Search books by title or ID.
+- Track borrowed books.
+Recommended classes
+Class	Responsibility
+Book	Book ID, title, author, availability
+Member	Member details and borrowed books
+Library	Manages books and members
+Loan	Tracks borrowing and returning details
+Starter implementation
+class Book:    def add_member(self, member):        self.members[member.member_id] = member    def borrow_book(self, book_id, member_id):        book = self.books.get(book_id)        member = self.members.get(member_id)        if book is None or member is None:            print("Book or member not found.")            return        if not book.is_available:            print("Book is already borrowed.")            return        book.is_available = False        member.borrowed_books.append(book)        print("Book borrowed successfully.")    def return_book(self, book_id, member_id):        book = self.books.get(book_id)        member = self.members.get(member_id)        if book is None or member is None:            print("Book or member not found.")            return        if book not in member.borrowed_books:            print("This member has not borrowed this book.")            return        member.borrowed_books.remove(book)        book.is_available = True        print("Book returned successfully.")    def display_books(self):        for book in self.books.values():            print(book)# Example usagelibrary = Library()book1 = Book(101, "Python Basics", "John")book2 = Book(102, "Data Structures", "Alex")member1 = Member(1, "Ram")library.add_book(book1)library.add_book(book2)library.add_member(member1)library.display_books()library.borrow_book(101, 1)library.display_books()
+
+
+OOP concepts practiced: Encapsulation can be added to book availability, multiple object relationships, composition, class design, object collections, and method interactions.
+
+Later improvements: due dates, late fines, member limits, book search, and JSON or SQLite storage.
+43. Project 3: Student Management System
+Beginner to Intermediate
+zoho.com
+
+
+Objective: Develop an application for managing student information and academic records.
+Main features
+- Register students.
+- Update student information.
+- Delete student records.
+- Display all students.
+- Search students.
+- Calculate total marks and percentage.
+- Calculate grades.
+Recommended classes
+Class	Responsibility
+Person	Common personal information
+Student	Student-specific information and marks
+StudentManagement	Managing student records
+Starter implementation
+class Person:    def __init__(self, name, age):        self.name = name        self.age = ageclass Student(Person):    def __init__(self, student_id, name, age, marks):        super().__init__(name, age)        self.student_id = student_id        self.marks = marks    def calculate_total(self):        return sum(self.marks)    def calculate_percentage(self):        if not self.marks:            return 0        return self.calculate_total() / len(self.marks)    def calculate_grade(self):        percentage = self.calculate_percentage()        if percentage >= 80:            return "A"        elif percentage >= 60:            return "B"        elif percentage >= 40:            return "C"        else:            return "F"    def display(self):        print("\n===== STUDENT DETAILS =====")        print("ID:", self.student_id)        print("Name:", self.name)        print("Age:", self.age)        print("Marks:", self.marks)        print("Total:", self.calculate_total())        print("Percentage:", self.calculate_percentage())        print("Grade:", self.calculate_grade())class StudentManagement:    def __init__(self):        self.students = {}    def add_student(self, student):        self.students[student.student_id] = student    def search_student(self, student_id):
+
+
+OOP concepts practiced: Inheritance, constructors, super(), instance methods, collections of objects, and reusable calculation methods.
+
+Later improvements: attendance, course management, semester-wise marks, database storage, and report generation.
+
+Note: The grading scale here is illustrative. A real application should use the institution's official grading rules.
+44. Project 4: Inventory Management System
+Intermediate
+x-inventory.app
+
+
+Objective: Create a system to manage products, stock quantities, and inventory operations.
+Main features
+- Add products.
+- View products.
+- Update product details.
+- Increase stock.
+- Reduce stock.
+- Search products.
+- Calculate total inventory value.
+- Identify low-stock items.
+Recommended classes
+Class	Responsibility
+Product	Product information and quantity
+Inventory	Add, remove, and manage products
+Supplier	Supplier information
+StockTransaction	Stock-in and stock-out records
+Starter implementation
+class Product:    def __init__(self, product_id, name, price, quantity):        self.product_id = product_id        self.name = name        self.price = price        self.quantity = quantity    def add_stock(self, quantity):        if quantity > 0:            self.quantity += quantity    def remove_stock(self, quantity):        if quantity <= 0:            print("Invalid quantity.")        elif quantity > self.quantity:            print("Insufficient stock.")        else:            self.quantity -= quantity    def get_value(self):        return self.price * self.quantity    def __str__(self):        return (            f"{self.name} | Price: Rs. {self.price} | "            f"Quantity: {self.quantity}"        )class Inventory:
+
+
+OOP concepts practiced: Classes, objects, encapsulation opportunities, composition, special methods, dictionary-based object storage, and reusable methods.
+
+Later improvements: purchase records, sales records, suppliers, product categories, stock alerts, and database storage.
+Part 6: How to Organize Real OOP Projects
+As projects become larger, avoid putting all classes into a single Python file.
+
+You can divide code into separate modules.
+
+For example, the Banking Management System could have this structure:
+Banking_Management_System/
+│
+├── main.py
+│
+├── models/
+│   ├── __init__.py
+│   ├── bank_account.py
+│   └── transaction.py
+│
+├── services/
+│   ├── __init__.py
+│   └── banking_service.py
+│
+├── data/
+│   └── accounts.json
+│
+└── README.md
+
+
+Responsibilities:
+File	Responsibility
+main.py	Application entry point and menu
+bank_account.py	Bank account class
+transaction.py	Transaction class
+banking_service.py	Banking operations
+accounts.json	Persistent account data
+README.md	Project description and instructions
+This is a simple example of separating responsibilities into modules.
+
+As you progress, you can learn databases, testing, exception handling, logging, and software design principles.
+Part 7: OOP Practice Exercises
+Do not try to memorize every code example. Your goal is to become comfortable designing classes and deciding which responsibilities belong to which objects.
+OOP practice tracker
+0/15 completed
+
+Easy — OOP fundamentals
+[ ] Create a Student class with name, age, and course attributes.
+[ ] Create an Employee class with a display() method.
+[ ] Create a Rectangle class with area() and perimeter() methods.
+[ ] Create a BankAccount class with deposit() and withdraw() methods.
+[ ] Demonstrate the difference between class attributes and instance attributes.
+
+Medium — OOP pillars
+[ ] Create a private balance attribute and implement validated deposits and withdrawals.
+[ ] Create an abstract Shape class with Rectangle and Circle subclasses.
+[ ] Create a Person class and inherit it into Student and Teacher.
+[ ] Override a method in two child classes.
+[ ] Create a class method and a static method with suitable examples.
+
+Advanced — OOP
+[ ] Demonstrate multiple inheritance and inspect the MRO.
+[ ] Create a custom iterator using __iter__() and __next__().
+[ ] Overload the + operator for a custom class.
+[ ] Use @property and a setter to validate an attribute.
+[ ] Design a small system using composition instead of unnecessary inheritance.
+
+Reset progress
+Part 8: Chapter Completion Checklist
+Use this checklist to evaluate your OOP understanding.
+
+OOP fundamentals
+- [ ] Understand what OOP is.
+- [ ] Differentiate procedural and object-oriented programming.
+- [ ] Create classes and objects.
+- [ ] Understand attributes and methods.
+- [ ] Understand constructors and self.
+- [ ] Differentiate instance and class attributes.
+- [ ] Use instance, class, and static methods.
+- [ ] Understand object creation and initialization.
+Four pillars
+- [ ] Encapsulation.
+- [ ] Abstraction.
+- [ ] Inheritance.
+- [ ] Polymorphism.
+Advanced OOP
+- [ ] Understand all five inheritance structures.
+- [ ] Understand overriding and overloading concepts.
+- [ ] Use super().
+- [ ] Understand MRO.
+- [ ] Differentiate composition, aggregation, and association.
+- [ ] Understand abstract classes and methods.
+- [ ] Understand interfaces and protocols.
+- [ ] Use properties, decorators, getters, and setters.
+Special methods
+- [ ] __init__
+- [ ] __str__
+- [ ] __repr__
+- [ ] __len__
+- [ ] __eq__
+- [ ] __lt__
+- [ ] __add__
+- [ ] __iter__
+- [ ] __next__
+- [ ] __call__
+- [ ] Operator overloading.
+My recommended learning order
+This chapter contains several advanced topics. You do not need to master all of them at once.
+1. First: OOP fundamentals
+   
+   Classes, objects, attributes, methods, constructors, and self.
+2. Second: Four pillars
+   
+   Understand encapsulation, abstraction, inheritance, and polymorphism with small examples.
+3. Third: Inheritance and class relationships
+   
+   Practice super(), overriding, MRO, composition, and aggregation.
+4. Fourth: Advanced OOP
+   
+   Abstract classes, protocols, properties, decorators, and method overloading concepts.
+5. Fifth: Special methods
+   
+   Learn the dunder methods by implementing them in your own classes.
+6. Finally: Build a complete project
+   
+   Start with Student Management or Banking Management, then build Inventory Management.
+
+My recommendation: Start with the Student Management System after completing the OOP fundamentals. Then develop the Banking and Inventory Management Systems. They will give you practical experience with the same class-design principles used in larger software applications.
